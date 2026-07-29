@@ -1,3 +1,39 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @import "prismjs/themes/prism-tomorrow.css";
+
+:root {
+  --ink: #202027;
+  --muted: #62616a;
+  --paper: #f5f2ed;
+  --mist: #d9d4df;
+  --line: rgba(32, 32, 39, 0.16);
+  --accent: #b77169;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: #d8a8a2; color: var(--ink); }
+
+.display-font { font-family: Georgia, "Times New Roman", "Noto Serif KR", serif; }
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.prose :where(h1, h2, h3) { font-family: Georgia, "Times New Roman", serif; color: var(--ink); }
+.prose :where(a) { color: #87524d; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prose :where(code):not(pre code) { color: #9d4d46; background: #eee8e3; border-radius: 0.25rem; padding: 0.15em 0.35em; }

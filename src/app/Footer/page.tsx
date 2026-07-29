@@ -3,22 +3,23 @@ import Link from "next/link";
 
 export default function FooterPage() {
   return (
-    <footer className="bg-[#BEBAC6] py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 className="text-2xl font-extralight mb-3">Contact</h1>
-        <p className="text-gray-700 font-medium mb-2">
-          © 2025 ychanwoo. All rights reserved.
-        </p>
-        <p className="text-gray-600 mb-4">
-          Contact:{" "}
+    <footer id="contact" className="border-t border-black/15 bg-[#d9d4df] py-12">
+      <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 md:grid-cols-2 md:items-end">
+        <div>
+          <p className="eyebrow mb-3">Let&apos;s connect</p>
+          <h1 className="display-font text-4xl tracking-tight">Contact</h1>
+          <p className="mt-3 max-w-sm text-sm leading-6 text-[#62616a]">프론트엔드 개발과 꾸준한 배움의 과정을 기록합니다.</p>
+        </div>
+        <div className="md:text-right">
+          <p className="mb-3 text-sm text-[#62616a]">
           <a
             href="mailto:wooych4931@gmail.com"
-            className="text-blue-600 hover:underline"
+            className="border-b border-[#202027] pb-1 text-[#202027] transition-colors hover:text-[#b77169]"
           >
             wooych4931@gmail.com
           </a>
-        </p>
-        <div className="mb-4 flex justify-center items-center">
+          </p>
+        <div className="mb-6 flex items-center md:justify-end">
           <Link
             href="https://github.com/ychanwoo"
             target="_blank"
@@ -30,14 +31,13 @@ export default function FooterPage() {
               alt="github image"
               width={20}
               height={20}
-              className="mr-1"
+              className="mr-2"
             />
-            <span className="text-gray-700 hover:text-gray-900">GitHub</span>
+            <span className="text-sm text-[#202027]">GitHub</span>
           </Link>
         </div>
-        <p className="text-gray-600 text-sm">
-          Dev Log about Frontend Development and daily life.
-        </p>
+        <p className="text-xs text-[#62616a]">© {new Date().getFullYear()} ychanwoo. All rights reserved.</p>
+        </div>
       </div>
     </footer>
   );

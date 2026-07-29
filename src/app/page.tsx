@@ -1,214 +1,87 @@
 "use client";
 
 import Image from "next/image";
-import { BadgePlus, CircleFadingArrowUp, Goal, Lock } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, BadgePlus, CircleFadingArrowUp, Goal, Lock, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
-//* contact 버튼 클릭 시 맨 아래로 이동
+const frontend = [
+  { name: "HTML", img: "/tech/html.png" }, { name: "CSS", img: "/tech/css.png" },
+  { name: "Tailwind CSS", img: "/tech/tailwindcss.png" }, { name: "JavaScript", img: "/tech/javascript.png" },
+  { name: "TypeScript", img: "/tech/typescript.png" }, { name: "React", img: "/tech/react.png" },
+  { name: "Next.js", img: "/tech/nextjs.png" },
+];
+const data = [
+  { name: "Python", img: "/tech/python.png" }, { name: "Pandas", img: "/tech/pandas.png" },
+  { name: "NumPy", img: "/tech/numpy.png" }, { name: "R", img: "/tech/r.png" },
+];
+const goals: { icon: LucideIcon; title: string; text: string }[] = [
+  { icon: Goal, title: "Daily", text: "매일 5km 이상 달리기" },
+  { icon: BadgePlus, title: "Monthly", text: "배움을 꾸준히 기록하기" },
+  { icon: CircleFadingArrowUp, title: "Yearly", text: "하나 이상의 프로젝트를 완성하기" },
+];
+
+function StackGrid({ items }: { items: typeof frontend }) {
+  return <div className="grid grid-cols-2 gap-px overflow-hidden border border-black/10 bg-black/10 sm:grid-cols-4">
+    {items.map((tech) => <motion.div key={tech.name} whileHover={{ y: -3 }} className="group flex min-h-28 items-center gap-3 bg-[#f5f2ed] p-4 transition-colors hover:bg-[#e8e1dc]">
+      <Image src={tech.img} alt="" width={32} height={32} className="object-contain" />
+      <span className="text-sm text-[#62616a] group-hover:text-[#202027]">{tech.name}</span>
+    </motion.div>)}
+  </div>;
+}
+
 export default function RootPage() {
-  const handleToScrollBottom = () => {
-    window.scrollTo({
-      top: document.body.scrollHeight,
-      behavior: "smooth",
-    });
-  };
-
-  return (
-    <div className="bg-[#BEBAC6]">
-      {/* 간단한 소개 및 프로필 */}
-      <div className="flex flex-col items-center justify-center min-h-[95vh] w-full bg-[#BEBAC6] border-b border-[#4D4E57]">
-        <div className="flex justify-between w-full px-8">
-          {/* 왼쪽 텍스트 및 버튼 영역 */}
-          <div className=" pl-20 pt-10">
-            <h1 className="text-6xl font-light mb-6">Hey, I&apos;m ychwoo</h1>
-            <p className="text-lg whitespace-pre-line">
-              I help the sun was setting behind the mountains,{"\n"}
-              painting the sky with shades of orange and pink.{"\n"}
-            </p>
-            <button
-              onClick={handleToScrollBottom}
-              className="mt-7 text-sm font-light bg-[#EBB1AB] px-18 rounded-3xl border-1 border-black py-3 hover:bg-[#e2aba4]"
-            >
-              Contact
-            </button>
+  return <div className="overflow-hidden bg-[#f5f2ed]">
+    <section className="relative flex min-h-[calc(100svh-4.5rem)] items-end border-b border-black/15 bg-[#d9d4df] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+      <div className="absolute inset-x-0 top-0 mx-auto h-px max-w-7xl bg-white/40" />
+      <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-[1.35fr_.65fr] lg:items-end">
+        <div className="max-w-3xl">
+          <p className="eyebrow mb-7">Frontend developer · Seoul</p>
+          <h1 className="display-font text-5xl leading-[0.96] tracking-[-0.055em] sm:text-7xl lg:text-[6.5rem]">Building quiet,<br /><em className="font-normal">useful</em> experiences.</h1>
+          <p className="mt-8 max-w-md text-base leading-7 text-[#4d4e57]">안녕하세요, 우영찬입니다. 사용자에게 자연스럽고 오래 남는 인터페이스를 만들며, 그 과정의 생각과 배움을 기록합니다.</p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link href="/posts" className="inline-flex items-center gap-2 rounded-full bg-[#202027] px-5 py-3 text-sm text-white transition-all hover:-translate-y-0.5 hover:bg-[#b77169]">Read Dev Log <ArrowUpRight size={15} /></Link>
+            <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-[#202027]/40 px-5 py-3 text-sm transition-colors hover:bg-white/45">Contact <ArrowDownRight size={15} /></a>
           </div>
-
-          {/* 오른쪽 이미지 영역 */}
-          <div className="pr-20">
-            <Image
-              src="/profile.png"
-              alt="프로필 사진"
-              width={250}
-              height={250}
-              className="rounded-lg shadow-lg"
-            />
-          </div>
+        </div>
+        <div className="relative mx-auto w-full max-w-xs justify-self-end lg:max-w-sm">
+          <div className="absolute -inset-4 border border-white/45" />
+          <Image src="/profile.png" alt="우영찬 프로필 사진" width={420} height={420} priority className="relative aspect-square w-full object-cover grayscale-[15%]" />
+          <p className="mt-3 text-right text-xs tracking-wide text-[#62616a]">01 — PERSONAL ARCHIVE</p>
         </div>
       </div>
+    </section>
 
-      {/* About */}
-      <div className="bg-[#E9E6E1] flex min-h-[95vh] w-full border-b border-[#4D4E57]">
-        <div className="w-1/3">
-          <Image
-            src="/about.jpg"
-            alt="about image"
-            width={500}
-            height={300}
-            className="h-full"
-          />
-        </div>
-        <div className="w-1/2 relative self-center mx-auto my-10">
-          <h1 className="text-5xl font-extralight mb-10">About</h1>
-          <p className="text-2xl font-extralight mb-5">Introduce</p>
-          <p className="mb-10">
-            The library was almost empty, with only a few students studying
-            quietly. Outside, the rain kept falling, tapping gently on the
-            windows. He looked up from his book and stretched, feeling a little
-            tired. At that moment, his phone buzzed with a new message.
-          </p>
-
-          {/* 기술 스택 */}
-          <p className="text-2xl font-extralight mb-5">Stack</p>
-          <section className="space-y-4">
-            <h4 className="font-bold">Frontend</h4>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-x-4 gap-y-10">
-              {[
-                { name: "HTML", img: "/tech/html.png" },
-                { name: "CSS", img: "/tech/css.png" },
-                { name: "TailwindCSS", img: "/tech/tailwindcss.png" },
-                { name: "JavaScript", img: "/tech/javascript.png" },
-                { name: "TypeScript", img: "/tech/typescript.png" },
-                { name: "React", img: "/tech/react.png" },
-                { name: "Next.js", img: "/tech/nextjs.png" },
-              ].map((tech) => (
-                <motion.div
-                  key={tech.name}
-                  layout
-                  whileHover={{
-                    scale: 1.1,
-                    transition: { type: "spring", stiffness: 300, damping: 20 },
-                  }}
-                  className="group hover:w-44 w-30 h-20 border rounded-lg shadow-sm text-center text-white bg-[#cfcfcf] hover:bg-[#939089] transition flex flex-col justify-center items-center"
-                >
-                  <div className="flex items-center">
-                    <Image
-                      src={tech.img}
-                      alt={`${tech.name}-icon`}
-                      width={50}
-                      height={50}
-                    />
-                    <span className="hidden group-hover:block transition-opacity ml-5">
-                      {tech.name}
-                    </span>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
-            <h4 className="font-bold pt-5">Data Science</h4>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 gap-4">
-              {[
-                { name: "Python", img: "/tech/python.png" },
-                { name: "Pandas", img: "/tech/pandas.png" },
-                { name: "Numpy", img: "/tech/numpy.png" },
-                { name: "R", img: "/tech/r.png" },
-              ].map((tech) => (
-                <motion.div
-                  key={tech.name}
-                  layout
-                  whileHover={{
-                    scale: 1.1,
-                    transition: { type: "spring", stiffness: 300, damping: 20 },
-                  }}
-                  className="group hover:w-44 w-30 h-20 border rounded-lg shadow-sm text-center text-white bg-[#cfcfcf] hover:bg-[#939089] transition flex flex-col justify-center items-center"
-                >
-                  <div className="flex items-center">
-                    <Image
-                      src={tech.img}
-                      alt={`${tech.name}-icon`}
-                      width={40}
-                      height={40}
-                    />
-                    <span className="hidden group-hover:block transition-opacity ml-5">
-                      {tech.name}
-                    </span>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </section>
+    <section className="grid border-b border-black/15 lg:grid-cols-[.78fr_1.22fr]">
+      <div className="relative min-h-80 overflow-hidden border-b border-black/15 lg:min-h-[44rem] lg:border-b-0 lg:border-r">
+        <Image src="/about.jpg" alt="작업 공간" fill className="object-cover grayscale-[12%]" />
+      </div>
+      <div className="px-5 py-16 sm:px-8 lg:px-16 lg:py-24">
+        <p className="eyebrow mb-7">About</p>
+        <h2 className="display-font max-w-xl text-4xl leading-tight tracking-tight sm:text-5xl">Simple interfaces, considered details.</h2>
+        <p className="mt-7 max-w-xl leading-8 text-[#62616a]">새로운 기술을 빠르게 익히되, 화면 위에서는 복잡함을 덜어내는 일을 좋아합니다. 개발 과정에서 마주한 문제와 해결의 실마리를 이 공간에 차분히 쌓아갑니다.</p>
+        <div className="mt-16 space-y-10">
+          <div><div className="mb-4 flex items-baseline justify-between"><h3 className="display-font text-2xl">Frontend</h3><span className="text-xs text-[#62616a]">01 — 07</span></div><StackGrid items={frontend} /></div>
+          <div><div className="mb-4 flex items-baseline justify-between"><h3 className="display-font text-2xl">Data &amp; tools</h3><span className="text-xs text-[#62616a]">01 — 04</span></div><StackGrid items={data} /></div>
         </div>
       </div>
+    </section>
 
-      {/* Goals */}
-      <div className="bg-[#1C1E2A] flex justify-between min-h-[40vh] items-center px-8">
-        <div className="flex flex-col items-center text-center">
-          <Goal
-            size={100}
-            strokeWidth={0.5}
-            className="text-white mb-7 stroke-gray-400"
-          />
-          <p className="text-gray-400 font-extralight mb-4">Daily Goal</p>
-          <p className="text-gray-400 text-sm">
-            Run more than 5 kilometers every day.
-          </p>
-        </div>
-        <div className="flex flex-col items-center text-center">
-          <BadgePlus
-            size={100}
-            strokeWidth={0.5}
-            className="text-white mb-7 stroke-gray-400"
-          />
-          <p className="text-gray-400 font-extralight mb-4">Monthly Goal</p>
-          <p className="text-gray-400 text-sm">
-            Consistently learning and keeping a simple record of growth.
-          </p>
-        </div>
-        <div className="flex flex-col items-center text-center">
-          <CircleFadingArrowUp
-            size={100}
-            strokeWidth={0.5}
-            className="text-white mb-7 stroke-gray-400"
-          />
-          <p className="text-gray-400 font-extralight mb-4">Yearly Goal</p>
-          <p className="text-gray-400 text-sm">
-            Complete at least one project and keep a record of it.
-          </p>
+    <section className="bg-[#202027] px-5 py-16 text-[#f5f2ed] sm:px-8 lg:px-12 lg:py-24">
+      <div className="mx-auto max-w-7xl"><p className="eyebrow mb-12 text-[#aaa6b0]">A small practice</p>
+        <div className="grid gap-10 md:grid-cols-3 md:gap-0">
+          {goals.map(({ icon: GoalIcon, title, text }, index) => <div key={title} className="border-[#55525e] md:border-l md:px-10 first:md:border-l-0 first:md:pl-0"><span className="text-xs text-[#aaa6b0]">0{index + 1}</span><GoalIcon size={42} strokeWidth={1} className="my-9 text-[#d8a8a2]"/><h3 className="display-font text-3xl">{title}</h3><p className="mt-3 text-sm text-[#bcb8c1]">{text}</p></div>)}
         </div>
       </div>
+    </section>
 
-      {/* Projects */}
-      <div className="bg-[#E9E6E1] min-h-[95vh] w-full rounded-b-[10%] border-b border-[#4D4E57] flex flex-col items-center justify-center">
-        <h1 className="text-6xl font-extralight mb-20">Projects Archive</h1>
-        <section className="flex gap-x-10">
-          <div className="bg-[#BAAD78] rounded-[15%] lg:w-95 lg:h-95 p-7 content-center">
-            <h2 className="text-2xl font-extralight mt-5">Hobbism</h2>
-            <p className="mt-10 font-extralight">
-              A playground for hobby enthusiasts, bringing community and
-              shopping together. Beyond simple shopping, an enjoyable ecosystem
-              that integrates hobbies, communication, and shopping.
-            </p>
-            {/* project link */}
-            <div className="mt-10">
-              <Link
-                href="https://hobbism.vercel.app/"
-                className="underline text-lg text-gray-800 hover:text-gray-700"
-              >
-                View Project
-              </Link>
-            </div>
-          </div>
-          <div className="bg-[#BAAD78] rounded-[15%] lg:w-95 lg:h-95 p-7 flex flex-col items-center justify-center">
-            <h2 className="text-2xl font-extralight mb-4">Coming Soon</h2>
-            <Lock size={48} strokeWidth={1} />
-          </div>
-          <div className="bg-[#BAAD78] rounded-[15%] lg:w-95 lg:h-95 p-7 flex flex-col items-center justify-center">
-            <h2 className="text-2xl font-extralight mb-4">Coming Soon</h2>
-            <Lock size={48} strokeWidth={1} />
-          </div>
-        </section>
+    <section id="projects" className="scroll-mt-18 border-b border-black/15 px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+      <div className="mx-auto max-w-7xl"><div className="mb-12 flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow mb-4">Selected work</p><h2 className="display-font text-5xl tracking-tight">Projects archive</h2></div><p className="max-w-xs text-sm leading-6 text-[#62616a]">작은 아이디어를 실제로 사용할 수 있는 경험으로 옮긴 작업들입니다.</p></div>
+        <div className="grid border-l border-t border-black/15 md:grid-cols-3">
+          <article className="group flex min-h-80 flex-col border-b border-r border-black/15 bg-[#c7b77e] p-7 transition-colors hover:bg-[#b77169]"><span className="text-xs">01 / 03</span><h3 className="display-font mt-auto text-4xl">Hobbism</h3><p className="mt-4 max-w-xs text-sm leading-6">취미를 매개로 사람과 쇼핑을 연결하는 커뮤니티 플랫폼.</p><Link href="https://hobbism.vercel.app/" target="_blank" className="mt-8 inline-flex items-center gap-2 text-sm underline underline-offset-4">Visit project <ArrowUpRight size={15}/></Link></article>
+          {["02 / 03", "03 / 03"].map((number) => <article key={number} className="flex min-h-80 flex-col items-center justify-center border-b border-r border-black/15 bg-[#ebe7e1] p-7 text-center"><span className="self-start text-xs">{number}</span><Lock size={32} strokeWidth={1} className="mb-5 text-[#62616a]"/><h3 className="display-font text-3xl">Coming soon</h3><p className="mt-3 text-sm text-[#62616a]">새로운 작업을 준비하고 있습니다.</p></article>)}
+        </div>
       </div>
-    </div>
-  );
+    </section>
+  </div>;
 }

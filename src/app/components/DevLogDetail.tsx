@@ -13,13 +13,13 @@ export default function DevLogPageTagName({ post }: Props) {
   return (
     <span
       className={clsx(
-        "py-1 px-2 rounded-full text-xs",
-        tagName === "React" && "bg-blue-400",
-        tagName === "TypeScript" && "bg-sky-300",
-        tagName === "HTML/CSS" && "bg-green-300",
-        tagName === "Next.js" && "bg-amber-100",
+        "border border-black/10 bg-[#f5f2ed] px-2.5 py-1 text-[11px] tracking-wide text-[#4d4e57]",
+        tagName === "React" && "bg-[#d9e4ed]",
+        tagName === "TypeScript" && "bg-[#dce7ef]",
+        tagName === "HTML/CSS" && "bg-[#dfe8d6]",
+        tagName === "Next.js" && "bg-[#ebe7e1]",
         !["React", "TypeScript", "HTML/CSS", "Next.js"].includes(tagName) &&
-          "bg-gray-300"
+          "bg-[#e2dde6]"
       )}
     >
       {tagName}

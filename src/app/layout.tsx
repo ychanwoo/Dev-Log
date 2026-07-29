@@ -4,8 +4,8 @@ import FooterPage from "./Footer/page";
 import HeaderPage from "./Header/page";
 
 export const metadata: Metadata = {
-  title: "Dev Log",
-  description: "Dev Log 보관소 입니다.",
+  title: { default: "ychwoo — Dev Log", template: "%s | ychwoo" },
+  description: "프론트엔드 개발과 배움의 기록.",
   icons: {
     icon: "/favicon.ico",
   },
@@ -18,7 +18,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko">
-      <body className="flex flex-col min-h-screen">
+      <body className="flex min-h-screen flex-col">
         <HeaderPage />
         <main className="flex-1">{children}</main>
         <FooterPage />

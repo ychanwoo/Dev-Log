@@ -53,29 +53,34 @@ export default async function DevLogPage({
   const posts = filteredPosts.slice(startIndex, endIndex);
 
   return (
-    <div className="container mx-auto px-4 py-15">
+    <div className="min-h-[70vh] bg-[#f5f2ed] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-14 flex flex-wrap items-end justify-between gap-5 border-b border-black/15 pb-8">
+          <div><p className="eyebrow mb-4">Notes on building</p><h1 className="display-font text-5xl tracking-tight sm:text-6xl">Dev Log</h1></div>
+          <p className="max-w-xs text-sm leading-6 text-[#62616a]">프론트엔드 개발 과정에서 배우고 기록한 내용을 모아둡니다.</p>
+        </div>
       {/* 한 페이지에 3x3 9개 씩 */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-10 mb-12">
+      <div className="grid grid-cols-1 gap-x-7 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
         {posts.map((post) => (
           <div
             key={post.slug}
-            className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow"
+            className="group overflow-hidden border border-black/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_rgba(32,32,39,0.12)]"
           >
             <Link href={`/posts/${(post as Post).slug}`} className="">
-              <div className="relative h-55">
+              <div className="relative h-56 overflow-hidden">
                 <Image
                   src={(post as Post).image}
                   alt={`${(post as Post).title} Log thumbnail`}
                   fill
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <div className="p-4">
-                <h2 className="text-lg font-semibold mb-2">
+              <div className="p-5">
+                <h2 className="display-font mb-5 text-2xl leading-tight tracking-tight">
                   {(post as Post).title}
                 </h2>
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-500">
+                  <span className="text-xs tracking-wide text-[#62616a]">
                     {(post as Post).date}
                   </span>
                   <DevLogPageTagName post={post} />
@@ -86,6 +91,7 @@ export default async function DevLogPage({
         ))}
       </div>
       <Pagination currentPage={currentPage} totalPage={totalPages} />
+      </div>
     </div>
   );
 }

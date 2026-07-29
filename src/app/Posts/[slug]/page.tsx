@@ -8,7 +8,7 @@ import rehypePrism from "rehype-prism-plus";
 export default async function DevLogDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
 
@@ -35,10 +35,12 @@ export default async function DevLogDetailPage({
   });
 
   return (
-    <div className="bg-[#F3F3F3]">
-      <article className="prose mx-auto py-20">
-        <h1>{data.title}</h1>
-        <p>{data.date}</p>
+    <div className="min-h-[70vh] bg-[#f5f2ed] px-5 py-14 sm:px-8 lg:py-20">
+      <article className="prose prose-lg mx-auto max-w-3xl prose-headings:font-normal prose-p:leading-8">
+        <header className="mb-14 border-b border-black/15 pb-10">
+          <p className="eyebrow mb-5">Dev Log · {data.date}</p>
+          <h1 className="display-font !mb-0 text-5xl leading-tight tracking-tight sm:text-6xl">{data.title}</h1>
+        </header>
         {mdxContent}
       </article>
     </div>

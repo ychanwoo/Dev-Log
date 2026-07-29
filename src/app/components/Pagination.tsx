@@ -24,31 +24,31 @@ export default function Pagination({
   if (totalPage <= 1) return null;
 
   return (
-    <div className="flex justify-center items-center space-x-4 mt-8">
+    <div className="mt-12 flex items-center justify-center gap-4">
       {/* 이전 페이지 버튼 */}
       <Link
         href={createPageUrl(currentPage - 1)}
-        className={`px-4 py-2 rounded-md transition-colors ${
+        className={`rounded-full px-4 py-2 text-sm transition-colors ${
           currentPage === 1
-            ? "bg-gray-100 text-gray-400 cursor-not-allowed pointer-events-none"
-            : "bg-white text-gray-700 hover:bg-gray-50 border border-gray-300"
+            ? "cursor-not-allowed bg-black/5 text-gray-400 pointer-events-none"
+            : "border border-black/20 bg-white text-[#202027] hover:bg-[#202027] hover:text-white"
         }`}
       >
         Prev
       </Link>
 
       {/* 현재 & 전체 페이지 표시 */}
-      <span className="px-4 py-2 text-gray-600">
+      <span className="px-2 py-2 text-sm text-[#62616a]">
         {currentPage} / {totalPage}
       </span>
 
       {/* 다음 페이지 버튼 */}
       <Link
         href={createPageUrl(currentPage + 1)}
-        className={`px-4 py-2 rounded-md transition-colors ${
+        className={`rounded-full px-4 py-2 text-sm transition-colors ${
           currentPage === totalPage
-            ? "bg-gray-100 text-gray-400 cursor-not-allowed pointer-events-none"
-            : "bg-white text-gray-700 hover:bg-gray-50 border border-gray-300"
+            ? "cursor-not-allowed bg-black/5 text-gray-400 pointer-events-none"
+            : "border border-black/20 bg-white text-[#202027] hover:bg-[#202027] hover:text-white"
         }`}
       >
         Next

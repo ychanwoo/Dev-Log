@@ -11,10 +11,7 @@ export default function HeaderPage() {
   // * Projects 부분으로 이동
   const handleScrollToProjects = () => {
     if (pathname === "/") {
-      window.scrollTo({
-        top: 1940,
-        behavior: "smooth",
-      });
+      document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -31,29 +28,29 @@ export default function HeaderPage() {
     <>
       {/* 경로에 /post가 포함되지 않는 경우 */}
       {!isPathContainPosts && (
-        <header className="bg-white shadow-xl border-b-1 border-b-[#7F7E82] sticky top-0 z-50">
-          <div className="mx-auto px-4 py-5 sm:px-6 lg:px-8 h-18 bg-[#E9E6E1]">
+        <header className="sticky top-0 z-50 border-b border-black/10 bg-[#f5f2ed]/90 backdrop-blur-md">
+          <div className="mx-auto flex h-18 max-w-7xl items-center px-5 sm:px-8">
             {/* 헤더바 */}
-            <div className="flex place-content-between">
+            <div className="flex w-full items-center justify-between">
               {/* 이름 */}
-              <div className="pl-3">
+              <div>
                 <Link href="/" className="flex items-center">
-                  <span className="text-2xl font-light text-[#111111]">
+                  <span className="display-font text-2xl tracking-tight">
                     ychwoo
                   </span>
                 </Link>
               </div>
               {/* 프로젝트 및 DevLog 버튼 */}
-              <div className="pr-3 flex space-x-5">
+              <div className="flex items-center gap-5">
                 <button
                   onClick={handleScrollToProjects}
-                  className="text-gray-500 text-sm hover:underline"
+                  className="text-sm text-[#62616a] transition-colors hover:text-[#202027]"
                 >
                   Projects
                 </button>
-                <button className="text-white bg-black px-3 text-sm rounded-xl hover:bg-gray-800">
-                  <Link href="/posts">Dev Log</Link>
-                </button>
+                <Link href="/posts" className="rounded-full bg-[#202027] px-4 py-2 text-sm text-white transition-colors hover:bg-[#b77169]">
+                  Dev Log
+                </Link>
               </div>
             </div>
           </div>
@@ -61,20 +58,20 @@ export default function HeaderPage() {
       )}
       {/* 경로에 /post가 포함되는 경우 */}
       {isPathContainPosts && (
-        <header className="bg-white shadow-xl sticky top-0 z-50">
-          <div className="mx-auto px-4 py-5 sm:px-6 lg:px-8 h-18 bg-[#F3F3F3]">
+        <header className="sticky top-0 z-50 border-b border-black/10 bg-[#f5f2ed]/90 backdrop-blur-md">
+          <div className="mx-auto flex min-h-18 max-w-7xl items-center px-5 py-4 sm:px-8">
             {/* 헤더바 */}
-            <div className="flex place-content-start gap-10">
+            <div className="flex w-full flex-wrap items-center gap-x-8 gap-y-3">
               {/* 이름 */}
-              <div className="pl-3">
+              <div>
                 <Link href="/" className="flex items-center">
-                  <span className="text-2xl font-light text-[#111111]">
+                  <span className="display-font text-2xl tracking-tight">
                     Dev Log
                   </span>
                 </Link>
               </div>
               {/* filter 목록 */}
-              <div className="pt-1.5 space-x-5">
+              <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#62616a]">
                 <Link
                   href="/posts"
                   className="relative after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:w-full after:h-[2px] after:bg-[#545454] after:scale-x-0 after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100"
@@ -105,9 +102,9 @@ export default function HeaderPage() {
                 >
                   Next.js
                 </Link>
-              </div>
+              </nav>
               {/* 프로젝트 및 DevLog 버튼 */}
-              <div className="pr-3 flex space-x-5 ml-auto">
+              <div className="ml-auto flex items-center gap-5">
                 <button
                   disabled={true}
                   onClick={handleScrollToProjects}
@@ -115,9 +112,7 @@ export default function HeaderPage() {
                 >
                   Projects
                 </button>
-                <button className="text-white bg-black px-3 text-sm rounded-xl hover:bg-gray-800">
-                  <Link href="/">home</Link>
-                </button>
+                <Link href="/" className="rounded-full bg-[#202027] px-4 py-2 text-sm text-white transition-colors hover:bg-[#b77169]">Home</Link>
               </div>
             </div>
           </div>
