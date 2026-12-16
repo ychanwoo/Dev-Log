@@ -35,7 +35,7 @@ export default async function DevLogDetailPage({
       <article className="prose prose-lg mx-auto max-w-3xl prose-headings:font-normal prose-p:leading-8">
         <header className="mb-14 border-b border-black/15 pb-10">
           <p className="eyebrow mb-5">Dev Log · {post.date}</p>
-          <h1 className="display-font !mb-0 text-5xl leading-tight tracking-tight sm:text-6xl">{post.title}</h1>
+          <h1 className="display-font !mb-0 break-keep text-balance text-4xl leading-tight tracking-tight sm:text-6xl">{post.title}</h1>
         </header>
         {mdxContent}
       </article>
