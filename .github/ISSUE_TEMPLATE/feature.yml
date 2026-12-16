@@ -1,0 +1,26 @@
+name: "Feat"
+description: "기능을 제안합니다"
+title: "[Feat] "
+labels: ["✨feat"]
+body:
+  - type: markdown
+    attributes:
+      value: "공개 이슈입니다. 개인정보와 비공개 자료는 제외해 주세요."
+  - type: textarea
+    id: section-1
+    attributes:
+      label: "해결할 문제와 사용자"
+    validations:
+      required: true
+  - type: textarea
+    id: section-2
+    attributes:
+      label: "제안하는 동작"
+    validations:
+      required: true
+  - type: textarea
+    id: section-3
+    attributes:
+      label: "완료 조건"
+    validations:
+      required: true
