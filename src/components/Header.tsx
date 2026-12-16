@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 
-export default function HeaderPage() {
+export default function Header() {
   const pathname = usePathname();
   const [isPathContainPosts, setIsPathContainPosts] = useState(false);
 
@@ -15,7 +15,7 @@ export default function HeaderPage() {
     }
   };
 
-  //* 경로가 /Posts로 시작할 경우
+  //* 경로가 /posts로 시작할 경우
   useEffect(() => {
     if (pathname.startsWith("/posts")) {
       setIsPathContainPosts(true);

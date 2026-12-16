@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import FooterPage from "./Footer/page";
-import HeaderPage from "./Header/page";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 
 export const metadata: Metadata = {
   title: { default: "ychwoo — Dev Log", template: "%s | ychwoo" },
@@ -19,9 +19,9 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body className="flex min-h-screen flex-col">
-        <HeaderPage />
+        <Header />
         <main className="flex-1">{children}</main>
-        <FooterPage />
+        <Footer />
       </body>
     </html>
   );
