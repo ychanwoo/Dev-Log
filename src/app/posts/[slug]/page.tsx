@@ -1,9 +1,13 @@
-import path from "path";
-import fs from "fs";
-import matter from "gray-matter";
+import { postSlugs, readPost } from "@/lib/posts";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import rehypePrism from "rehype-prism-plus";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return postSlugs().map((slug) => ({ slug }));
+}
 
 export default async function DevLogDetailPage({
   params,
@@ -12,15 +16,7 @@ export default async function DevLogDetailPage({
 }) {
   const { slug } = await params;
 
-  const filePath = path.join(
-    process.cwd(),
-    "src/app/posts/posts-data",
-    `${slug}.mdx`
-  );
-  const fileContent = fs.readFileSync(filePath, "utf-8");
-
-  // frontmatter 분리
-  const { data, content } = matter(fileContent);
+  const { post, content } = readPost(slug);
 
   // mdx 변환
   const { content: mdxContent } = await compileMDX({
@@ -38,8 +34,8 @@ export default async function DevLogDetailPage({
     <div className="min-h-[70vh] bg-[#f5f2ed] px-5 py-14 sm:px-8 lg:py-20">
       <article className="prose prose-lg mx-auto max-w-3xl prose-headings:font-normal prose-p:leading-8">
         <header className="mb-14 border-b border-black/15 pb-10">
-          <p className="eyebrow mb-5">Dev Log · {data.date}</p>
-          <h1 className="display-font !mb-0 text-5xl leading-tight tracking-tight sm:text-6xl">{data.title}</h1>
+          <p className="eyebrow mb-5">Dev Log · {post.date}</p>
+          <h1 className="display-font !mb-0 text-5xl leading-tight tracking-tight sm:text-6xl">{post.title}</h1>
         </header>
         {mdxContent}
       </article>

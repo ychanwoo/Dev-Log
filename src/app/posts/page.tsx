@@ -1,11 +1,8 @@
-import fs from "fs";
-import path from "path";
-import matter from "gray-matter";
+import { postSlugs, readPost } from "@/lib/posts";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, BookOpenText, Layers3 } from "lucide-react";
 import DevLogPageTagName from "@/components/DevLogDetail";
-import { Post } from "@/types/post";
 import Pagination from "@/components/Pagination";
 
 export default async function DevLogPage({
@@ -17,25 +14,7 @@ export default async function DevLogPage({
   const currentPage = Number(params.page) || 1;
   const postsPerPage = 9; // 한 페이지당 게시물 개수
 
-  // Posts 폴더 경로
-  const postDir = path.join(process.cwd(), "src/app/posts/posts-data");
-
-  // mdx 파일 리스트 읽기
-  const files = fs.readdirSync(postDir).filter((file) => file.endsWith(".mdx"));
-
-  // 파일 별로 fromtmatter 작성
-  const allPosts: Post[] = files.map((filename) => {
-    const filePath = path.join(postDir, filename);
-    const fileContent = fs.readFileSync(filePath, "utf-8");
-    const { data } = matter(fileContent);
-
-    return {
-      slug: filename.replace(".mdx", ""),
-      ...data,
-    } as Post;
-  });
-
-  // * 작성일 기준으로 정렬 (내림차순)
+  const allPosts = postSlugs().map((slug) => readPost(slug).post);
   allPosts.sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
