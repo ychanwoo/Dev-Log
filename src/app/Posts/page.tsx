@@ -4,9 +4,9 @@ import matter from "gray-matter";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, BookOpenText, Layers3 } from "lucide-react";
-import DevLogPageTagName from "../components/DevLogDetail";
-import { Post } from "../types/post";
-import Pagination from "../components/Pagination";
+import DevLogPageTagName from "@/components/DevLogDetail";
+import { Post } from "@/types/post";
+import Pagination from "@/components/Pagination";
 
 export default async function DevLogPage({
   searchParams,

@@ -1,6 +1,6 @@
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 
-export default function FooterPage() {
+export default function Footer() {
   return (
     <footer id="contact" className="relative overflow-hidden bg-[#202027] px-5 py-16 text-[#f5f2ed] sm:px-8 lg:px-12 lg:py-24">
       <div className="pointer-events-none absolute -right-24 -top-28 h-[25rem] w-[25rem] rounded-full border border-white/10" />
