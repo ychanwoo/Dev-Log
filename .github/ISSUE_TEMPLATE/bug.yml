@@ -1,0 +1,26 @@
+name: "Bug"
+description: "오류를 제보합니다"
+title: "[Bug] "
+labels: ["🐞bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "공개 이슈입니다. 개인정보와 비공개 자료는 제외해 주세요."
+  - type: textarea
+    id: section-1
+    attributes:
+      label: "발생 환경과 재현 순서"
+    validations:
+      required: true
+  - type: textarea
+    id: section-2
+    attributes:
+      label: "실제 결과"
+    validations:
+      required: true
+  - type: textarea
+    id: section-3
+    attributes:
+      label: "기대 결과"
+    validations:
+      required: true

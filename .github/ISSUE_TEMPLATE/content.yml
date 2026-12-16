@@ -1,0 +1,26 @@
+name: "Content"
+description: "게시글이나 포트폴리오 내용을 추가하거나 수정합니다"
+title: "[Content] "
+labels: ["📄docs"]
+body:
+  - type: markdown
+    attributes:
+      value: "공개 이슈입니다. 개인정보와 비공개 자료는 제외해 주세요."
+  - type: textarea
+    id: section-1
+    attributes:
+      label: "주제와 대상 독자"
+    validations:
+      required: true
+  - type: textarea
+    id: section-2
+    attributes:
+      label: "작성 범위와 공개 가능한 근거"
+    validations:
+      required: true
+  - type: textarea
+    id: section-3
+    attributes:
+      label: "발행 전 확인 사항"
+    validations:
+      required: true
