@@ -29,15 +29,15 @@ git switch -c chore/1-project-convention
 
 ## 검증과 병합
 
-Node.js 22 환경에서 다음 명령을 실행합니다.
+프로젝트 루트에서 Node.js 22를 사용합니다. nvm을 사용하면 `.nvmrc`를 읽도록 `nvm install`과 `nvm use`를 실행합니다. PR CI도 같은 파일을 사용합니다.
 
 ```sh
 npm ci
-npx tsc --noEmit
-npm run lint
-npm run build
+npm run check
 git push -u origin HEAD
 ```
+
+`npm run check`는 CI와 같은 순서로 타입 검사(`npm run typecheck`), 린트(`npm run lint`), 공개 글 검사(`npm test`), 프로덕션 빌드(`npm run build`)를 실행합니다. 경고가 발생해도 린트가 실패합니다. 글 검사에서 실패하면 출력된 MDX 파일의 제목, 날짜, 태그, 본문과 `public` 아래 썸네일 경로의 대소문자를 확인합니다.
 
 1. main을 대상으로 PR을 열고 변경 이유와 검사 결과를 한국어로 작성합니다. 화면 변경은 모바일과 데스크톱에서 확인하고 전후 이미지를 첨부합니다.
 2. 이슈가 완전히 해결되면 본문에 `Closes #1`처럼 실제 번호를 적습니다. 여러 PR로 나누면 마지막 PR 전까지 `Refs #1`을 사용합니다.
