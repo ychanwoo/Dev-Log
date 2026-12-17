@@ -1,5 +1,6 @@
 "use client";
 
+import { projects, type Project, type ProjectSlug } from "@/lib/projects";
 import Image from "next/image";
 import { ArrowDownRight, ArrowUpRight, BadgePlus, CircleFadingArrowUp, Github, Goal, MapPin, ScanLine, ShoppingBag, type LucideIcon } from "lucide-react";
 import Link from "next/link";
@@ -21,45 +22,11 @@ const goals: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: CircleFadingArrowUp, title: "Yearly", text: "하나 이상의 프로젝트를 완성하기" },
 ];
 
-const projects = [
-  {
-    number: "01 / 03",
-    name: "ShoePlan",
-    label: "AI-powered running-shoe care",
-    period: "Feb — May 2026",
-    icon: ScanLine,
-    tone: "from-[#e2b8b2] via-[#d8a8a2] to-[#c98f89]",
-    description: "A service for managing running-shoe lifespan through YOLO-based outsole-wear pattern analysis.",
-    contribution: "Built the product experience around mileage tracking and AI wear analysis.",
-    stack: ["Next.js", "FastAPI", "YOLO", "ONNX Runtime", "Supabase"],
-    href: "https://github.com/ychanwoo/ShoePlan",
-  },
-  {
-    number: "02 / 03",
-    name: "Bomnae Masil",
-    label: "Local experience & quest platform",
-    period: "Jul 31 — Aug 1, 2026",
-    icon: MapPin,
-    tone: "from-[#d7c788] via-[#c7b77e] to-[#a99a62]",
-    description: "A Chuncheon Hackathon project for discovering local experiences and transit-friendly quests.",
-    contribution: "Shaped a visitor journey that connects small businesses, local stories, and movement through the city.",
-    stack: ["Hackathon", "Local data", "Service design"],
-    award: "Effort Award · Chuncheon Data Utilization Hackathon",
-    href: "https://github.com/ychanwoo/bomnae-masil",
-  },
-  {
-    number: "03 / 03",
-    name: "Hobbism",
-    label: "Hobby commerce & community",
-    period: "Jul — Aug 2025",
-    icon: ShoppingBag,
-    tone: "from-[#e6e1e9] via-[#d9d4df] to-[#beb7c8]",
-    description: "A hobby-centered platform combining shopping, community feeds, character growth, and live commerce.",
-    contribution: "Built core commerce and community features in a five-person team.",
-    stack: ["React", "TypeScript", "Next.js"],
-    href: "https://github.com/ychanwoo/Hobbism",
-  },
-];
+const projectStyles: Record<ProjectSlug, { icon: LucideIcon; tone: string }> = {
+  "shoeplan": { icon: ScanLine, tone: "from-[#e2b8b2] via-[#d8a8a2] to-[#c98f89]" },
+  "bomnae-masil": { icon: MapPin, tone: "from-[#d7c788] via-[#c7b77e] to-[#a99a62]" },
+  "hobbism": { icon: ShoppingBag, tone: "from-[#e6e1e9] via-[#d9d4df] to-[#beb7c8]" },
+};
 
 function StackGrid({ items }: { items: typeof frontend }) {
   const accents = ["#d8a8a2", "#c7b77e", "#c8c1d2", "#b8c7c0", "#d7c788", "#cfb5b0", "#bfc8d6"];
@@ -74,8 +41,8 @@ function StackGrid({ items }: { items: typeof frontend }) {
   </div>;
 }
 
-function ProjectArtwork({ project }: { project: (typeof projects)[number] }) {
-  if (project.name === "ShoePlan") {
+function ProjectArtwork({ project }: { project: Project }) {
+  if (project.slug === "shoeplan") {
     return <div className="relative h-36 overflow-hidden border border-[#202027]/20 bg-[#f7e4e1]/45">
       <div className="absolute left-1/2 top-1/2 h-26 w-26 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#202027]/30" />
       <div className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#202027]/45" />
@@ -85,7 +52,7 @@ function ProjectArtwork({ project }: { project: (typeof projects)[number] }) {
     </div>;
   }
 
-  if (project.name === "Bomnae Masil") {
+  if (project.slug === "bomnae-masil") {
     return <div className="relative h-36 overflow-hidden border border-[#202027]/20 bg-[#eee4b9]/45">
       <div className="absolute inset-0 opacity-35 [background-image:linear-gradient(rgba(32,32,39,.45)_1px,transparent_1px),linear-gradient(90deg,rgba(32,32,39,.45)_1px,transparent_1px)] [background-size:30px_30px]" />
       <div className="absolute left-[18%] top-[28%] h-3 w-3 rounded-full bg-[#202027] shadow-[0_0_0_5px_rgba(32,32,39,.16)]" />
@@ -152,12 +119,13 @@ export default function RootPage() {
     <section id="projects" className="scroll-mt-18 border-b border-black/15 px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
       <div className="mx-auto max-w-7xl"><div className="mb-12 flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow mb-4">Selected work</p><h2 className="display-font text-5xl tracking-tight">Projects archive</h2></div><p className="whitespace-nowrap text-xs leading-6 text-[#62616a]">작은 아이디어를 실제로 사용할 수 있는 경험으로 옮긴 작업들입니다.</p></div>
         <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
-          {projects.map((project) => {
-            const ProjectIcon = project.icon;
-            return <motion.article key={project.name} whileHover={{ y: -7 }} transition={{ type: "spring", stiffness: 280, damping: 19 }} className={`group relative flex min-h-[34rem] flex-col overflow-hidden border border-[#202027]/20 bg-gradient-to-br p-5 shadow-[5px_6px_0_rgba(32,32,39,0.12)] transition-shadow duration-300 hover:shadow-[9px_11px_0_rgba(32,32,39,0.2)] sm:p-6 ${project.tone}`}>
-              <div className="pointer-events-none absolute -right-6 -top-12 select-none text-[10rem] font-black leading-none tracking-tighter text-[#202027]/[0.055] transition-transform duration-500 group-hover:translate-x-[-8px] group-hover:translate-y-2">{project.number.slice(0, 2)}</div>
+          {projects.map((project, index) => {
+            const { icon: ProjectIcon, tone } = projectStyles[project.slug];
+            const number = String(index + 1).padStart(2, "0");
+            return <motion.article key={project.slug} whileHover={{ y: -7 }} transition={{ type: "spring", stiffness: 280, damping: 19 }} className={`group relative flex min-h-[34rem] flex-col overflow-hidden border border-[#202027]/20 bg-gradient-to-br p-5 shadow-[5px_6px_0_rgba(32,32,39,0.12)] transition-shadow duration-300 hover:shadow-[9px_11px_0_rgba(32,32,39,0.2)] sm:p-6 ${tone}`}>
+              <div className="pointer-events-none absolute -right-6 -top-12 select-none text-[10rem] font-black leading-none tracking-tighter text-[#202027]/[0.055] transition-transform duration-500 group-hover:translate-x-[-8px] group-hover:translate-y-2">{number}</div>
               <div className="relative flex items-start justify-between gap-4">
-                <span className="rounded-full border border-[#202027]/25 bg-[#f5f2ed]/40 px-2.5 py-1 text-[0.65rem] tracking-[0.14em]">{project.number}</span>
+                <span className="rounded-full border border-[#202027]/25 bg-[#f5f2ed]/40 px-2.5 py-1 text-[0.65rem] tracking-[0.14em]">{number} / {String(projects.length).padStart(2, "0")}</span>
                 <ProjectIcon size={24} strokeWidth={1.25} aria-hidden="true" />
               </div>
               <div className="relative mt-6">

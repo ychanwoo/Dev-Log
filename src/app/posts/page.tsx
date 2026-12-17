@@ -1,4 +1,4 @@
-import { postSlugs, readPost } from "@/lib/posts";
+import { listPosts } from "@/lib/posts";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, BookOpenText, Layers3 } from "lucide-react";
@@ -14,15 +14,12 @@ export default async function DevLogPage({
   const currentPage = Number(params.page) || 1;
   const postsPerPage = 9; // 한 페이지당 게시물 개수
 
-  const allPosts = postSlugs().map((slug) => readPost(slug).post);
-  allPosts.sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
+  const allPosts = listPosts();
 
   // * filter 기능
   const selectedTag = params.tag;
   const filteredPosts = selectedTag
-    ? allPosts.filter((post) => post.tags?.includes(selectedTag))
+    ? allPosts.filter((post) => post.tags.includes(selectedTag))
     : allPosts;
 
   //* pagination (필터링된 결과에 적용)
@@ -31,7 +28,7 @@ export default async function DevLogPage({
   const startIndex = (currentPage - 1) * postsPerPage;
   const endIndex = startIndex + postsPerPage;
   const posts = filteredPosts.slice(startIndex, endIndex);
-  const tags = ["All", ...Array.from(new Set(allPosts.flatMap((post) => Array.isArray(post.tags) ? post.tags : [post.tags])))];
+  const tags = ["All", ...Array.from(new Set(allPosts.flatMap((post) => post.tags)))];
   const featuredPost = posts[0];
   const archivePosts = posts.slice(1);
 
