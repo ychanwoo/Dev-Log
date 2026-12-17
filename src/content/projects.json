@@ -1,0 +1,44 @@
+{
+  "shoeplan": {
+    "name": "ShoePlan",
+    "label": "AI-powered running-shoe care",
+    "period": "Feb — May 2026",
+    "description": "A service for managing running-shoe lifespan through YOLO-based outsole-wear pattern analysis.",
+    "contribution": "Built the product experience around mileage tracking and AI wear analysis.",
+    "stack": [
+      "Next.js",
+      "FastAPI",
+      "YOLO",
+      "ONNX Runtime",
+      "Supabase"
+    ],
+    "href": "https://github.com/ychanwoo/ShoePlan"
+  },
+  "bomnae-masil": {
+    "name": "Bomnae Masil",
+    "label": "Local experience & quest platform",
+    "period": "Jul 31 — Aug 1, 2026",
+    "description": "A Chuncheon Hackathon project for discovering local experiences and transit-friendly quests.",
+    "contribution": "Shaped a visitor journey that connects small businesses, local stories, and movement through the city.",
+    "stack": [
+      "Hackathon",
+      "Local data",
+      "Service design"
+    ],
+    "award": "Effort Award · Chuncheon Data Utilization Hackathon",
+    "href": "https://github.com/ychanwoo/bomnae-masil"
+  },
+  "hobbism": {
+    "name": "Hobbism",
+    "label": "Hobby commerce & community",
+    "period": "Jul — Aug 2025",
+    "description": "A hobby-centered platform combining shopping, community feeds, character growth, and live commerce.",
+    "contribution": "Built core commerce and community features in a five-person team.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Next.js"
+    ],
+    "href": "https://github.com/ychanwoo/Hobbism"
+  }
+}
