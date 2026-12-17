@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { isProjectSlug, type ProjectSlug } from "@/lib/projects";
 import type { Post } from "@/types/post";
 
 const directory = path.join(process.cwd(), "src/content/posts");
@@ -14,12 +15,25 @@ export function postSlugs() {
 export function readPost(slug: string) {
   const source = fs.readFileSync(path.join(directory, `${slug}.mdx`), "utf8");
   const { data, content } = matter(source);
+  const { projectSlug } = data;
+  if (projectSlug !== undefined && !isProjectSlug(projectSlug)) {
+    throw new Error(`${slug}.mdx: unknown projectSlug "${projectSlug}"`);
+  }
+
   const post: Post = {
     slug,
     title: data.title,
     date: data.date,
-    tags: data.tags,
+    tags: Array.isArray(data.tags) ? data.tags : [data.tags],
+    projectSlug,
     image: data.image,
   };
   return { post, content };
+}
+
+export function listPosts(projectSlug?: ProjectSlug): Post[] {
+  return postSlugs()
+    .map((slug) => readPost(slug).post)
+    .filter((post) => projectSlug === undefined || post.projectSlug === projectSlug)
+    .sort((a, b) => b.date.localeCompare(a.date));
 }

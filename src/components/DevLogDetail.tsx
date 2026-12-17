@@ -8,7 +8,7 @@ interface Props {
 }
 
 export default function DevLogPageTagName({ post }: Props) {
-  const tagName = Array.isArray(post.tags) ? post.tags[0] : post.tags;
+  const tagName = post.tags[0];
 
   return (
     <span
