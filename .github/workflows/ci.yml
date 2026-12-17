@@ -25,3 +25,42 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+
+  preview:
+    if: contains(github.event.pull_request.body, '<!-- devlog-preview:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: after
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: before
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: after/.nvmrc
+      - name: Prepare Chrome checks
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          npm ci --prefix after/.github/visual --ignore-scripts
+      - name: Build and capture both revisions
+        run: |
+          for phase in before after; do
+            (cd "$phase" && npm ci && npm run build)
+            node after/.github/visual/capture.mjs "$phase" "$phase" previews
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: devlog-preview-${{ github.event.pull_request.head.sha }}
+          path: previews/
+          retention-days: 7
+          if-no-files-found: error
