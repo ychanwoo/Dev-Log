@@ -50,3 +50,20 @@ git push -u origin HEAD
 - `src/lib/projects.ts`의 `Project` 타입에 맞춰 공개 가능한 정보만 입력합니다. 아이콘과 색상은 홈의 `projectStyles`에 같은 키로 지정합니다.
 - 프로젝트와 관련된 글은 `src/content/posts`의 MDX 상단에 `projectSlug: hobbism`처럼 기존 키를 적습니다. 관련 프로젝트가 없으면 생략합니다. 파일 이름은 글 URL이므로 그대로 유지합니다.
 - 서버에서 `listPosts()`는 전체 공개 글을, `listPosts("hobbism")`은 연결된 글만 최신순으로 반환합니다. `npm test`로 참조 오류를 확인합니다.
+
+### PR 화면 비교
+
+공개 화면을 변경하면 PR 생성 시 본문에 다음과 같이 비교할 경로를 적습니다.
+
+```html
+<!-- devlog-preview: / /about /posts /posts/type-inference -->
+```
+
+공백으로 구분한 공개 경로를 최대 12개까지 지정합니다. 새 페이지는 진입 경로도 포함합니다.
+경로에 영문, 숫자, 밑줄, 하이픈과 슬래시를 쓸 수 있고 목록은 `?page=2` 형태를 지원합니다.
+본문을 나중에 수정했다면 다음 커밋을 푸시할 때 적용됩니다.
+
+CI의 preview 작업은 기준 커밋과 PR 커밋을 각각 빌드해 Chrome에서 1440×900, 390×844로 검사합니다.
+변경 후 HTTP 오류, 빈 화면이나 가로 넘침이 있으면 실패합니다. 기준 화면의 404는 기록만 남깁니다.
+Actions에서 7일간 제공하는 devlog-preview 결과의 JSON과 PNG를 함께 검토합니다.
+화면에 개인 정보가 포함된 경로는 지정하지 않습니다.
