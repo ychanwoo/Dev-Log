@@ -1,6 +1,7 @@
 "use client";
 
 import { projects, type Project, type ProjectSlug } from "@/lib/projects";
+import BrandPortrait from "@/components/BrandPortrait";
 import Image from "next/image";
 import { ArrowDownRight, ArrowUpRight, BadgePlus, CircleFadingArrowUp, Github, Goal, MapPin, ScanLine, ShoppingBag, type LucideIcon } from "lucide-react";
 import Link from "next/link";
@@ -73,23 +74,26 @@ function ProjectArtwork({ project }: { project: Project }) {
 
 export default function RootPage() {
   return <div className="overflow-hidden bg-paper">
-    <section className="relative flex min-h-[calc(100svh-4.5rem)] items-end border-b border-black/15 bg-mist px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
-      <div className="absolute inset-x-0 top-0 mx-auto h-px max-w-7xl bg-white/40" />
-      <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-[1.35fr_.65fr] lg:items-end">
-        <div className="max-w-3xl">
-          <p className="eyebrow mb-7">Frontend developer · Cheonan</p>
-          <h1 className="display-font text-5xl leading-[0.96] tracking-[-0.055em] sm:text-7xl lg:text-[6.5rem]">Building quiet,<br /><em className="font-normal">useful</em> experiences.</h1>
-          <p className="mt-8 max-w-md text-base leading-7 text-muted">안녕하세요, 우영찬입니다.<br />사용자에게 자연스럽고 오래 남는 인터페이스를 만들고,<br />그 과정의 생각과 배움을 기록합니다.</p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link href="/posts" className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm text-white transition-all hover:-translate-y-0.5 hover:bg-track">Read Dev Log <ArrowUpRight size={15} /></Link>
-            <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-ink/40 px-5 py-3 text-sm transition-colors hover:bg-white/45">Contact <ArrowDownRight size={15} /></a>
+    <section aria-labelledby="brand-name" className="border-b border-ink/20 px-gutter py-section">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:min-h-[65svh] lg:grid-cols-[1.3fr_1fr]">
+        <div>
+          <p className="eyebrow mb-6 flex items-center gap-3 text-track" lang="en">
+            <span className="h-px w-9 bg-current" aria-hidden="true" />
+            AI · Data · Frontend
+          </p>
+          <h1 id="brand-name" lang="en" className="display-font text-[clamp(3.25rem,14vw,8.25rem)] leading-[0.91] tracking-[-0.055em] lg:text-[clamp(5rem,9vw,8.25rem)]">
+            Youngchan<br /><em className="font-normal text-track">Woo</em>
+            <span lang="ko" className="ml-5 inline-block font-sans text-[0.25em] font-medium tracking-normal">우영찬</span>
+          </h1>
+          <p className="mt-8 max-w-[29rem] text-base leading-[1.85] text-muted sm:text-lg">
+            러닝을 좋아하는 프론트엔드 개발자입니다. ShoePlan에서는 주행 거리와 AI가 분석한 밑창 마모 패턴을 한눈에 볼 수 있도록 만들었습니다.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href="/posts" className="brand-action brand-action-primary">Read Dev Log <ArrowUpRight size={16} /></Link>
+            <a href="#contact" className="brand-action">Contact <ArrowDownRight size={16} /></a>
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-xs justify-self-end lg:max-w-sm">
-          <div className="absolute -inset-4 border border-white/45" />
-          <Image src="/profile.png" alt="우영찬 프로필 사진" width={420} height={420} priority className="relative aspect-square w-full object-cover grayscale-[15%]" />
-          <p className="mt-3 text-right text-xs tracking-wide text-muted">01 — PERSONAL ARCHIVE</p>
-        </div>
+        <BrandPortrait />
       </div>
     </section>
 
