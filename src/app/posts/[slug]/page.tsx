@@ -31,7 +31,7 @@ export default async function DevLogDetailPage({
   });
 
   return (
-    <div className="min-h-[70vh] bg-[#f5f2ed] px-5 py-14 sm:px-8 lg:py-20">
+    <div className="min-h-[70vh] bg-paper px-gutter py-section">
       <article className="prose prose-lg mx-auto max-w-3xl prose-headings:font-normal prose-p:leading-8">
         <header className="mb-14 border-b border-black/15 pb-10">
           <p className="eyebrow mb-5">Dev Log · {post.date}</p>
