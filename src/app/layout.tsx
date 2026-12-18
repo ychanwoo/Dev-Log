@@ -4,8 +4,8 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 
 export const metadata: Metadata = {
-  title: { default: "ychwoo — Dev Log", template: "%s | ychwoo" },
-  description: "프론트엔드 개발과 배움의 기록.",
+  title: { default: "우영찬 Youngchan Woo — Dev Log", template: "%s | Youngchan Woo" },
+  description: "러닝과 AI, 데이터를 제품으로 연결하는 프론트엔드 개발자 우영찬의 작업과 기록.",
   icons: {
     icon: "/favicon.ico",
   },

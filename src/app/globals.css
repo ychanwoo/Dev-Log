@@ -2,38 +2,74 @@
 @plugin "@tailwindcss/typography";
 @import "prismjs/themes/prism-tomorrow.css";
 
-:root {
-  --ink: #202027;
-  --muted: #62616a;
-  --paper: #f5f2ed;
-  --mist: #d9d4df;
-  --line: rgba(32, 32, 39, 0.16);
-  --accent: #b77169;
+@theme {
+  --color-paper: #f8f6ef;
+  --color-ink: #192927;
+  --color-muted: #50605c;
+  --color-track: #ac381a;
+  --color-lane: #efc6ac;
+  --color-mist: #e1e9e2;
+  --font-sans: Arial, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+  --font-display: Georgia, "Times New Roman", "AppleMyungjo", "Noto Serif KR", "Noto Serif CJK KR", serif;
+  --spacing-gutter: clamp(1.25rem, 4vw, 3rem);
+  --spacing-section: clamp(3rem, 7vw, 6rem);
 }
 
-* { box-sizing: border-box; }
+@layer base {
+  body {
+    color: var(--color-ink);
+    background: var(--color-paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
 
-html { scroll-behavior: smooth; }
+  :where(h1, h2, h3, p) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
 
-body {
-  color: var(--ink);
-  background: var(--paper);
-  font-family: Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-  -webkit-font-smoothing: antialiased;
+  ::selection { background: var(--color-lane); color: var(--color-ink); }
+
+  :focus-visible {
+    outline: 3px solid var(--color-track);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-paper);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
 }
 
-::selection { background: #d8a8a2; color: var(--ink); }
+@layer components {
+  .display-font { font-family: var(--font-display); }
 
-.display-font { font-family: Georgia, "Times New Roman", "Noto Serif KR", serif; }
+  .eyebrow {
+    color: var(--color-muted);
+    font: 600 0.75rem/1.5 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
 
-.eyebrow {
-  color: var(--muted);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  .brand-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 2.875rem;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 160ms, color 160ms;
+  }
+
+  .brand-action:hover { color: var(--color-track); }
+  .brand-action-primary { background: var(--color-ink); color: white; border-color: transparent; }
+  .brand-action-primary:hover { background: var(--color-track); color: white; }
 }
 
-.prose :where(h1, h2, h3) { font-family: Georgia, "Times New Roman", serif; color: var(--ink); }
-.prose :where(a) { color: #87524d; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.prose :where(code):not(pre code) { color: #9d4d46; background: #eee8e3; border-radius: 0.25rem; padding: 0.15em 0.35em; }
+.prose :where(h1, h2, h3) { font-family: var(--font-display); color: var(--color-ink); }
+.prose :where(a) { color: var(--color-track); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prose :where(code):not(pre code) { color: var(--color-track); background: var(--color-paper); border-radius: 0.25rem; padding: 0.15em 0.35em; }
