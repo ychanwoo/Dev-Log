@@ -121,7 +121,7 @@ export default function RootPage() {
     </section>
 
     <section id="projects" className="scroll-mt-18 border-b border-black/15 px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-      <div className="mx-auto max-w-7xl"><div className="mb-12 flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow mb-4">Selected work</p><h2 className="display-font text-5xl tracking-tight">Projects archive</h2></div><p className="whitespace-nowrap text-xs leading-6 text-muted">작은 아이디어를 실제로 사용할 수 있는 경험으로 옮긴 작업들입니다.</p></div>
+      <div className="mx-auto max-w-7xl"><div className="mb-12 flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow mb-4">Selected work</p><h2 className="display-font text-5xl tracking-tight">Projects archive</h2></div><p className="text-xs leading-6 text-muted">작은 아이디어를 실제로 사용할 수 있는 경험으로 옮긴 작업들입니다.</p></div>
         <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
           {projects.map((project, index) => {
             const { icon: ProjectIcon, tone } = projectStyles[project.slug];
