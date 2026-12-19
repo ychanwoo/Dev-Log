@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 
 export const metadata: Metadata = {
   title: { default: "우영찬 Youngchan Woo — Dev Log", template: "%s | Youngchan Woo" },
-  description: "러닝과 AI, 데이터를 제품으로 연결하는 프론트엔드 개발자 우영찬의 작업과 기록.",
+  description: "AI와 빅데이터를 전공하는 우영찬의 포트폴리오와 블로그. 러닝, 데이터 분석, 웹 서비스 구현 과정을 기록합니다.",
   icons: {
     icon: "/favicon.ico",
   },
@@ -18,7 +18,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko">
-      <body className="flex min-h-screen flex-col">
+      <body id="top" className="flex min-h-screen flex-col">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

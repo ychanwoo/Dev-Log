@@ -77,16 +77,21 @@ export default function RootPage() {
     <section aria-labelledby="brand-name" className="border-b border-ink/20 px-gutter py-section">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:min-h-[65svh] lg:grid-cols-[1.3fr_1fr]">
         <div>
-          <p className="eyebrow mb-6 flex items-center gap-3 text-track" lang="en">
-            <span className="h-px w-9 bg-current" aria-hidden="true" />
-            AI · Data · Frontend
-          </p>
+          <ul aria-label="관심 분야" lang="en" className="mb-7 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs font-semibold text-track">
+            {["AI & Machine Learning", "Data Analysis", "Web Development"].map((topic) => (
+              <li key={topic} className="flex items-center gap-2">
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-track" />
+                {topic}
+              </li>
+            ))}
+          </ul>
           <h1 id="brand-name" lang="en" className="display-font text-[clamp(3.25rem,14vw,8.25rem)] leading-[0.91] tracking-[-0.055em] lg:text-[clamp(5rem,9vw,8.25rem)]">
             Youngchan<br /><em className="font-normal text-track">Woo</em>
             <span lang="ko" className="ml-5 inline-block font-sans text-[0.25em] font-medium tracking-normal">우영찬</span>
           </h1>
           <p className="mt-8 max-w-[29rem] text-base leading-[1.85] text-muted sm:text-lg">
-            러닝을 좋아하는 프론트엔드 개발자입니다. ShoePlan에서는 주행 거리와 AI가 분석한 밑창 마모 패턴을 한눈에 볼 수 있도록 만들었습니다.
+            러닝을 좋아하고 AI와 빅데이터를 전공하고 있습니다.{" "}
+            <span className="block">데이터를 분석하고, 그 결과를 실제 서비스로 구현하는 과정을 좋아합니다.</span>
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/posts" className="brand-action brand-action-primary">Read Dev Log <ArrowUpRight size={16} /></Link>
@@ -103,8 +108,8 @@ export default function RootPage() {
       </div>
       <div className="px-5 py-16 sm:px-8 lg:px-16 lg:py-24">
         <p className="eyebrow mb-7">About</p>
-        <h2 className="display-font max-w-xl text-4xl leading-tight tracking-tight sm:text-5xl">Simple interfaces, considered details.</h2>
-        <p className="mt-7 max-w-xl leading-8 text-muted">새로운 기술을 빠르게 익히되, 화면 위에서는 복잡함을 덜어내는 일을 좋아합니다.<br />개발 과정에서 마주한 문제와 해결의 실마리를 이 공간에 차분히 쌓아갑니다.</p>
+        <h2 className="display-font max-w-xl text-4xl leading-tight tracking-tight sm:text-5xl">From running data to web services.</h2>
+        <p className="mt-7 max-w-xl leading-8 text-muted">러닝을 하다 보면 운동화를 언제 바꿔야 할지 궁금해집니다. ShoePlan에서는 주행 거리와 AI가 분석한 밑창 마모 패턴을 한눈에 볼 수 있도록 만들었습니다.</p>
         <div className="mt-16 space-y-10">
           <div><div className="mb-4 flex items-baseline justify-between"><h3 className="display-font text-2xl">Frontend</h3><span className="text-xs text-muted">01 — 07</span></div><StackGrid items={frontend} /></div>
           <div><div className="mb-4 flex items-baseline justify-between"><h3 className="display-font text-2xl">Data &amp; AI</h3><span className="text-xs text-muted">01 — 04</span></div><StackGrid items={data} /></div>

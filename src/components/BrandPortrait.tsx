@@ -25,9 +25,9 @@ export default function BrandPortrait() {
           <Image src="/profile.png" alt="우영찬 프로필 일러스트" fill sizes="(max-width: 480px) 65vw, 292px" priority />
         </div>
       </div>
-      <figcaption className="eyebrow mt-5 flex justify-between border-t border-ink/30 pt-3" lang="en">
+      <figcaption className="eyebrow mt-5 flex flex-wrap justify-between gap-2 border-t border-ink/30 pt-3" lang="en">
         <span>Youngchan Woo</span>
-        <span>Developer &amp; Runner</span>
+        <span>Running &amp; Data</span>
       </figcaption>
     </figure>
   );

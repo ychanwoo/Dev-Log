@@ -3,7 +3,7 @@ import Image from "next/image"
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'About 페이지 입니다.'
+  description: 'AI와 빅데이터를 전공하는 우영찬의 관심사와 웹 프로젝트, 학습 기록을 소개합니다.'
 }
 
 export default function AboutPage() {
@@ -13,16 +13,16 @@ export default function AboutPage() {
       {/* 헤더 섹션 */}
       <div className="text-center space-y-2">
         <h1 className="display-font text-5xl text-ink">About Me</h1>
-        <p className="text-lg text-muted">안녕하세요, 프론트엔드 개발자 <span className="font-semibold text-track">우영찬</span> 입니다.</p>
+        <p className="text-lg text-muted">러닝을 즐기고, 데이터를 탐구하며, 웹 서비스를 만듭니다.</p>
       </div>
 
       {/* 프로필 이미지 & 기본 정보 */}
       <div className="flex flex-col items-center space-y-2">
         <div className="w-32 h-32 border-4 border-lane rounded-full shadow-lg">
-          <Image src="/profile.png" alt="Profile" width={110} height={110} className="ml-1"/>
+          <Image src="/profile.png" alt="우영찬 프로필 일러스트" width={110} height={110} className="ml-1"/>
         </div>
         <h2 className="text-2xl font-semibold mt-4">우영찬</h2>
-        <p className="text-muted">Frontend Developer</p>
+        <p className="text-muted">AI &amp; Big Data</p>
       </div>
 
       {/* 소개 */}
@@ -30,13 +30,11 @@ export default function AboutPage() {
         <h3 className="text-2xl font-bold">👋 소개</h3>
         <div className="space-y-2 text-ink leading-relaxed">
           <p>
-            안녕하세요! 사용자 경험을 중시하는 프론트엔드 개발자 <span className="font-semibold text-track">우영찬</span> 입니다.
-            <br />
-            아름답고 직관적인 웹 인터페이스를 만드는 것에 열정을 가지고 있습니다.
+            AI와 빅데이터를 전공하고 있습니다. 일상에서 궁금했던 문제를 데이터로 살펴보고,
+            분석한 결과를 웹 서비스로 만드는 데 관심이 있습니다.
           </p>
           <p>
-            새로운 기술을 배우고 적용하는 것을 좋아하며, 특히 사용자 중심의 개발 방법론에 관심이 많습니다. <br />
-            개발하면서 겪은 경험과 학습한 내용을 기록하며 기억하고자 블로그를 만들게 되었습니다.
+            이곳에는 프로젝트에서 마주한 문제와 해결 과정, 새로 배운 기술과 러닝 이야기를 기록합니다.
           </p>
         </div>
       </section>
@@ -76,7 +74,7 @@ export default function AboutPage() {
           <li>새로운 기술 학습 기록</li>
           <li>프로젝트 경험담</li>
           <li>개발 도구 및 라이브러리 리뷰</li>
-          <li>일상 생활과 개발자로서의 성장 이야기</li>
+          <li>러닝과 일상에서 발견한 아이디어</li>
         </ul>
       </section>
 
