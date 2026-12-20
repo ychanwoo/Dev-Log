@@ -3,7 +3,7 @@ import Image from "next/image"
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'AI와 빅데이터를 전공하는 우영찬의 관심사와 웹 프로젝트, 학습 기록을 소개합니다.'
+  description: '우영찬의 전공과 관심 분야, AI·데이터 분석과 웹 프로젝트에서 배운 내용을 소개합니다.'
 }
 
 export default function AboutPage() {
@@ -29,13 +29,8 @@ export default function AboutPage() {
       <section className="space-y-4">
         <h3 className="text-2xl font-bold">👋 소개</h3>
         <div className="space-y-2 text-ink leading-relaxed">
-          <p>
-            AI와 빅데이터를 전공하고 있습니다. 일상에서 궁금했던 문제를 데이터로 살펴보고,
-            분석한 결과를 웹 서비스로 만드는 데 관심이 있습니다.
-          </p>
-          <p>
-            이곳에는 프로젝트에서 마주한 문제와 해결 과정, 새로 배운 기술과 러닝 이야기를 기록합니다.
-          </p>
+          <p>데이터를 분석해 문제를 이해하고, 그 결과를 웹 서비스로 구현하는 데 관심이 있습니다.</p>
+          <p>이곳에는 AI와 빅데이터를 전공하며 공부한 내용과 프로젝트에서 문제를 해결하며 배운 점을 기록합니다.</p>
         </div>
       </section>
 
@@ -70,11 +65,9 @@ export default function AboutPage() {
       <section className="space-y-4">
         <h3 className="text-2xl font-bold">📝 블로그 목적</h3>
         <ul className="list-disc list-inside space-y-1 text-ink">
-          <li>프론트엔드 개발 팁과 트릭</li>
-          <li>새로운 기술 학습 기록</li>
-          <li>프로젝트 경험담</li>
-          <li>개발 도구 및 라이브러리 리뷰</li>
-          <li>러닝과 일상에서 발견한 아이디어</li>
+          <li>AI와 빅데이터 전공에서 익힌 개념과 데이터 분석 방법</li>
+          <li>TypeScript와 React, Next.js를 공부하며 정리한 원리와 예제</li>
+          <li>프로젝트에서 마주한 오류의 원인과 해결 과정에서 배운 점</li>
         </ul>
       </section>
 

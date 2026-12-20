@@ -5,6 +5,11 @@ import { ArrowUpRight, BookOpenText, Layers3 } from "lucide-react";
 import DevLogPageTagName from "@/components/DevLogDetail";
 import Pagination from "@/components/Pagination";
 
+export const metadata = {
+  title: "학습 기록",
+  description: "AI와 빅데이터 전공 공부, 웹 기술의 원리와 프로젝트 문제 해결 과정을 정리한 우영찬의 학습 기록입니다.",
+};
+
 export default async function DevLogPage({
   searchParams,
 }: {
@@ -39,8 +44,8 @@ export default async function DevLogPage({
           <div className="pointer-events-none absolute -right-12 -top-20 h-[19rem] w-[19rem] rounded-full border border-ink/15" />
           <div className="pointer-events-none absolute -right-2 top-12 h-48 w-48 rounded-full border border-ink/15" />
           <div className="relative flex flex-wrap items-end justify-between gap-8">
-            <div><p className="eyebrow mb-5">Notes on building</p><h1 className="display-font text-5xl tracking-[-0.04em] sm:text-7xl">Dev Log<span className="text-track">.</span></h1></div>
-            <div><p className="text-xs leading-7 text-muted sm:whitespace-nowrap">프론트엔드 개발 과정에서 배우고 기록한 내용을 모아둡니다.</p><div className="mt-5 flex items-center gap-3 text-xs tracking-[0.14em] text-muted"><BookOpenText size={15} /> {totalPosts} NOTES IN THE ARCHIVE</div></div>
+            <div><p className="eyebrow mb-5">Study notes</p><h1 className="display-font text-5xl tracking-[-0.04em] sm:text-7xl">Dev Log<span className="text-track">.</span></h1></div>
+            <div><p className="text-xs leading-7 text-muted sm:whitespace-nowrap">전공 공부와 웹 프로젝트에서 배운 내용을 모았습니다.</p><div className="mt-5 flex items-center gap-3 text-xs tracking-[0.14em] text-muted"><BookOpenText size={15} /> {totalPosts} NOTES IN THE ARCHIVE</div></div>
           </div>
         </div>
         <nav className="mb-12 flex flex-wrap gap-2" aria-label="Post categories">
@@ -51,7 +56,7 @@ export default async function DevLogPage({
           <div className="mb-4 flex items-center justify-between"><p className="eyebrow">Latest note</p><span className="text-xs tracking-[0.14em] text-muted">01 / {String(totalPosts).padStart(2, "0")}</span></div>
           <Link href={`/posts/${featuredPost.slug}`} className="group grid overflow-hidden border border-black/15 bg-ink text-paper shadow-[7px_8px_0_rgba(32,32,39,0.14)] transition-transform hover:-translate-y-1 lg:grid-cols-[1.05fr_.95fr]">
             <div className="relative min-h-[17.5rem] overflow-hidden lg:min-h-[23rem]"><Image src={featuredPost.image} alt={`${featuredPost.title} Log thumbnail`} fill className="object-cover opacity-85 transition-transform duration-700 group-hover:scale-105" /><div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" /><span className="absolute bottom-5 left-5 rounded-full border border-white/35 bg-ink/25 px-3 py-1 text-[0.65rem] tracking-[0.14em]">LATEST ENTRY</span></div>
-            <div className="flex flex-col p-7 sm:p-10"><div className="flex items-center justify-between gap-4"><DevLogPageTagName post={featuredPost} /><span className="text-xs text-[#bcb8c1]">{featuredPost.date}</span></div><div className="my-auto py-12"><h2 className="display-font max-w-xl text-4xl leading-[1.02] tracking-tight sm:text-5xl">{featuredPost.title}</h2><p className="mt-5 max-w-md text-sm leading-7 text-[#bcb8c1]">A closer look at the concepts, decisions, and small details behind this note.</p></div><span className="inline-flex items-center gap-2 border-b border-white/35 pb-2 text-sm group-hover:border-lane group-hover:text-lane">Read note <ArrowUpRight size={15} /></span></div>
+            <div className="flex flex-col p-7 sm:p-10"><div className="flex items-center justify-between gap-4"><DevLogPageTagName post={featuredPost} /><span className="text-xs text-[#bcb8c1]">{featuredPost.date}</span></div><div className="my-auto py-12"><h2 className="display-font max-w-xl text-4xl leading-[1.02] tracking-tight sm:text-5xl">{featuredPost.title}</h2><p className="mt-5 max-w-md text-sm leading-7 text-[#bcb8c1]">Study notes on {featuredPost.tags.join(", ")}.</p></div><span className="inline-flex items-center gap-2 border-b border-white/35 pb-2 text-sm group-hover:border-lane group-hover:text-lane">Read note <ArrowUpRight size={15} /></span></div>
           </Link>
         </section>}
 

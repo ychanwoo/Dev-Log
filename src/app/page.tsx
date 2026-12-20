@@ -1,11 +1,10 @@
-"use client";
-
+import LatestPosts from "@/components/LatestPosts";
 import { projects, type Project, type ProjectSlug } from "@/lib/projects";
 import BrandPortrait from "@/components/BrandPortrait";
 import Image from "next/image";
-import { ArrowDownRight, ArrowUpRight, BadgePlus, CircleFadingArrowUp, Github, Goal, MapPin, ScanLine, ShoppingBag, type LucideIcon } from "lucide-react";
+import { Award, ArrowDownRight, ArrowUpRight, BadgePlus, CircleFadingArrowUp, Github, Goal, MapPin, ScanLine, ShoppingBag, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 
 const frontend = [
   { name: "HTML", img: "/tech/html.png" }, { name: "CSS", img: "/tech/css.png" },
@@ -93,7 +92,11 @@ export default function RootPage() {
             러닝을 좋아하고 AI와 빅데이터를 전공하고 있습니다.{" "}
             <span className="block">데이터를 분석하고, 그 결과를 실제 서비스로 구현하는 과정을 좋아합니다.</span>
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
+          <p lang="en" className="mt-5 flex items-center gap-2 text-sm font-semibold text-ink">
+            <Award aria-hidden="true" size={19} className="shrink-0 text-track" />
+            2026 KORUS Scholar · KIAT
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/posts" className="brand-action brand-action-primary">Read Dev Log <ArrowUpRight size={16} /></Link>
             <a href="#contact" className="brand-action">Contact <ArrowDownRight size={16} /></a>
           </div>
@@ -101,6 +104,8 @@ export default function RootPage() {
         <BrandPortrait />
       </div>
     </section>
+
+    <LatestPosts />
 
     <section className="grid border-b border-black/15 lg:grid-cols-[.78fr_1.22fr]">
       <div className="relative min-h-80 overflow-hidden border-b border-black/15 lg:min-h-[44rem] lg:border-b-0 lg:border-r">
