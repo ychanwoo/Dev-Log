@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 
 export const metadata: Metadata = {
   title: { default: "우영찬 Youngchan Woo — Dev Log", template: "%s | Youngchan Woo" },
-  description: "AI와 빅데이터를 전공하는 우영찬의 포트폴리오와 블로그. 러닝, 데이터 분석, 웹 서비스 구현 과정을 기록합니다.",
+  description: "AI와 빅데이터를 전공하는 우영찬의 포트폴리오와 블로그. 전공 공부와 프로젝트에서 배운 점을 기록합니다.",
   icons: {
     icon: "/favicon.ico",
   },
