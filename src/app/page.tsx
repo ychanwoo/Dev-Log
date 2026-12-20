@@ -1,11 +1,10 @@
-"use client";
-
+import LatestPosts from "@/components/LatestPosts";
 import { projects, type Project, type ProjectSlug } from "@/lib/projects";
 import BrandPortrait from "@/components/BrandPortrait";
 import Image from "next/image";
 import { Award, ArrowDownRight, ArrowUpRight, BadgePlus, CircleFadingArrowUp, Github, Goal, MapPin, ScanLine, ShoppingBag, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 
 const frontend = [
   { name: "HTML", img: "/tech/html.png" }, { name: "CSS", img: "/tech/css.png" },
@@ -105,6 +104,8 @@ export default function RootPage() {
         <BrandPortrait />
       </div>
     </section>
+
+    <LatestPosts />
 
     <section className="grid border-b border-black/15 lg:grid-cols-[.78fr_1.22fr]">
       <div className="relative min-h-80 overflow-hidden border-b border-black/15 lg:min-h-[44rem] lg:border-b-0 lg:border-r">
