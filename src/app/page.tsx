@@ -92,10 +92,11 @@ export default function RootPage() {
             러닝을 좋아하고 AI와 빅데이터를 전공하고 있습니다.{" "}
             <span className="block">데이터를 분석하고, 그 결과를 실제 서비스로 구현하는 과정을 좋아합니다.</span>
           </p>
-          <p lang="en" className="mt-5 flex items-center gap-2 text-sm font-semibold text-ink">
+          <Link href="/about#korus" lang="en" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink underline decoration-track/60 underline-offset-4 hover:text-track">
             <Award aria-hidden="true" size={19} className="shrink-0 text-track" />
             2026 KORUS Scholar · KIAT
-          </p>
+            <ArrowUpRight aria-hidden="true" size={16} className="shrink-0" />
+          </Link>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/posts" className="brand-action brand-action-primary">Read Dev Log <ArrowUpRight size={16} /></Link>
             <a href="#contact" className="brand-action">Contact <ArrowDownRight size={16} /></a>
