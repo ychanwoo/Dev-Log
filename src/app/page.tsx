@@ -84,7 +84,7 @@ export default function RootPage() {
         <h2 className="display-font text-5xl tracking-tight sm:text-6xl">Projects</h2>
         <Link href="/projects" className="brand-action">전체 프로젝트 보기 <ArrowUpRight size={16} aria-hidden="true" /></Link>
       </div>
-      <ProjectIndex home />
+      <ProjectIndex />
     </section>
     <LatestPosts />
   </div>;

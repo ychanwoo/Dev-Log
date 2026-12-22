@@ -180,7 +180,7 @@
   .work-preview .project-cover { max-width: min(100%, 66svh); }
   .work-stage li { transform-origin: left; transition: transform .45s, opacity .45s, filter .45s; }
   .work-row { padding-block: clamp(1.25rem, 3.2vh, 2.5rem); }
-  .work-row h2, .work-row h3 { font-size: clamp(2rem, 3.7vw, 3.25rem); }
+  .work-row h3 { font-size: clamp(2rem, 3.7vw, 3.25rem); }
   .work-stage [data-distance="0"] { transform: scale(1.08); color: var(--color-track); }
   .work-stage [data-distance="1"] { transform: scale(.95); opacity: .68; filter: blur(.35px); }
   .work-stage [data-distance="2"] { transform: scale(.9); opacity: .54; filter: blur(.8px); }
