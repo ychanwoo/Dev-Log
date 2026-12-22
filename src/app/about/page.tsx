@@ -1,3 +1,4 @@
+import "./about.css";
 import type { Metadata } from "next";
 import Image from "next/image";
 import TechStack from "@/components/TechStack";
@@ -16,30 +17,45 @@ export const metadata: Metadata = {
   description: "AI와 빅데이터를 전공하는 우영찬의 CSUSM 교환학생 경험, KORUS 장학 이력과 프로젝트를 소개합니다.",
 };
 
-const row = "grid gap-5 border-t border-ink/25 py-9 md:grid-cols-[1fr_2fr] md:gap-12 md:py-12";
+function Panel({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="about-panel" aria-labelledby={id + "-heading"} tabIndex={-1}>
+      <div className="panel-body">
+        <h2 id={id + "-heading"} className={heading} lang={/^[A-Z]/.test(title) ? "en" : "ko"}>{title}</h2>
+        {children}
+      </div>
+    </section>
+  );
+}
 const heading = "display-font text-3xl tracking-tight sm:text-4xl";
 const jump = "inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-track/60 underline-offset-4 hover:text-track";
 
 export default function AboutPage() {
   return (
-    <article className="mx-auto max-w-6xl px-gutter pb-12">
-      <header className="grid items-center gap-6 py-section md:grid-cols-[1fr_2fr] md:gap-12">
-        <div className="flex items-center gap-5 md:block">
-          <Image src="/profile.png" alt="우영찬 프로필 일러스트" width={160} height={160}
-            className="w-20 rounded-full border border-track bg-mist md:w-40" />
-          <p lang="en" className="eyebrow text-track md:mt-5">About / Youngchan Woo</p>
-        </div>
+    <article className="about-page mx-auto max-w-6xl px-gutter pb-12">
+      <header className="about-intro">
+        <Image src="/profile.png" alt="우영찬 프로필 일러스트" width={160} height={160}
+          className="rounded-full border border-track bg-mist" />
         <div>
-          <h1 className="display-font mb-5 text-5xl tracking-tight sm:text-6xl">우영찬</h1>
+          <p lang="en" className="eyebrow text-track">Youngchan Woo</p>
+          <h1 className="display-font mt-2 text-4xl tracking-tight sm:text-6xl">우영찬</h1>
+        </div>
+        <div className="about-bio">
           <p className="text-xl leading-relaxed">러닝을 즐기고, 데이터를 탐구하며, 웹 서비스를 만듭니다.</p>
           <p className="mt-3 max-w-xl leading-7 text-muted">
             이곳에는 AI와 빅데이터를 전공하며 공부한 내용과 프로젝트에서 문제를 해결하며 배운 점을 기록합니다.
           </p>
         </div>
+        <nav aria-label="소개 바로가기" className="about-nav">
+          <a href="#education">학력</a>
+          <a href="#korus">장학</a>
+          <a href="#awards">수상</a>
+          <a href="#projects">프로젝트</a>
+          <a href="#tools">기술</a>
+        </nav>
       </header>
 
-      <section className={row}>
-        <h2 className={heading} lang="en">Education</h2>
+      <Panel id="education" title="Education">
         <div>
           <p className="eyebrow text-track" lang="en">AI &amp; Big Data</p>
           <h3 className="mt-2 text-lg font-semibold">순천향대학교 · AI·빅데이터 전공</h3>
@@ -54,10 +70,9 @@ export default function AboutPage() {
             <a className={jump} href="#korus">KORUS 장학 이력 보기 ↓</a>
           </div>
         </div>
-      </section>
+      </Panel>
 
-      <section id="korus" tabIndex={-1} className={row + " scroll-mt-24"}>
-        <h2 className={heading} lang="en">Honors &amp; Scholarships</h2>
+      <Panel id="korus" title="Honors &amp; Scholarships">
         <div className="scholarship">
           <p className="eyebrow mb-4 text-track" lang="en">KORUS Scholar · KIAT</p>
           <h3 className="text-2xl font-semibold leading-snug tracking-tight">2026 | 한미 첨단분야 청년교류 지원사업 제5기 장학생</h3>
@@ -71,10 +86,9 @@ export default function AboutPage() {
           </p>
           <a href="#csusm" className={jump + " mt-2"}>CSUSM 교환학생 이력 보기 ↑</a>
         </div>
-      </section>
+      </Panel>
 
-      <section id="awards" className={row + " scroll-mt-24"}>
-        <h2 className={heading} lang="en">Awards &amp; Competitions</h2>
+      <Panel id="awards" title="Awards &amp; Competitions">
         <div>
           <ul lang="en" className="divide-y divide-ink/20">
             {awards.map(([event, award]) => (
@@ -93,43 +107,41 @@ export default function AboutPage() {
           </ul>
           <a className={jump + " mt-5"} href="https://github.com/ychanwoo">GitHub 이력 보기</a>
         </div>
-      </section>
+      </Panel>
 
-      <section id="projects" className={row + " scroll-mt-24"}>
-        <h2 className={heading} lang="en">Projects</h2>
-        <ul className="relative ml-1 border-l border-ink/30">
+      <Panel id="projects" title="Projects">
+        <ul className="project-history relative ml-1 border-l border-ink/30">
           <li aria-hidden="true" className="history-line absolute -left-px inset-y-0 w-px bg-track" />
           {projects.map(({ slug, period, name, role, contribution }) => (
-            <li key={slug} className="relative pb-8 pl-6 last:pb-0">
-              <span className="absolute -left-1.5 top-1 size-3 rounded-full border-2 border-paper bg-track" aria-hidden="true" />
-              <p className="eyebrow">{period}</p>
-              <h3 className="text-xl">
-                <Link className={jump} href={`/projects/${slug}`}>{name} <ArrowUpRight size={18} aria-hidden="true" /></Link>
-              </h3>
-              <p className="font-semibold">{role}</p>
-              <p className="mt-1 text-muted">{contribution}</p>
+            <li key={slug} className="project-stop">
+              <span aria-hidden="true" className="project-dot" />
+              <Link className="project-focus" href={`/projects/${slug}`}>
+                <p className="eyebrow">{period}</p>
+                <h3 className="display-font flex items-center justify-between gap-3">
+                  {name} <ArrowUpRight size={20} aria-hidden="true" />
+                </h3>
+                <p className="font-semibold">{role}</p>
+                <p className="mt-1 leading-6 text-muted">{contribution}</p>
+              </Link>
             </li>
           ))}
         </ul>
-      </section>
+      </Panel>
 
-      <section id="tools" className={row}>
-        <h2 className={heading}>기술 스택</h2>
+      <Panel id="tools" title="기술 스택">
         <TechStack />
-      </section>
+      </Panel>
 
-      <section className={row}>
-        <h2 className={heading}>블로그 목적</h2>
+      <Panel id="purpose" title="블로그 목적">
         <ul className="list-disc space-y-2 pl-5 leading-7 marker:text-track">
           <li>AI와 빅데이터 전공에서 익힌 개념과 데이터 분석 방법</li>
           <li>TypeScript와 React, Next.js를 공부하며 정리한 원리와 예제</li>
           <li>프로젝트에서 마주한 오류의 원인과 해결 과정에서 배운 점</li>
         </ul>
-      </section>
-      <section className={row}>
-        <h2 className={heading}>취미</h2>
+      </Panel>
+      <Panel id="hobbies" title="취미">
         <p>러닝 · 해외 축구 시청 · 러닝 기록 분석</p>
-      </section>
+      </Panel>
     </article>
   );
 }

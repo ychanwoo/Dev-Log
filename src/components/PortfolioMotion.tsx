@@ -62,6 +62,41 @@ function animateHome() {
   };
 }
 
+function animateAbout() {
+  const page = document.querySelector(".about-page");
+  if (!page) return;
+
+  // Only hold panels that fit above the incoming edge, including after zoom.
+  const panels = page.querySelectorAll<HTMLElement>(".about-panel:not(#projects):not(:last-child) .panel-body");
+  const measure = () => {
+    for (const body of panels) {
+      body.parentElement?.classList.toggle("can-pin", body.offsetHeight + 104 <= window.innerHeight);
+    }
+  };
+  const observer = new ResizeObserver(measure);
+  panels.forEach(panel => observer.observe(panel));
+  measure();
+  window.addEventListener("resize", measure);
+
+  // Keep the trigger geometry stable by transforming the link inside each stop.
+  page.querySelectorAll<HTMLElement>(".project-focus").forEach(link => {
+    const edge = { scale: .94, opacity: .74 };
+    const centre = { scale: () => window.innerWidth < 768 ? 1.025 : 1.045, opacity: 1 };
+    gsap.timeline({
+      defaults: { duration: 1, ease: "sine.inOut" },
+      scrollTrigger: {
+        trigger: link.parentElement, start: "center 94%", end: "center 16%",
+        scrub: true, invalidateOnRefresh: true,
+      },
+    }).fromTo(link, edge, centre).to(link, edge);
+  });
+  return () => {
+    observer.disconnect();
+    window.removeEventListener("resize", measure);
+    panels.forEach(body => body.parentElement?.classList.remove("can-pin"));
+  };
+}
+
 function magneticContact() {
   const link = document.querySelector<HTMLAnchorElement>('#contact a[href^="mailto:"]');
   if (!link) return;
@@ -136,7 +171,11 @@ export default function PortfolioMotion() {
       const line = document.querySelector(".history-line");
       if (line) gsap.from(line, { scaleY: 0, transformOrigin: "top", ease: "none",
         scrollTrigger: { trigger: line.parentElement, start: "top 80%", end: "bottom 55%", scrub: true } });
-      return dispose;
+      const disposeAbout = animateAbout();
+      return () => {
+        dispose?.();
+        disposeAbout?.();
+      };
     });
     media.add("(hover: hover) and (prefers-reduced-motion: no-preference)", magneticContact);
     return () => {
