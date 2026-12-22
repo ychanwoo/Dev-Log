@@ -27,7 +27,7 @@ export default function ProjectIndex({ home = false }: { home?: boolean }) {
         onUpdate: () => setPosition(Math.round(timeline.index)),
         scrollTrigger: {
           trigger: container.current, start: "top 80px", end: "bottom bottom",
-          scrub: 0.32, invalidateOnRefresh: true, onUpdate: () => setHover(undefined),
+          scrub: 0.32, invalidateOnRefresh: true, onUpdate: () => { setHover(undefined); setFocus(undefined); },
         },
       });
     });

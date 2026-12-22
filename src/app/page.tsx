@@ -53,7 +53,9 @@ export default function RootPage() {
 
     <section id="profile" className="grid border-b border-black/15 lg:grid-cols-[.78fr_1.22fr]">
       <div className="studio relative min-h-80 overflow-hidden border-b border-black/15 lg:min-h-[44rem] lg:border-b-0 lg:border-r">
-        <Image src="/about.jpg" alt="작업 공간" fill sizes="(min-width:1024px) 39vw, 100vw" className="object-cover grayscale-[12%]" />
+        <div className="absolute inset-0">
+          <Image src="/about.jpg" alt="작업 공간" fill sizes="(min-width:1024px) 39vw, 100vw" className="object-cover grayscale-[12%]" />
+        </div>
       </div>
       <div className="px-5 py-16 sm:px-8 lg:px-16 lg:py-24">
         <p className="eyebrow mb-7">About</p>

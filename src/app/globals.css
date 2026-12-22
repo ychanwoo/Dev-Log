@@ -37,7 +37,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
+    html:has(a[href^="#"]:focus) { scroll-behavior: smooth; }
   }
 }
 
@@ -206,7 +206,7 @@
   .runner {
     position: absolute;
     top: .33%; left: 83%;
-    width: 9px; height: 9px;
+    width: 9px; height: 9px; opacity: .6;
     border-radius: 50%;
     background: var(--color-track);
     translate: -50% -50%;

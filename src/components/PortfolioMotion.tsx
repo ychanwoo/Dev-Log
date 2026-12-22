@@ -84,22 +84,41 @@ function magneticContact() {
 export default function PortfolioMotion() {
   const path = usePathname();
   const origin = useRef<{ path: string; box: DOMRect } | null>(null);
+  const saved = useRef<{ from: string; to: string; top: number } | null>(null);
+  const returning = useRef(false);
+  useEffect(() => {
+    const onBack = () => { returning.current = saved.current?.from === location.pathname; };
+    window.addEventListener("popstate", onBack);
+    return () => window.removeEventListener("popstate", onBack);
+  }, []);
+
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, Flip);
     const media = gsap.matchMedia();
     const start = origin.current;
     origin.current = null;
+    const remember = (event: MouseEvent) => {
+      if (!(event.target instanceof Element) || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      const link = event.target.closest<HTMLAnchorElement>(".work-stage a");
+      if (!link) return;
+      saved.current = { from: path, to: link.pathname, top: window.scrollY };
+      const image = link.querySelector(".project-cover");
+      const visible = image?.clientWidth ? image : document.querySelector(".work-preview .project-cover");
+      if (visible) origin.current = { path: link.pathname, box: visible.getBoundingClientRect() };
+    };
+    document.addEventListener("click", remember, true);
+    const previous = saved.current;
+    let frame = 0;
+    if (returning.current && previous?.from === path) {
+      frame = requestAnimationFrame(() => {
+        window.scrollTo({ top: previous.top, behavior: "instant" });
+        ScrollTrigger.update();
+        document.querySelector<HTMLElement>(`.work-row[href="${previous.to}"]`)?.focus({ preventScroll: true });
+        returning.current = false;
+      });
+    }
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const dispose = animateHome();
-      const remember = (event: MouseEvent) => {
-        if (!(event.target instanceof Element) || event.metaKey || event.ctrlKey || event.shiftKey) return;
-        const link = event.target.closest<HTMLAnchorElement>(".work-stage a");
-        if (!link) return;
-        const image = link.querySelector(".project-cover");
-        const visible = image?.clientWidth ? image : document.querySelector(".work-preview .project-cover");
-        if (visible) origin.current = { path: link.pathname, box: visible.getBoundingClientRect() };
-      };
-      document.addEventListener("click", remember, true);
       const cover = document.querySelector<HTMLElement>("article header .project-cover");
       if (cover && start?.path === path) {
         // Reconstruct the old viewport position after Next resets the page scroll.
@@ -117,13 +136,14 @@ export default function PortfolioMotion() {
       const line = document.querySelector(".history-line");
       if (line) gsap.from(line, { scaleY: 0, transformOrigin: "top", ease: "none",
         scrollTrigger: { trigger: line.parentElement, start: "top 80%", end: "bottom 55%", scrub: true } });
-      return () => {
-        dispose?.();
-        document.removeEventListener("click", remember, true);
-      };
+      return dispose;
     });
     media.add("(hover: hover) and (prefers-reduced-motion: no-preference)", magneticContact);
-    return () => media.revert();
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("click", remember, true);
+      media.revert();
+    };
   }, [path]);
   return null;
 }
