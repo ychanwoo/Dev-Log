@@ -24,6 +24,14 @@ const marks: Record<string, [string, string]> = {
   AWS: ["amazonwebservices", "#29374a"],
 };
 
+const files: Record<string, string> = {
+  "VS Code": "vscode.svg",
+  "Next.js": "nextjs.png",
+  "Node.js": "node.png",
+  "React Native": "react.png",
+  "Tailwind CSS": "tailwindcss.png",
+};
+
 function ToolIcon({ name }: { name: string }) {
   const mark = marks[name];
   if (mark) {
@@ -32,7 +40,7 @@ function ToolIcon({ name }: { name: string }) {
     }} />;
   }
   if (name === "GeoJSON") return <Map size={20} aria-hidden="true" className="text-track" />;
-  const file = name === "VS Code" ? "vscode.svg" : name.replace(".js", "").replace(" Native", "").replace(" ", "").toLowerCase() + ".png";
+  const file = files[name] ?? name.toLowerCase() + ".png";
   return <Image alt="" src={`/tech/${file}`} width={20} height={20} className="size-5 object-contain" />;
 }
 
