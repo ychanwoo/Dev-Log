@@ -19,6 +19,7 @@ function animateHome() {
   const route = document.querySelector<SVGPathElement>("#route");
   const runner = document.querySelector<HTMLElement>(".runner");
   if (route && runner) {
+    route.style.strokeDashoffset = "1";
     const length = route.getTotalLength();
     const trace = { progress: 0 };
     gsap.to(trace, {
@@ -103,11 +104,12 @@ export default function PortfolioMotion() {
       if (cover && start?.path === path) {
         // Reconstruct the old viewport position after Next resets the page scroll.
         const { left, top, width, height } = start.box;
-        const state = Flip.getState(cover);
         const end = cover.getBoundingClientRect();
         gsap.set(cover, { x: left - end.left, y: top - end.top, scaleX: width / end.width,
           scaleY: height / end.height, transformOrigin: "0 0" });
-        Flip.to(state, { scale: true, duration: .55, ease: "power3.inOut", clearProps: true });
+        const state = Flip.getState(cover);
+        gsap.set(cover, { clearProps: "transform,transformOrigin" });
+        Flip.from(state, { scale: true, duration: .55, ease: "power3.inOut" });
         gsap.from("article header > div:first-child", { opacity: 0, y: 12, delay: .2, duration: .4 });
       } else if (path !== "/") {
         gsap.from("main", { opacity: .55, duration: .3, clearProps: "opacity" });

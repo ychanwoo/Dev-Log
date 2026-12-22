@@ -27,7 +27,7 @@ export default function ProjectIndex({ home = false }: { home?: boolean }) {
         onUpdate: () => setPosition(Math.round(timeline.index)),
         scrollTrigger: {
           trigger: container.current, start: "top 80px", end: "bottom bottom",
-          scrub: 0.32, invalidateOnRefresh: true,
+          scrub: 0.32, invalidateOnRefresh: true, onUpdate: () => setHover(undefined),
         },
       });
     });
@@ -36,13 +36,13 @@ export default function ProjectIndex({ home = false }: { home?: boolean }) {
 
   return (
     <div className="work-scroll" ref={container}>
-      <div className="work-stage">
-        <ol onPointerLeave={() => setHover(undefined)}>
+      <div className="work-stage" onPointerLeave={() => setHover(undefined)}>
+        <ol>
           {projects.map((project, index) => (
             <li key={project.slug} data-distance={Math.min(2, Math.abs(index - active))}>
               <Link href={`/projects/${project.slug}`} className="work-row group"
                 onPointerMove={e => { if (e.pointerType === "mouse") setHover(index); }}
-                onFocus={() => setFocus(index)} onBlur={() => setFocus(undefined)}>
+                onFocus={() => { setFocus(index); setHover(index); }} onBlur={() => setFocus(undefined)}>
                 <span className="eyebrow text-track">0{index + 1}</span>
                 <Heading className="display-font text-4xl tracking-tight group-hover:text-track">{project.name}</Heading>
                 <ArrowUpRight className="ml-auto" aria-hidden="true" />
