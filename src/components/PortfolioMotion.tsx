@@ -99,7 +99,7 @@ export default function PortfolioMotion() {
     origin.current = null;
     const remember = (event: MouseEvent) => {
       if (!(event.target instanceof Element) || event.metaKey || event.ctrlKey || event.shiftKey) return;
-      const link = event.target.closest<HTMLAnchorElement>(".work-stage a");
+      const link = event.target.closest<HTMLAnchorElement>(".work-stage a, .archive-cover");
       if (!link) return;
       saved.current = { from: path, to: link.pathname, top: window.scrollY };
       const image = link.querySelector(".project-cover");
@@ -113,7 +113,7 @@ export default function PortfolioMotion() {
       frame = requestAnimationFrame(() => {
         window.scrollTo({ top: previous.top, behavior: "instant" });
         ScrollTrigger.update();
-        document.querySelector<HTMLElement>(`.work-row[href="${previous.to}"]`)?.focus({ preventScroll: true });
+        document.querySelector<HTMLElement>(`:is(.work-row, .archive-cover)[href="${previous.to}"]`)?.focus({ preventScroll: true });
         returning.current = false;
       });
     }

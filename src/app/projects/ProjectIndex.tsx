@@ -9,13 +9,12 @@ import { Tools } from "@/components/TechStack";
 import { projects } from "@/lib/projects";
 import { ProjectMark } from "./ProjectMark";
 
-export default function ProjectIndex({ home = false }: { home?: boolean }) {
+export default function ProjectIndex() {
   const container = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState(0);
   const [hover, setHover] = useState<number>();
   const [focus, setFocus] = useState<number>();
   const active = focus ?? hover ?? position;
-  const Heading = home ? "h3" : "h2";
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -44,7 +43,7 @@ export default function ProjectIndex({ home = false }: { home?: boolean }) {
                 onPointerMove={e => { if (e.pointerType === "mouse") setHover(index); }}
                 onFocus={() => { setFocus(index); setHover(index); }} onBlur={() => setFocus(undefined)}>
                 <span className="eyebrow text-track">0{index + 1}</span>
-                <Heading className="display-font text-4xl tracking-tight group-hover:text-track">{project.name}</Heading>
+                <h3 className="display-font text-4xl tracking-tight group-hover:text-track">{project.name}</h3>
                 <ArrowUpRight className="ml-auto" aria-hidden="true" />
                 <div className="work-inline">
                   <ProjectInfo index={index} />
