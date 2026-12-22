@@ -4,8 +4,7 @@ import { Award, ArrowDownRight, ArrowUpRight, BadgePlus, CircleFadingArrowUp, Go
 import LatestPosts from "@/components/LatestPosts";
 import BrandPortrait from "@/components/BrandPortrait";
 import TechStack from "@/components/TechStack";
-import { projects } from "@/lib/projects";
-import { ProjectMark } from "./projects/ProjectMark";
+import ProjectIndex from "./projects/ProjectIndex";
 
 const goals: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Goal, title: "Running", text: "한 달에 200km 달리기" },
@@ -17,8 +16,8 @@ export default function RootPage() {
   return <div className="journey">
     <svg aria-hidden="true" className="course" viewBox="0 0 1000 3000" preserveAspectRatio="none">
       <path id="route" pathLength="1" d="M830 10 C1080 300 900 505 520 505 S30 565 30 795 S125 980 340 1120 S760 1190 905 1340 S970 1580 690 1580 S30 1600 30 1930 L30 2770 Q30 2980 245 2980 H980" />
-      <use href="#route" className="route-line" />
     </svg>
+    <span className="runner" aria-hidden="true" />
     <section aria-labelledby="brand-name" className="hero px-gutter py-section">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:min-h-[65svh] lg:grid-cols-[1.3fr_1fr]">
         <div>
@@ -52,18 +51,18 @@ export default function RootPage() {
       </div>
     </section>
 
-    <LatestPosts />
-
-    <section id="profile" className="page-band grid gap-10 lg:grid-cols-[.85fr_1fr] lg:gap-24">
-      <div className="studio relative aspect-[5/4] self-start overflow-hidden lg:sticky lg:top-28 lg:aspect-[4/5]">
-        <Image src="/about.jpg" alt="작업 공간" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
+    <section id="profile" className="grid border-b border-black/15 lg:grid-cols-[.78fr_1.22fr]">
+      <div className="studio relative min-h-80 overflow-hidden border-b border-black/15 lg:min-h-[44rem] lg:border-b-0 lg:border-r">
+        <div className="absolute inset-0">
+          <Image src="/about.jpg" alt="작업 공간" fill sizes="(min-width:1024px) 39vw, 100vw" className="object-cover grayscale-[12%]" />
+        </div>
       </div>
-      <div>
-        <p className="eyebrow mb-5 text-track">About</p>
-        <h2 className="display-font text-4xl leading-tight tracking-tight sm:text-5xl">From running data<br />to <em>web services.</em></h2>
-        <p className="mt-6 max-w-xl leading-8 text-muted">러닝을 하다 보면 운동화를 언제 바꿔야 할지 궁금해집니다. ShoePlan에서는 주행 거리와 AI가 분석한 밑창 마모 패턴을 한눈에 볼 수 있도록 만들었습니다.</p>
+      <div className="px-5 py-16 sm:px-8 lg:px-16 lg:py-24">
+        <p className="eyebrow mb-7">About</p>
+        <h2 className="display-font max-w-xl text-4xl leading-tight tracking-tight sm:text-5xl">From running data to web services.</h2>
+        <p className="mt-7 max-w-xl leading-8 text-muted">러닝을 하다 보면 운동화를 언제 바꿔야 할지 궁금해집니다. ShoePlan에서는 주행 거리와 AI가 분석한 밑창 마모 패턴을 한눈에 볼 수 있도록 만들었습니다.</p>
         <Link href="/about" className="my-6 inline-flex min-h-11 items-center gap-2 font-semibold hover:text-track">소개와 이력 보기 <ArrowUpRight size={18} aria-hidden="true" /></Link>
-        <TechStack />
+        <TechStack cards />
       </div>
     </section>
 
@@ -80,26 +79,13 @@ export default function RootPage() {
       </div>
     </section>
 
-    <section id="projects" className="page-band grid scroll-mt-18 gap-10 lg:grid-cols-[1fr_1.65fr]">
-      <div className="self-start lg:sticky lg:top-32">
-        <p className="eyebrow mb-4 text-track">Selected work</p>
-        <h2 className="display-font mb-7 text-5xl tracking-tight sm:text-6xl">Projects</h2>
+    <section id="projects" className="page-band scroll-mt-18">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-5">
+        <h2 className="display-font text-5xl tracking-tight sm:text-6xl">Projects</h2>
         <Link href="/projects" className="brand-action">전체 프로젝트 보기 <ArrowUpRight size={16} aria-hidden="true" /></Link>
       </div>
-      <div className="space-y-16">
-        {projects.slice(0, 3).map((project, i) => (
-          <Link key={project.slug} className="group block" href={`/projects/${project.slug}`}>
-            <ProjectMark slug={project.slug} />
-            <div className="mt-5 flex items-center gap-4">
-              <span className="eyebrow text-track">0{i+1}</span>
-              <h3 className="display-font text-3xl sm:text-4xl">{project.name}</h3>
-              <ArrowUpRight className="ml-auto" aria-hidden="true" />
-            </div>
-            <p className="mt-3 leading-7 text-muted">{project.description}</p>
-            <p className="mt-2 text-sm leading-6">{project.role} · {project.contribution}</p>
-          </Link>
-        ))}
-      </div>
+      <ProjectIndex home />
     </section>
+    <LatestPosts />
   </div>;
 }
