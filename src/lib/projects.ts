@@ -10,8 +10,8 @@ export interface Project {
   description: string;
   contribution: string;
   role: string;
-  choice: string;
-  work: { text: string; prs: number[] }[];
+  technologyUses: { title: string; tools: string[]; detail: string }[];
+  work: { title: string; text: string; prs: number[] }[];
   problem: string;
   cause: string;
   fix: string;

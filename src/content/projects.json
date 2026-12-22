@@ -16,33 +16,36 @@
     ],
     "href": "https://github.com/ychanwoo/ShoePlan",
     "role": "개인 · 1인 기획 및 구현",
-    "choice": "Next.js API와 Supabase로 켤레별 기록을 관리하고, 사진 분석은 FastAPI에서 YOLO26s 모델을 ONNX Runtime으로 실행하도록 분리했습니다.",
     "work": [
       {
         "text": "러닝 습관 기반 수명 추정, 켤레별 주행거리 관리와 기존 데이터 이관",
         "prs": [
           195,
           197
-        ]
+        ],
+        "title": "주행 거리와 수명 관리"
       },
       {
         "text": "Expo·React Native 앱과 웹의 계정 및 API 연동, 켤레 전환과 한쪽 사진 재촬영 구현",
         "prs": [
           204
-        ]
+        ],
+        "title": "웹과 앱의 계정 연동"
       },
       {
         "text": "탐지 박스와 경계 픽셀 검사 추가. 잘린 밑창 오통과가 회귀 세트에서 4/26 → 2/26 → 0/26으로 감소했으나 별도 검증에서는 5/20 유지",
         "prs": [
           179,
           181
-        ]
+        ],
+        "title": "잘린 사진 검증"
       },
       {
         "text": "재학습 후보의 정답 수 감소 확인(18/38 → 14/38) 후 기존 모델 유지",
         "prs": [
           185
-        ]
+        ],
+        "title": "재학습 모델 평가"
       }
     ],
     "problem": "두 사진을 분석할 때 응답이 지연됐습니다",
@@ -54,7 +57,34 @@
       "606bf51b",
       "978991bf"
     ],
-    "casePR": 161
+    "casePR": 161,
+    "technologyUses": [
+      {
+        "title": "러닝화 기록 관리",
+        "tools": [
+          "Next.js",
+          "Supabase"
+        ],
+        "detail": "Next.js API로 주행 기록을 받아 Supabase에 러닝화 한 켤레씩 구분해 저장"
+      },
+      {
+        "title": "밑창 사진 분석",
+        "tools": [
+          "FastAPI",
+          "YOLO26s",
+          "ONNX Runtime"
+        ],
+        "detail": "기록 관리와 이미지 분석을 분리하고 FastAPI에서 ONNX Runtime으로 YOLO26s 모델 실행"
+      },
+      {
+        "title": "모바일 앱",
+        "tools": [
+          "Expo",
+          "React Native"
+        ],
+        "detail": "웹과 같은 계정으로 러닝화를 선택하고 한쪽 밑창만 다시 촬영할 수 있도록 구현"
+      }
+    ]
   },
   "bomnae-masil": {
     "name": "Bomnae Masil",
@@ -71,7 +101,6 @@
     "award": "Chuncheon Hackathon (Bomnae Masil) — Effort Award",
     "href": "https://github.com/ychanwoo/bomnae-masil",
     "role": "팀 마사모 · R1 프론트엔드",
-    "choice": "React로 화면과 공통 훅을 나누고 카카오맵 위에 이동 경로와 GeoJSON 접근성 정보를 겹쳐 표시했습니다.",
     "work": [
       {
         "text": "API 계약 기반 목 데이터 작성 및 홈·추천·퀘스트 상세 화면 구현",
@@ -80,28 +109,32 @@
           73,
           75,
           81
-        ]
+        ],
+        "title": "퀘스트 탐색"
       },
       {
         "text": "QR·4자리 코드·영수증 인증 화면과 기록·보관함의 AI 초안 연동 UI 구현. 추천 알고리즘·AI 모델·서버는 팀원 담당",
         "prs": [
           86,
           91
-        ]
+        ],
+        "title": "미션 인증과 기록"
       },
       {
         "text": "접근성 히트맵, 상권 지도와 KPI 대시보드 구현 및 추천 결과가 없을 때의 안내 추가",
         "prs": [
           95,
           137
-        ]
+        ],
+        "title": "상권 데이터 시각화"
       },
       {
         "text": "화면·공통 UI·훅 분리 및 QR·GeoJSON 지연 로딩 적용. 지원 환경에서 상권 데이터 200건 초과 시 마커 클러스터링 적용",
         "prs": [
           140,
           142
-        ]
+        ],
+        "title": "지도와 화면 로딩"
       }
     ],
     "problem": "지도 전환 후 마커와 경로선이 겹쳤습니다",
@@ -113,7 +146,31 @@
       "23e45fcc",
       "02a84200"
     ],
-    "casePR": 119
+    "casePR": 119,
+    "technologyUses": [
+      {
+        "title": "화면과 데이터 분리",
+        "tools": [
+          "React"
+        ],
+        "detail": "홈과 퀘스트 화면에서 반복되는 로직을 공통 훅으로 분리"
+      },
+      {
+        "title": "지도 시각화",
+        "tools": [
+          "Kakao Maps",
+          "GeoJSON"
+        ],
+        "detail": "카카오맵에 이동 경로와 GeoJSON 기반 접근성 히트맵 표시"
+      },
+      {
+        "title": "대시보드 직접 접속",
+        "tools": [
+          "Vercel"
+        ],
+        "detail": "대시보드 주소로 바로 접속해도 앱이 열리도록 경로 재작성 규칙 적용"
+      }
+    ]
   },
   "hobbism": {
     "name": "Hobbism",
@@ -128,7 +185,6 @@
     ],
     "href": "https://github.com/ychanwoo/Hobbism",
     "role": "5인 팀 · PE",
-    "choice": "React와 TypeScript로 공통 화면을 만들고 Next.js 미들웨어에서 로그인 상태에 따라 페이지 접근을 제어했습니다.",
     "work": [
       {
         "text": "로그인 UI와 기능, 최근 계정 표시, 접근 제어, 토큰 갱신과 로그아웃 확인 창 구현",
@@ -138,7 +194,8 @@
           51,
           221,
           185
-        ]
+        ],
+        "title": "인증과 접근 제어"
       },
       {
         "text": "마이페이지 주문 내역, 댓글 등록·조회·수정·삭제 및 공유·북마크 기능 연동",
@@ -146,7 +203,8 @@
           170,
           61,
           47
-        ]
+        ],
+        "title": "마이페이지와 커뮤니티"
       },
       {
         "text": "광고 배너와 바텀시트, 스와이프 조작 구현 및 캐릭터 카드의 경험치 표시와 포인트 계산",
@@ -155,7 +213,8 @@
           160,
           177,
           74
-        ]
+        ],
+        "title": "광고와 캐릭터"
       },
       {
         "text": "공동 작업으로 장바구니 UI와 공지·약관·문의·Q&A 화면 구현 보조. 결제와 라이브 기능은 팀 성과",
@@ -163,7 +222,8 @@
           28,
           36,
           115
-        ]
+        ],
+        "title": "공동 작업과 지원 범위"
       }
     ],
     "problem": "글에 처음 들어가면 카카오 공유가 준비되지 않았습니다",
@@ -174,7 +234,24 @@
     "commits": [
       "ec21af40f5"
     ],
-    "casePR": 63
+    "casePR": 63,
+    "technologyUses": [
+      {
+        "title": "공통 화면 구성",
+        "tools": [
+          "React",
+          "TypeScript"
+        ],
+        "detail": "쇼핑과 커뮤니티에서 사용하는 화면 요소를 공통 컴포넌트로 구성"
+      },
+      {
+        "title": "로그인 상태 관리",
+        "tools": [
+          "Next.js"
+        ],
+        "detail": "미들웨어에서 로그인 상태에 따라 페이지 접근을 제어하고 토큰 갱신"
+      }
+    ]
   },
   "traini": {
     "name": "Traini",
@@ -190,13 +267,13 @@
     "role": "개인 저장소 · 훈련 계획 로직",
     "description": "Garmin 기록과 대회 목표를 바탕으로 다음 훈련을 설계하는 개인 러닝 코치",
     "contribution": "주간 리뷰·마감·훈련 계획 생성 연동 및 저장 전 리뷰 유효성 확인",
-    "choice": "Garmin FIT 기록을 바탕으로 Next.js에서 주간 흐름을 구성하고 Supabase에 계획의 근거가 된 리뷰 버전을 저장했습니다.",
     "work": [
       {
         "text": "일요일 리뷰 후 주간 마감, 월요일부터 지난주 최신 리뷰를 활용한 잔여 일정 생성 구현",
         "prs": [
           91
-        ]
+        ],
+        "title": "주간 리뷰와 훈련 계획 연결"
       }
     ],
     "problem": "계획을 만드는 중에 주간 리뷰가 바뀌면 어떻게 할까요?",
@@ -207,7 +284,24 @@
     "commits": [
       "36470cb6"
     ],
-    "casePR": 91
+    "casePR": 91,
+    "technologyUses": [
+      {
+        "title": "주간 훈련 기록",
+        "tools": [
+          "Garmin FIT",
+          "Next.js"
+        ],
+        "detail": "Garmin 운동 기록을 바탕으로 한 주의 훈련 흐름 구성"
+      },
+      {
+        "title": "리뷰 버전 관리",
+        "tools": [
+          "Supabase"
+        ],
+        "detail": "훈련 계획의 근거가 된 리뷰 버전을 저장해 최신 리뷰와 대조"
+      }
+    ]
   },
   "pinwish": {
     "name": "PinWish",
@@ -224,13 +318,13 @@
     "role": "개인 저장소 · 장소 수집 및 화면 구현",
     "description": "소셜 미디어에서 발견한 장소를 컬렉션에 저장하고 지도에서 방문 동선 계획",
     "contribution": "장소 가져오기 결과 표시, 컬렉션 선택 복원 및 대표 사진 요청 처리",
-    "choice": "React와 TypeScript로 컬렉션과 지도 화면을 구성하고 AWS 서버리스 백엔드에서 장소 데이터를 관리합니다.",
     "work": [
       {
         "text": "검색 결과가 없는 장소의 재검색 범위 조정 및 새로고침 후 이전 컬렉션 복원",
         "prs": [
           54
-        ]
+        ],
+        "title": "장소 검색과 컬렉션 복원"
       }
     ],
     "problem": "사진을 찾지 못한 뒤 빈 표지가 남았습니다",
@@ -241,6 +335,23 @@
     "commits": [
       "37522c20"
     ],
-    "casePR": 52
+    "casePR": 52,
+    "technologyUses": [
+      {
+        "title": "컬렉션과 지도",
+        "tools": [
+          "React",
+          "TypeScript"
+        ],
+        "detail": "수집한 장소를 컬렉션과 지도에서 탐색할 수 있는 화면 구성"
+      },
+      {
+        "title": "장소 데이터 관리",
+        "tools": [
+          "AWS"
+        ],
+        "detail": "서버리스 백엔드에서 장소 데이터 관리"
+      }
+    ]
   }
 }
