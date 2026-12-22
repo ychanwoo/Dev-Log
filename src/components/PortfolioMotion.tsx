@@ -164,7 +164,7 @@ export default function PortfolioMotion() {
         const state = Flip.getState(cover);
         gsap.set(cover, { clearProps: "transform,transformOrigin" });
         Flip.from(state, { scale: true, duration: .55, ease: "power3.inOut" });
-        gsap.from("article header > div:first-child", { opacity: 0, y: 12, delay: .2, duration: .4 });
+        gsap.from(window.innerWidth < 1024 ? ".project-detail header > div:first-child > *" : "article header > div:first-child", { opacity: 0, y: 12, delay: .2, duration: .4 });
       } else if (path !== "/") {
         gsap.from("main", { opacity: .55, duration: .3, clearProps: "opacity" });
       }
@@ -176,6 +176,34 @@ export default function PortfolioMotion() {
         dispose?.();
         disposeAbout?.();
       };
+    });
+    media.add("(width < 1024px) and (height < 650px) and (prefers-reduced-motion: no-preference)", () => {
+      // Short screens keep inline previews, so focus each row as it crosses the viewport.
+      document.querySelectorAll(".work-stage ol > li").forEach(trigger => {
+        const row = trigger.querySelector(".work-row");
+        if (!row) return;
+        gsap.timeline({
+          scrollTrigger: { trigger, start: "top bottom", end: "bottom top", scrub: true },
+        }).fromTo(row, { scale: .92, opacity: .6 }, { scale: 1, opacity: 1, ease: "sine.inOut" })
+          .to(row, { scale: .92, opacity: .6, ease: "sine.inOut" });
+      });
+    });
+    media.add("(width < 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      const entries = document.querySelectorAll(
+        ".archive-entry, .project-story .tech-use, .project-story .work-item, .project-detail .case-step, #latest li"
+      );
+      entries.forEach(trigger => {
+        gsap.from(trigger, {
+          opacity: .55, y: 22, ease: "none",
+          scrollTrigger: { trigger, start: "top 98%", end: "top 74%", scrub: true },
+        });
+      });
+      document.querySelectorAll(".project-detail .time-bar").forEach(trigger => {
+        gsap.from(trigger, {
+          scaleX: 0, ease: "none",
+          scrollTrigger: { trigger, start: "top 98%", end: "top 78%", scrub: true },
+        });
+      });
     });
     media.add("(hover: hover) and (prefers-reduced-motion: no-preference)", magneticContact);
     return () => {

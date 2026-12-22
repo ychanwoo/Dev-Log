@@ -1,0 +1,118 @@
+
+/* Reflow the portrait and index around the phone's reading axis. */
+@media (width < 1024px) {
+  .hero > div { grid-template-columns: 1fr 36%; gap: 1.25rem 0; max-width: 39rem; }
+  .hero > div > div { display: contents; }
+  .hero figure { grid-area: 1 / 2; }
+  .hero figcaption { display: none; }
+  #brand-name { grid-area: 1 / 1; font-size: min(12vw, 5rem); }
+  #brand-name span { margin-left: .65rem; font-size: max(.875rem, .25em); }
+  .hero :is(ul, p, a[lang], div.flex) { grid-column: 1 / -1; margin: 0; }
+  .hero ul { gap: .4rem 1rem; padding-block: 1rem; border-block: 1px solid #19292730; }
+  .hero p { text-wrap: pretty; }
+  .hero .brand-action { flex: auto; padding-inline: .65rem; }
+  .studio { min-height: 0; height: clamp(13rem, 55vw, 21rem); }
+  #profile > div + div { width: min(100%, 43rem); margin: auto; padding-block: 2rem; }
+  #profile h2 { text-wrap: balance; }
+  #profile ul { gap: .5rem; }
+  #profile .skill-card { min-height: 0; padding: .65rem; border-radius: .5rem; box-shadow: none; }
+  #profile .skill-card > .relative { flex-direction: row; align-items: center; justify-content: start; gap: .55rem; }
+  #profile .skill-card :is(.absolute, .h-px, .h-11 + span) { display: none; }
+  #profile .skill-card .h-11 { width: 1.5rem; height: 1.5rem; border: none; box-shadow: none; }
+  #profile .skill-card .h-11 > * { width: 100%; height: 100%; }
+  .journey .page-band { max-width: 43rem; }
+  .journey #projects > div:first-child { gap: .5rem; margin-bottom: 1.25rem; }
+  .journey #projects h2 { font-size: clamp(2rem, 10vw, 3rem); }
+  .journey #projects .brand-action { padding: 0; border: none; gap: .3rem; }
+  .work-row { gap: .75rem; }
+  .work-row h3 { font-size: 1.85rem; }
+  .work-inline .project-cover { max-width: 26rem; margin-inline: auto; }
+  #latest ol a { grid-template-columns: 1fr 30%; gap: .4rem .75rem; }
+  #latest ol a > span { flex-flow: row wrap; gap: .2rem .6rem; }
+  #latest h3 { grid-column: 1; font-size: 1.25rem; line-height: 1.4; }
+  #latest ol svg { display: none; }
+  .note-preview { grid-area: 1 / 2 / 3; border-radius: .35rem; }
+}
+@media (width < 40rem) {
+  .journey .page-band:has(.practice) > div { gap: 0; }
+  .practice { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; padding-block: 1rem; border-top: 1px solid #19292730; }
+  .practice svg { grid-row: span 2; align-self: center; }
+  .practice h3, .practice p { margin: 0; }
+  .practice h3 { font-size: 1.5rem; }
+}
+
+/* Leave short landscape windows in document flow. */
+@media (width < 1024px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  .work-scroll { height: 270svh; }
+  .work-stage {
+    position: sticky;
+    top: 4.5rem;
+    height: calc(100svh - 4.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2svh;
+  }
+  .work-inline { display: none; }
+  .work-preview { display: block; animation: work-in .45s ease-out; }
+  .work-preview .project-cover { width: min(100%, 44svh); margin: auto; }
+  .work-preview > :is(.eyebrow, .text-muted, div.my-4, span) { display: none; }
+  .work-preview > p.mt-3 { min-height: 4.65em; font-size: .9375rem; line-height: 1.55; text-wrap: pretty; }
+  .work-row { min-height: clamp(2.875rem, 7svh, 4rem); padding-block: .25rem; }
+  .work-row h3 { font-size: clamp(1.5rem, 3.8svh, 2rem); transform-origin: left; transition: transform .4s; }
+  .work-stage ol li { transition: opacity .4s, color .4s; }
+  .work-stage [data-distance="0"] { color: var(--color-track); }
+  .work-stage [data-distance="0"] h3 { transform: scale(1.1); }
+  .work-stage [data-distance="1"] { opacity: .76; }
+  .work-stage [data-distance="2"] { opacity: .64; }
+  .work-stage [data-distance="2"] h3 { transform: scale(.9); }
+}
+
+@media (width < 1024px) {
+  .project-archive, .project-detail { max-width: 43rem; }
+  .project-archive header { padding-block: 2rem 1.5rem; }
+  .project-archive nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 0 .75rem; }
+  .project-archive nav a { gap: .35rem; }
+  .project-archive nav svg { margin-left: auto; }
+  .archive-entry { gap: 1rem; padding-block: 1.75rem 2.5rem; }
+  .archive-entry h2 a { width: 100%; min-height: 2.75rem; justify-content: space-between; }
+  .archive-entry h2 svg { color: var(--color-track); }
+  .archive-entry dl { grid-template-columns: 2.75rem 1fr; margin-block: 1.25rem; }
+  .archive-entry dd, .case-step dd { word-break: keep-all; overflow-wrap: anywhere; }
+  .archive-entry dd:last-child { grid-column: 1 / -1; }
+  .archive-entry dt:last-of-type { grid-column: 1 / -1; }
+  .archive-entry a[href$="#solution"] { padding: 1rem; border: none; background: #19292709; border-radius: .6rem; }
+  .archive-entry a[href$="#solution"] span + span { word-break: keep-all; }
+  :is(.archive-entry, .project-detail header) .tools { gap: .6rem 1rem; }
+  .project-detail { padding-block: 1rem; }
+  .project-detail header { padding-block: 1.25rem 2rem; gap: 1rem; }
+  .project-detail header > div:first-child { display: contents; }
+  .project-detail header .eyebrow { letter-spacing: .04em; }
+  .project-detail h1 { margin: 0; font-size: clamp(2.5rem, 12vw, 4rem); }
+  .project-detail header .project-cover { grid-row: 3; }
+  .project-detail header .mt-6 { margin: 0; }
+  .project-detail header p:not(.eyebrow), .archive-entry h2 + p {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+  .project-detail .case-jump { margin: .5rem 0 0; justify-content: space-between; border-radius: .5rem; }
+  .project-detail .proof-link { min-height: 2.75rem; }
+  .project-story { gap: 2.25rem; padding-block: 2.5rem 1rem; }
+  .project-story h2 + ul { margin-top: 1.5rem; }
+  .project-story .tech-use { padding-left: .9rem; }
+  .project-story .work-item { grid-template-columns: auto 1fr; row-gap: 0; }
+  .project-story .work-item > div { display: contents; }
+  .project-story .work-item :is(p, p + div) { grid-column: 1 / -1; }
+  .project-detail .case-study { padding: 2.5rem var(--spacing-gutter); gap: 2rem; }
+  .case-step dd { line-height: 1.8; }
+  .project-detail footer { padding-block: 2rem; }
+}
+@media (width < 43rem) {
+  .project-detail .case-study { margin-inline: calc(-1 * var(--spacing-gutter)); border-radius: 0; }
+}
+
+@media (width < 1024px) and (prefers-reduced-motion: no-preference) {
+  /* Drive the same entry and measurement effects on browsers without view timelines. */
+  .project-detail :is(.work-item, .tech-use, .case-step, .time-bar) { animation: none; }
+}

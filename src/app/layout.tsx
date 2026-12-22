@@ -1,6 +1,7 @@
 import PortfolioMotion from "@/components/PortfolioMotion";
 import type { Metadata } from "next";
 import "./globals.css";
+import "./mobile.css";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 
