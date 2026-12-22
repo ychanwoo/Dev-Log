@@ -19,7 +19,7 @@ export default function ProjectIndex() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
-    media.add("(min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)", () => {
+    media.add("(min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference), (width < 1024px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)", () => {
       const timeline = { index: 0 };
       gsap.to(timeline, {
         index: projects.length - 1, ease: "none",
