@@ -1,0 +1,110 @@
+.about-page {
+  --header-edge: 4.6rem;
+  --columns: minmax(0, 1fr) minmax(0, 2fr);
+  isolation: isolate;
+}
+.about-intro, .panel-body {
+  display: grid;
+  grid-template-columns: var(--columns);
+  column-gap: clamp(2rem, 4vw, 3rem);
+  align-items: start;
+}
+.about-intro { padding-block: var(--spacing-section) 2.5rem; row-gap: 1.5rem; }
+.about-intro img { grid-row: 1 / 4; }
+.about-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.about-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .925rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-lane);
+}
+.about-nav a:hover { color: var(--color-track); border-color: currentColor; }
+
+.about-panel { position: relative; scroll-margin-top: var(--header-edge); }
+.panel-body {
+  position: relative;
+  background: var(--color-paper);
+  padding-block: 3rem;
+  border-top: 1px solid #19292740;
+}
+.panel-body h2 { text-wrap: balance; }
+.about-panel a, .about-panel [id] { scroll-margin-block: 7rem; }
+.about-page #projects { isolation: isolate; }
+.project-stop { position: relative; padding: 0 2rem 2.5rem 2.4rem; }
+.project-stop:last-child { padding-bottom: 0; }
+.project-dot {
+  position: absolute;
+  left: -6px;
+  top: 3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-track);
+  box-shadow: 0 0 0 4px var(--color-paper);
+}
+.project-focus { display: block; transform-origin: left center; }
+.project-focus h3 {
+  margin-block: .35rem .55rem;
+  font-size: clamp(1.7rem, 3vw, 2.15rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.project-focus svg { color: var(--color-track); }
+.project-focus:is(:hover,:focus-visible) h3 { color: var(--color-track); }
+.project-focus:focus-visible { outline-offset: 6px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Reserve a short pin interval, then let the next panel cover that space. */
+  .about-panel.can-pin {
+    --overlap: clamp(4rem, 12svh, 8rem);
+    padding-bottom: 0;
+    margin-bottom: calc(-1 * var(--overlap));
+  }
+  .about-panel.can-pin::after { content: ""; display: block; height: var(--overlap); }
+  .can-pin .panel-body { position: sticky; top: var(--header-edge); }
+  .about-page #projects h2 { position: sticky; top: calc(var(--header-edge) + 2rem); }
+  .project-focus h3 { transition: color .2s; }
+  .project-focus:focus-visible { opacity: 1 !important; }
+}
+
+@media (max-width: 47.99rem) {
+  .about-intro {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.4rem 1rem;
+    padding-block: 2rem 1.25rem;
+  }
+  .about-intro img { width: clamp(4rem, 21vw, 6rem); grid-area: 1 / 2; }
+  .about-bio, .about-nav { grid-column: 1 / -1; }
+  .about-bio p:first-child { text-wrap: balance; letter-spacing: -.025em; }
+  .about-nav { justify-content: space-between; gap: .25rem; }
+  .about-nav a { justify-content: center; min-width: 44px; font-size: .875rem; }
+  .panel-body { display: block; padding-block: 2rem; }
+  .panel-body h2 { margin-bottom: 1.4rem; font-size: clamp(1.5rem, 6.6vw, 2rem); }
+  .about-panel.can-pin { --overlap: 3rem; }
+  .about-page #projects h2 {
+    top: var(--header-edge);
+    margin: -1rem 0 1rem;
+    padding-block: 1rem;
+    z-index: 1;
+    background: var(--color-paper);
+  }
+  .about-page #projects:focus-within h2 { pointer-events: none; }
+  .project-stop { padding: 0 .7rem 2rem 1.3rem; }
+  .project-focus h3 { font-size: 1.75rem; }
+  .project-focus .eyebrow { font-size: .69rem; letter-spacing: .06em; }
+  .project-focus p:last-child { font-size: .95rem; }
+  .about-page .scholarship { border: 0; padding: 0; }
+  .scholarship h3 { font-size: 1.25rem; text-wrap: balance; }
+  .scholarship [lang="en"] .display-font { font-size: 1.125rem; }
+  .about-page #awards h3 { line-height: 1.55; text-wrap: pretty; }
+  .about-page #awards li > p:first-of-type { font-size: .875rem; font-weight: 600; }
+  .about-page .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .9rem .5rem; }
+  .about-page #tools h3 { margin-bottom: 1rem; }
+  .about-page #purpose li { padding-block: .35rem; }
+}
+@media (max-height: 30rem) {
+  .about-page #projects h2 { position: static; }
+}
