@@ -19,7 +19,7 @@ const cases: Record<ProjectSlug, string> = {
 
 export default function ProjectsPage() {
   return (
-    <div className="mx-auto max-w-7xl px-gutter pb-section">
+    <div className="project-archive mx-auto max-w-7xl px-gutter pb-section">
       <header className="pb-8 pt-12 sm:pt-16">
         <p className="eyebrow text-track">Youngchan Woo / Portfolio</p>
         <h1 className="display-font mt-3 text-6xl tracking-tight sm:text-8xl">Projects</h1>

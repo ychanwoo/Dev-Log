@@ -67,3 +67,52 @@
   .work-stage [data-distance="2"] { opacity: .64; }
   .work-stage [data-distance="2"] h3 { transform: scale(.9); }
 }
+
+@media (width < 1024px) {
+  .project-archive, .project-detail { max-width: 43rem; }
+  .project-archive header { padding-block: 2rem 1.5rem; }
+  .project-archive nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 0 .75rem; }
+  .project-archive nav a { gap: .35rem; }
+  .project-archive nav svg { margin-left: auto; }
+  .archive-entry { gap: 1rem; padding-block: 1.75rem 2.5rem; }
+  .archive-entry h2 a { width: 100%; min-height: 2.75rem; justify-content: space-between; }
+  .archive-entry h2 svg { color: var(--color-track); }
+  .archive-entry dl { grid-template-columns: 2.75rem 1fr; margin-block: 1.25rem; }
+  .archive-entry dd, .case-step dd { word-break: keep-all; overflow-wrap: anywhere; }
+  .archive-entry dd:last-child { grid-column: 1 / -1; }
+  .archive-entry dt:last-of-type { grid-column: 1 / -1; }
+  .archive-entry a[href$="#solution"] { padding: 1rem; border: none; background: #19292709; border-radius: .6rem; }
+  .archive-entry a[href$="#solution"] span + span { word-break: keep-all; }
+  :is(.archive-entry, .project-detail header) .tools { gap: .6rem 1rem; }
+  .project-detail { padding-block: 1rem; }
+  .project-detail header { padding-block: 1.25rem 2rem; gap: 1rem; }
+  .project-detail header > div:first-child { display: contents; }
+  .project-detail header .eyebrow { letter-spacing: .04em; }
+  .project-detail h1 { margin: 0; font-size: clamp(2.5rem, 12vw, 4rem); }
+  .project-detail header .project-cover { grid-row: 3; }
+  .project-detail header .mt-6 { margin: 0; }
+  .project-detail header p:not(.eyebrow), .archive-entry h2 + p {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+  .project-detail .case-jump { margin: .5rem 0 0; justify-content: space-between; border-radius: .5rem; }
+  .project-detail .proof-link { min-height: 2.75rem; }
+  .project-story { gap: 2.25rem; padding-block: 2.5rem 1rem; }
+  .project-story h2 + ul { margin-top: 1.5rem; }
+  .project-story .tech-use { padding-left: .9rem; }
+  .project-story .work-item { grid-template-columns: auto 1fr; row-gap: 0; }
+  .project-story .work-item > div { display: contents; }
+  .project-story .work-item :is(p, p + div) { grid-column: 1 / -1; }
+  .project-detail .case-study { padding: 2.5rem var(--spacing-gutter); gap: 2rem; }
+  .case-step dd { line-height: 1.8; }
+  .project-detail footer { padding-block: 2rem; }
+}
+@media (width < 43rem) {
+  .project-detail .case-study { margin-inline: calc(-1 * var(--spacing-gutter)); border-radius: 0; }
+}
+
+@media (width < 1024px) and (prefers-reduced-motion: no-preference) {
+  /* Drive the same entry and measurement effects on browsers without view timelines. */
+  .project-detail :is(.work-item, .tech-use, .case-step, .time-bar) { animation: none; }
+}

@@ -30,7 +30,7 @@ export default async function ProjectPage(props: Props) {
   const p = await getProject(props);
   const posts = listPosts(p.slug);
   return (
-    <article className="mx-auto max-w-6xl px-gutter py-10 leading-7">
+    <article className="project-detail mx-auto max-w-6xl px-gutter py-10 leading-7">
       <Link href="/projects" className="inline-flex min-h-11 items-center gap-2 hover:text-track">
         <ArrowLeft size={18} aria-hidden="true" /> 프로젝트 목록
       </Link>
