@@ -52,18 +52,16 @@ export default function RootPage() {
       </div>
     </section>
 
-    <LatestPosts />
-
-    <section id="profile" className="page-band grid gap-10 lg:grid-cols-[.85fr_1fr] lg:gap-24">
-      <div className="studio relative aspect-[5/4] self-start overflow-hidden lg:sticky lg:top-28 lg:aspect-[4/5]">
-        <Image src="/about.jpg" alt="작업 공간" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
+    <section id="profile" className="grid border-b border-black/15 lg:grid-cols-[.78fr_1.22fr]">
+      <div className="studio relative min-h-80 overflow-hidden border-b border-black/15 lg:min-h-[44rem] lg:border-b-0 lg:border-r">
+        <Image src="/about.jpg" alt="작업 공간" fill sizes="(min-width:1024px) 39vw, 100vw" className="object-cover grayscale-[12%]" />
       </div>
-      <div>
-        <p className="eyebrow mb-5 text-track">About</p>
-        <h2 className="display-font text-4xl leading-tight tracking-tight sm:text-5xl">From running data<br />to <em>web services.</em></h2>
-        <p className="mt-6 max-w-xl leading-8 text-muted">러닝을 하다 보면 운동화를 언제 바꿔야 할지 궁금해집니다. ShoePlan에서는 주행 거리와 AI가 분석한 밑창 마모 패턴을 한눈에 볼 수 있도록 만들었습니다.</p>
+      <div className="px-5 py-16 sm:px-8 lg:px-16 lg:py-24">
+        <p className="eyebrow mb-7">About</p>
+        <h2 className="display-font max-w-xl text-4xl leading-tight tracking-tight sm:text-5xl">From running data to web services.</h2>
+        <p className="mt-7 max-w-xl leading-8 text-muted">러닝을 하다 보면 운동화를 언제 바꿔야 할지 궁금해집니다. ShoePlan에서는 주행 거리와 AI가 분석한 밑창 마모 패턴을 한눈에 볼 수 있도록 만들었습니다.</p>
         <Link href="/about" className="my-6 inline-flex min-h-11 items-center gap-2 font-semibold hover:text-track">소개와 이력 보기 <ArrowUpRight size={18} aria-hidden="true" /></Link>
-        <TechStack />
+        <TechStack cards />
       </div>
     </section>
 
@@ -101,5 +99,6 @@ export default function RootPage() {
         ))}
       </div>
     </section>
+    <LatestPosts />
   </div>;
 }

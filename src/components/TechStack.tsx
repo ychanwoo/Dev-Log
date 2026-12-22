@@ -2,9 +2,9 @@ import Image from "next/image";
 import { Map } from "lucide-react";
 
 const groups = [
-  ["Web", ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Node.js"]],
+  ["Frontend", ["HTML", "CSS", "Tailwind CSS", "JavaScript", "TypeScript", "React", "Next.js"]],
   ["Data & AI", ["Python", "NumPy", "Pandas", "R", "Google Colab"]],
-  ["Tools & Services", ["Git", "GitHub", "VS Code", "Figma", "Notion", "Postman", "Supabase"]],
+  ["Tools & Services", ["Git", "GitHub", "VS Code", "Figma", "Notion", "Postman", "Supabase", "Node.js"]],
 ] as const;
 
 const marks: Record<string, [string, string]> = {
@@ -56,7 +56,33 @@ export function Tools({ items }: { items: readonly string[] }) {
   );
 }
 
-export default function TechStack() {
+function StackGrid({ items }: { items: readonly string[] }) {
+  const accents = ["#d8a8a2", "#c7b77e", "#c8c1d2", "#b8c7c0", "#d7c788", "#cfb5b0", "#bfc8d6"];
+  return <ul lang="en" className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+    {items.map((tech, index) => <li key={tech} className="skill-card group relative min-h-36 overflow-hidden rounded-xl border border-black/10 bg-[#faf8f4] p-4 shadow-[3px_4px_0_rgba(32,32,39,0.12)] transition-shadow hover:shadow-[6px_8px_0_rgba(32,32,39,0.17)]">
+      <div className="absolute -right-5 -top-7 h-22 w-22 rounded-full opacity-55 blur-[1px]" style={{ backgroundColor: accents[index % accents.length] }} />
+      <div className="relative flex h-full flex-col justify-between">
+        <div className="flex items-start justify-between"><div className="flex h-11 w-11 items-center justify-center rounded-lg border border-black/10 bg-white/65 shadow-sm"><ToolIcon name={tech} /></div><span className="text-[0.62rem] tracking-[0.16em] text-muted">{String(index + 1).padStart(2, "0")}</span></div>
+        <div><div className="mb-2 h-px w-full bg-black/10"><div className="h-px w-2/3 bg-ink/50 transition-all duration-300 group-hover:w-full" /></div><span className="text-sm font-medium text-ink">{tech}</span></div>
+      </div>
+    </li>)}
+  </ul>;
+}
+
+export default function TechStack({ cards = false }: { cards?: boolean }) {
+  if (cards) return (
+    <div className="mt-8 space-y-10">
+      {groups.map(([title, items]) => (
+        <div key={title}>
+          <div className="mb-4 flex items-baseline justify-between">
+            <h3 className="display-font text-2xl">{title}</h3>
+            <span className="text-xs text-muted">01 — {String(items.length).padStart(2, "0")}</span>
+          </div>
+          <StackGrid items={items} />
+        </div>
+      ))}
+    </div>
+  );
   return (
     <div className="space-y-8">
       {groups.map(([title, items]) => (
