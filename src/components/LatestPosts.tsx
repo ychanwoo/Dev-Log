@@ -20,7 +20,7 @@ export default function LatestPosts() {
             전체 글 보기 <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </div>
-        <ol className="divide-y divide-ink/25 border-y border-ink/40">
+        <ol className="divide-y divide-ink/25 border-t border-ink/40">
           {latest.map(({ slug, title, tags, date, image }) => (
             <li key={slug}>
               <Link href={`/posts/${slug}`} className="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-5 sm:grid-cols-[8rem_1fr_auto] sm:py-7">

@@ -200,7 +200,12 @@
     opacity: 0;
     pointer-events: none;
   }
-  #latest a:is(:hover, :focus-visible) .note-preview { opacity: 1; transform: none; }
+  #latest ol:not(:has(a:hover, a:focus-visible)) li:first-child .note-preview,
+  #latest ol:not(:has(a:hover)) a:focus-visible .note-preview,
+  #latest ol a:hover .note-preview {
+    opacity: 1;
+    transform: none;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .runner {
