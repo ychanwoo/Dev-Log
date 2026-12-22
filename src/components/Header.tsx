@@ -8,30 +8,18 @@ import { useEffect, useRef, useState } from "react";
 const links = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Projects", href: "/#projects" },
+  { label: "Projects", href: "/projects" },
   { label: "Blog", href: "/posts" },
 ];
 
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [inProjects, setInProjects] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setOpen(false);
-    const section = pathname === "/" && document.getElementById("projects");
-    if (!section) {
-      setInProjects(false);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => setInProjects(entry.isIntersecting),
-      { rootMargin: "-72px 0px -40px 0px" }
-    );
-    observer.observe(section);
-    return () => observer.disconnect();
   }, [pathname]);
 
   useEffect(() => {
@@ -51,7 +39,7 @@ export default function Header() {
     };
   }, [open]);
 
-  const current = pathname === "/" && inProjects ? "/#projects"
+  const current = pathname.startsWith("/projects/") ? "/projects"
     : pathname.startsWith("/posts/") ? "/posts" : pathname;
 
   return (
@@ -98,7 +86,7 @@ export default function Header() {
                 key={href}
                 href={href}
                 onClick={() => setOpen(false)}
-                aria-current={current === href ? (href === "/#projects" ? "location" : "page") : undefined}
+                aria-current={current === href ? (pathname === href ? "page" : "location") : undefined}
                 className="flex min-h-12 items-center gap-2 text-base font-medium text-muted hover:text-track aria-[current]:text-track md:text-sm"
               >
                 {current === href && <span className="size-1.5 rounded-full bg-track" aria-hidden="true" />}

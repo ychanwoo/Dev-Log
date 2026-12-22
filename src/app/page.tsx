@@ -2,7 +2,7 @@ import LatestPosts from "@/components/LatestPosts";
 import { projects, type Project, type ProjectSlug } from "@/lib/projects";
 import BrandPortrait from "@/components/BrandPortrait";
 import Image from "next/image";
-import { Award, ArrowDownRight, ArrowUpRight, BadgePlus, CircleFadingArrowUp, Github, Goal, MapPin, ScanLine, ShoppingBag, type LucideIcon } from "lucide-react";
+import { Award, ArrowDownRight, ArrowUpRight, BadgePlus, CircleFadingArrowUp, Goal, MapPin, ScanLine, ShoppingBag, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import * as motion from "framer-motion/client";
 
@@ -22,7 +22,8 @@ const goals: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: CircleFadingArrowUp, title: "Yearly", text: "하나 이상의 프로젝트를 완성하기" },
 ];
 
-const projectStyles: Record<ProjectSlug, { icon: LucideIcon; tone: string }> = {
+const featured = ["shoeplan", "bomnae-masil", "hobbism"] as const satisfies readonly ProjectSlug[];
+const projectStyles: Record<typeof featured[number], { icon: LucideIcon; tone: string }> = {
   "shoeplan": { icon: ScanLine, tone: "from-[#e2b8b2] via-lane to-[#c98f89]" },
   "bomnae-masil": { icon: MapPin, tone: "from-[#d7c788] via-[#c7b77e] to-[#a99a62]" },
   "hobbism": { icon: ShoppingBag, tone: "from-mist via-mist to-[#beb7c8]" },
@@ -132,15 +133,16 @@ export default function RootPage() {
     </section>
 
     <section id="projects" className="scroll-mt-18 border-b border-black/15 px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-      <div className="mx-auto max-w-7xl"><div className="mb-12 flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow mb-4">Selected work</p><h2 className="display-font text-5xl tracking-tight">Projects archive</h2></div><p className="text-xs leading-6 text-muted">작은 아이디어를 실제로 사용할 수 있는 경험으로 옮긴 작업들입니다.</p></div>
+      <div className="mx-auto max-w-7xl"><div className="mb-12 flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow mb-4">Selected work</p><h2 className="display-font text-5xl tracking-tight">Projects archive</h2></div><Link href="/projects" className="brand-action">전체 프로젝트 보기 <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
         <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
-          {projects.map((project, index) => {
-            const { icon: ProjectIcon, tone } = projectStyles[project.slug];
+          {featured.map((slug, index) => {
+            const project = projects.find(item => item.slug === slug)!;
+            const { icon: ProjectIcon, tone } = projectStyles[slug];
             const number = String(index + 1).padStart(2, "0");
             return <motion.article key={project.slug} whileHover={{ y: -7 }} transition={{ type: "spring", stiffness: 280, damping: 19 }} className={`group relative flex min-h-[34rem] flex-col overflow-hidden border border-ink/20 bg-gradient-to-br p-5 shadow-[5px_6px_0_rgba(32,32,39,0.12)] transition-shadow duration-300 hover:shadow-[9px_11px_0_rgba(32,32,39,0.2)] sm:p-6 ${tone}`}>
               <div className="pointer-events-none absolute -right-6 -top-12 select-none text-[10rem] font-black leading-none tracking-tighter text-ink/[0.055] transition-transform duration-500 group-hover:translate-x-[-8px] group-hover:translate-y-2">{number}</div>
               <div className="relative flex items-start justify-between gap-4">
-                <span className="rounded-full border border-ink/25 bg-paper/40 px-2.5 py-1 text-[0.65rem] tracking-[0.14em]">{number} / {String(projects.length).padStart(2, "0")}</span>
+                <span className="rounded-full border border-ink/25 bg-paper/40 px-2.5 py-1 text-[0.65rem] tracking-[0.14em]">{number} / {String(featured.length).padStart(2, "0")}</span>
                 <ProjectIcon size={24} strokeWidth={1.25} aria-hidden="true" />
               </div>
               <div className="relative mt-6">
@@ -156,7 +158,7 @@ export default function RootPage() {
                 <div className="mt-5 flex flex-wrap gap-2">
                   {project.stack.map((item) => <span key={item} className="border border-ink/25 bg-paper/20 px-2.5 py-1 text-[0.68rem] tracking-wide">{item}</span>)}
                 </div>
-                <Link href={project.href} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 border-b border-ink pb-1 text-sm font-medium transition-transform group-hover:translate-x-1">View repository <Github size={15}/><ArrowUpRight size={14}/></Link>
+                <Link href={`/projects/${project.slug}`} className="mt-6 inline-flex items-center gap-2 border-b border-ink pb-1 text-sm font-medium transition-transform group-hover:translate-x-1">프로젝트 상세 보기 <ArrowUpRight size={14}/></Link>
               </div>
             </motion.article>;
           })}
