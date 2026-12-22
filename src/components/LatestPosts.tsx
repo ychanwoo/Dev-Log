@@ -7,7 +7,7 @@ export default function LatestPosts() {
   if (!latest.length) return null;
 
   return (
-    <section id="latest" aria-labelledby="latest-heading" className="scroll-mt-18 border-b border-ink/15 bg-mist px-gutter py-section">
+    <section id="latest" aria-labelledby="latest-heading" className="page-band scroll-mt-18">
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <div>
           <p className="eyebrow mb-4 text-track" lang="en">Study notes</p>

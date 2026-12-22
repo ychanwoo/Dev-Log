@@ -1,3 +1,4 @@
+import { Tools } from "@/components/TechStack";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/lib/projects";
@@ -29,7 +30,7 @@ export default function ProjectsPage() {
                 <h2 className="display-font mt-2 text-4xl tracking-tight group-hover:text-track sm:text-5xl">{project.name}</h2>
                 <p className="mt-4 leading-7">{project.description}</p>
                 <p className="mt-2 leading-7 text-muted">{project.contribution}</p>
-                <p className="mt-4 text-sm leading-6 text-muted">{project.stack.join(" · ")}</p>
+                <div className="mt-5"><Tools items={project.stack} /></div>
               </div>
               <span className="flex items-center gap-2 font-semibold group-hover:text-track">
                 상세 보기 <ArrowUpRight size={19} aria-hidden="true" />
