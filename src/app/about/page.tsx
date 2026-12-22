@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, Award } from "lucide-react";
+import TechStack from "@/components/TechStack";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { projects } from "@/lib/projects";
 
@@ -57,12 +58,12 @@ export default function AboutPage() {
 
       <section id="korus" tabIndex={-1} className={row + " scroll-mt-24"}>
         <h2 className={heading} lang="en">Honors &amp; Scholarships</h2>
-        <div className="bg-mist p-5 sm:p-8">
-          <Award aria-hidden="true" className="mb-5 text-track" size={32} />
-          <h3 className="text-xl font-semibold leading-snug">2026 | 한미 첨단분야 청년교류 지원사업 제5기 장학생</h3>
+        <div className="scholarship">
+          <p className="eyebrow mb-4 text-track" lang="en">KORUS Scholar · KIAT</p>
+          <h3 className="text-2xl font-semibold leading-snug tracking-tight">2026 | 한미 첨단분야 청년교류 지원사업 제5기 장학생</h3>
           <p className="mt-2 text-sm text-muted">산업통상부 · 한국산업기술진흥원 KIAT</p>
-          <div lang="en" className="mt-5 border-t border-ink/20 pt-5">
-            <p className="font-semibold">2026 | KORUS Scholarship Recipient, 5th Cohort</p>
+          <div lang="en" className="mt-5">
+            <p className="display-font text-xl">2026 | KORUS Scholarship Recipient, 5th Cohort</p>
             <p className="mt-1 text-sm text-muted">Korea Institute for Advancement of Technology</p>
           </div>
           <p className="mt-5 leading-7">
@@ -111,13 +112,9 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className={row}>
+      <section id="tools" className={row}>
         <h2 className={heading}>기술 스택</h2>
-        <div lang="en" className="space-y-3 leading-7">
-          <p>JavaScript, TypeScript, React, Next.js, HTML/CSS, Tailwind CSS</p>
-          <p>Python, NumPy, Pandas, R</p>
-          <p>Git, GitHub, Node.js, Figma, Notion, VS Code, Google Colab, Postman, Supabase</p>
-        </div>
+        <TechStack />
       </section>
 
       <section className={row}>
@@ -130,7 +127,7 @@ export default function AboutPage() {
       </section>
       <section className={row}>
         <h2 className={heading}>취미</h2>
-        <p>러닝 · 해외 축구 시청 · 자기계발 독서</p>
+        <p>러닝 · 해외 축구 시청 · 러닝 기록 분석</p>
       </section>
     </article>
   );

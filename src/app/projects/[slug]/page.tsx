@@ -1,3 +1,4 @@
+import { Tools } from "@/components/TechStack";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -38,7 +39,7 @@ export default async function ProjectPage(props: Props) {
           <p className="eyebrow text-track">{p.role} / {p.period}</p>
           <h1 className="display-font my-5 text-[clamp(2.25rem,8vw,5rem)] leading-none tracking-tight">{p.name}</h1>
           <p className="max-w-lg text-lg leading-8">{p.description}</p>
-          <p className="mt-4 text-sm leading-6 text-muted">{p.stack.join(" · ")}</p>
+          <div className="mt-6"><Tools items={p.stack} /></div>
           {p.award && <Link className={link} href="/about#awards">{p.award}</Link>}
         </div>
         <ProjectMark slug={p.slug} />
@@ -65,19 +66,21 @@ export default async function ProjectPage(props: Props) {
           </ul>
         </section>
       </div>
-      <section id="solution" className="scroll-mt-24 bg-mist p-5 sm:p-10">
-        <p className="eyebrow text-track">Troubleshooting</p>
-        <h2 className="mt-4 text-2xl font-semibold leading-snug">{p.problem}</h2>
-        <dl className="mt-6 divide-y divide-ink/20">
+      <section id="solution" className="case-study scroll-mt-24">
+        <div><p className="eyebrow text-track">Troubleshooting</p>
+        <h2 className="mt-4 text-2xl font-semibold leading-snug">{p.problem}</h2></div>
+        <div>
+        <dl className="divide-y divide-ink/20">
           {[["원인", p.cause], ["수정", p.fix], ["검증과 한계", p.verification]].map(([label, value]) => (
-            <div key={label} className="grid gap-2 py-4 md:grid-cols-[9rem_1fr]">
-              <dt className="font-semibold">{label}</dt><dd>{value}</dd>
+            <div key={label} className="grid gap-2 py-5 first:pt-0 sm:grid-cols-[7rem_1fr]">
+              <dt className="font-semibold text-track">{label}</dt><dd>{value}</dd>
             </div>
           ))}
         </dl>
         <div className="flex flex-wrap gap-x-5">
           <a className={link} href={`${p.repo}/pull/${p.casePR}`}>PR #{p.casePR}</a>
           {p.commits.map(sha => <a key={sha} className={link} href={`${p.repo}/commit/${sha}`}>커밋 {sha}</a>)}
+        </div>
         </div>
       </section>
       <footer className="flex flex-wrap gap-x-6 py-8">
