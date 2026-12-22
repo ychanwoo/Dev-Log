@@ -4,8 +4,7 @@ import { Award, ArrowDownRight, ArrowUpRight, BadgePlus, CircleFadingArrowUp, Go
 import LatestPosts from "@/components/LatestPosts";
 import BrandPortrait from "@/components/BrandPortrait";
 import TechStack from "@/components/TechStack";
-import { projects } from "@/lib/projects";
-import { ProjectMark } from "./projects/ProjectMark";
+import ProjectIndex from "./projects/ProjectIndex";
 
 const goals: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Goal, title: "Running", text: "한 달에 200km 달리기" },
@@ -78,26 +77,12 @@ export default function RootPage() {
       </div>
     </section>
 
-    <section id="projects" className="page-band grid scroll-mt-18 gap-10 lg:grid-cols-[1fr_1.65fr]">
-      <div className="self-start lg:sticky lg:top-32">
-        <p className="eyebrow mb-4 text-track">Selected work</p>
-        <h2 className="display-font mb-7 text-5xl tracking-tight sm:text-6xl">Projects</h2>
+    <section id="projects" className="page-band scroll-mt-18">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-5">
+        <h2 className="display-font text-5xl tracking-tight sm:text-6xl">Projects</h2>
         <Link href="/projects" className="brand-action">전체 프로젝트 보기 <ArrowUpRight size={16} aria-hidden="true" /></Link>
       </div>
-      <div className="space-y-16">
-        {projects.slice(0, 3).map((project, i) => (
-          <Link key={project.slug} className="group block" href={`/projects/${project.slug}`}>
-            <ProjectMark slug={project.slug} />
-            <div className="mt-5 flex items-center gap-4">
-              <span className="eyebrow text-track">0{i+1}</span>
-              <h3 className="display-font text-3xl sm:text-4xl">{project.name}</h3>
-              <ArrowUpRight className="ml-auto" aria-hidden="true" />
-            </div>
-            <p className="mt-3 leading-7 text-muted">{project.description}</p>
-            <p className="mt-2 text-sm leading-6">{project.role} · {project.contribution}</p>
-          </Link>
-        ))}
-      </div>
+      <ProjectIndex home />
     </section>
     <LatestPosts />
   </div>;
