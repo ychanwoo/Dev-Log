@@ -19,7 +19,23 @@ export default function ProjectIndex() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
-    media.add("(min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference), (width < 1024px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)", () => {
+    const mobile = "(width < 1024px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)";
+    const desktop = "(min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)";
+    media.add(mobile, () => {
+      const stage = container.current;
+      if (!stage) return;
+      // Warm the responsive sources before fast swipes replace the active preview.
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        stage.querySelectorAll<HTMLImageElement>(".work-inline img").forEach(image => {
+          image.loading = "eager";
+        });
+      }, { rootMargin: "900px 0px" });
+      observer.observe(stage);
+      return () => observer.disconnect();
+    });
+    media.add(`${desktop}, ${mobile}`, () => {
       const timeline = { index: 0 };
       gsap.to(timeline, {
         index: projects.length - 1, ease: "none",
