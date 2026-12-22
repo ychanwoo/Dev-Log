@@ -16,8 +16,8 @@ export default function RootPage() {
   return <div className="journey">
     <svg aria-hidden="true" className="course" viewBox="0 0 1000 3000" preserveAspectRatio="none">
       <path id="route" pathLength="1" d="M830 10 C1080 300 900 505 520 505 S30 565 30 795 S125 980 340 1120 S760 1190 905 1340 S970 1580 690 1580 S30 1600 30 1930 L30 2770 Q30 2980 245 2980 H980" />
-      <use href="#route" className="route-line" />
     </svg>
+    <span className="runner" aria-hidden="true" />
     <section aria-labelledby="brand-name" className="hero px-gutter py-section">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:min-h-[65svh] lg:grid-cols-[1.3fr_1fr]">
         <div>

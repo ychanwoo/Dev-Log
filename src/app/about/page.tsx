@@ -97,7 +97,8 @@ export default function AboutPage() {
 
       <section id="projects" className={row + " scroll-mt-24"}>
         <h2 className={heading} lang="en">Projects</h2>
-        <ul className="ml-1 border-l border-ink/30">
+        <ul className="relative ml-1 border-l border-ink/30">
+          <li aria-hidden="true" className="history-line absolute -left-px inset-y-0 w-px bg-track" />
           {projects.map(({ slug, period, name, role, contribution }) => (
             <li key={slug} className="relative pb-8 pl-6 last:pb-0">
               <span className="absolute -left-1.5 top-1 size-3 rounded-full border-2 border-paper bg-track" aria-hidden="true" />

@@ -1,3 +1,4 @@
+import PortfolioMotion from "@/components/PortfolioMotion";
 import type { Metadata } from "next";
 import "./globals.css";
 import Footer from "@/components/Footer";
@@ -22,6 +23,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <PortfolioMotion />
       </body>
     </html>
   );
