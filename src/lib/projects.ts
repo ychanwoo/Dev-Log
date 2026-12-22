@@ -9,6 +9,16 @@ export interface Project {
   period: string;
   description: string;
   contribution: string;
+  role: string;
+  choice: string;
+  work: { text: string; prs: number[] }[];
+  problem: string;
+  cause: string;
+  fix: string;
+  verification: string;
+  repo: string;
+  casePR: number;
+  commits: string[];
   stack: string[];
   award?: string;
   href: string;
