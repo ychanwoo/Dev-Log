@@ -3,7 +3,7 @@
     "name": "ShoePlan",
     "label": "AI-powered running-shoe care",
     "period": "Feb — May 2026",
-    "description": "여러 켤레를 번갈아 신을 때 신발마다 얼마나 달렸는지 기록하고, 좌우 밑창 사진으로 마모 상태를 비교합니다.",
+    "description": "러닝화 켤레별 주행 거리 기록과 좌우 밑창 사진을 활용한 마모 상태 비교",
     "contribution": "웹·모바일 앱과 API 설계 및 구현, 모델 평가와 배포",
     "stack": [
       "Next.js",
@@ -60,7 +60,7 @@
     "name": "Bomnae Masil",
     "label": "Local experience & quest platform",
     "period": "Jul 31 — Aug 1, 2026",
-    "description": "춘천의 소상공인과 지역 이야기를 대중교통으로 찾아갈 수 있는 퀘스트로 연결합니다.",
+    "description": "대중교통으로 찾아가는 퀘스트를 통해 춘천의 소상공인과 지역 이야기 연결",
     "contribution": "홈·추천·미션 인증·기록 화면과 카카오맵 정책 대시보드 구현",
     "stack": [
       "React",
@@ -119,7 +119,7 @@
     "name": "Hobbism",
     "label": "Hobby commerce & community",
     "period": "Jul — Aug 2025",
-    "description": "LikeLion 프론트엔드 부트캠프 최종 프로젝트입니다. 취미 상품 쇼핑과 커뮤니티, 캐릭터 성장, 라이브 커머스를 연결했습니다.",
+    "description": "취미 상품 쇼핑과 커뮤니티, 캐릭터 성장, 라이브 커머스를 연결한 LikeLion 프론트엔드 부트캠프 최종 프로젝트",
     "contribution": "회원가입·로그인, 마이페이지, 커뮤니티, 광고와 캐릭터 기능 구현",
     "stack": [
       "React",
@@ -188,7 +188,7 @@
       "Garmin FIT"
     ],
     "role": "개인 저장소 · 훈련 계획 로직",
-    "description": "Garmin 기록과 대회 목표를 연결해 다음 훈련을 계획하는 개인용 러닝 코치입니다.",
+    "description": "Garmin 기록과 대회 목표를 바탕으로 다음 훈련을 설계하는 개인 러닝 코치",
     "contribution": "주간 리뷰·마감·훈련 계획 생성 연동 및 저장 전 리뷰 유효성 확인",
     "choice": "Garmin FIT 기록을 바탕으로 Next.js에서 주간 흐름을 구성하고 Supabase에 계획의 근거가 된 리뷰 버전을 저장했습니다.",
     "work": [
@@ -222,7 +222,7 @@
       "AWS"
     ],
     "role": "개인 저장소 · 장소 수집 및 화면 구현",
-    "description": "소셜 미디어에서 발견한 장소를 컬렉션에 저장하고 지도에서 방문 동선을 계획합니다.",
+    "description": "소셜 미디어에서 발견한 장소를 컬렉션에 저장하고 지도에서 방문 동선 계획",
     "contribution": "장소 가져오기 결과 표시, 컬렉션 선택 복원 및 대표 사진 요청 처리",
     "choice": "React와 TypeScript로 컬렉션과 지도 화면을 구성하고 AWS 서버리스 백엔드에서 장소 데이터를 관리합니다.",
     "work": [

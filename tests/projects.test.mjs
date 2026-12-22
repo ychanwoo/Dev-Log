@@ -23,7 +23,7 @@ test("portfolio entries document roles, tradeoffs and traceable changes", () => 
 
 test("role summaries and work entries use short noun phrases", () => {
   for (const project of Object.values(catalog)) {
-    for (const text of [project.contribution, ...project.work.map(entry => entry.text)]) {
+    for (const text of [project.description, project.contribution, ...project.work.map(entry => entry.text)]) {
       assert.doesNotMatch(text, /다[.!]?$/);
     }
   }
