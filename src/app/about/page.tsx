@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, Award } from "lucide-react";
-import catalog from "@/content/projects.json";
-import type { Project } from "@/lib/projects";
+import Link from "next/link";
+import { projects } from "@/lib/projects";
 
-const timeline: Project[] = [
-  { slug: "bomnae-masil", ...catalog["bomnae-masil"] },
-  { slug: "shoeplan", ...catalog.shoeplan },
-  { slug: "hobbism", ...catalog.hobbism },
+const awards = [
+  ["AWS DeepRacer Autonomous Driving Competition", "Excellence Award"],
+  ["Daejeon-Chungnam Public Data Utilization Startup Competition", "Excellence Award"],
+  ["Medical No-show Data Prediction Competition", "Encouragement Award"],
 ];
 
 export const metadata: Metadata = {
@@ -41,7 +41,12 @@ export default function AboutPage() {
         <h2 className={heading} lang="en">Education</h2>
         <div>
           <p className="eyebrow text-track" lang="en">AI &amp; Big Data</p>
-          <p className="mt-2 leading-7">AI와 빅데이터를 전공하며 데이터 분석 결과를 웹 서비스로 구현하는 방법에 관심을 두고 있습니다.</p>
+          <h3 className="mt-2 text-lg font-semibold">순천향대학교 · AI·빅데이터 전공</h3>
+          <p className="text-sm text-muted">Soonchunhyang University · 2021.03 시작</p>
+          <p className="mt-2 leading-7">데이터 분석 결과를 웹 서비스로 구현하는 방법에 관심을 두고 있습니다.</p>
+          <h3 className="mt-6 text-lg font-semibold">LikeLion 프론트엔드 부트캠프</h3>
+          <p className="text-sm text-muted">2025.02 – 2026.08</p>
+          <Link className={jump} href="/projects/hobbism">최종 팀 프로젝트 Hobbism 보기 →</Link>
           <div id="csusm" className="mt-6 scroll-mt-24 border-l-2 border-track pl-5">
             <h3 className="text-lg font-semibold" lang="en">California State University San Marcos (CSUSM)</h3>
             <p className="mt-1 text-muted">미국 교환학생</p>
@@ -67,21 +72,43 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section id="awards" className={row + " scroll-mt-24"}>
+        <h2 className={heading} lang="en">Awards &amp; Competitions</h2>
+        <div>
+          <ul lang="en" className="divide-y divide-ink/20">
+            {awards.map(([event, award]) => (
+              <li className="py-4 first:pt-0" key={event}>
+                <h3 className="font-semibold">{event}</h3>
+                <p className="mt-1 text-track">{award}</p>
+              </li>
+            ))}
+            <li className="pt-4">
+              <Link href="/projects/bomnae-masil" className={jump}>
+                Chuncheon Hackathon (Bomnae Masil) <ArrowUpRight aria-hidden="true" size={18} />
+              </Link>
+              <p className="text-track">Effort Award</p>
+              <p lang="ko" className="mt-1 text-sm text-muted">2026.07.31 – 08.01 · 춘천시 데이터 활용 해커톤</p>
+            </li>
+          </ul>
+          <a className={jump + " mt-5"} href="https://github.com/ychanwoo">GitHub 이력 보기</a>
+        </div>
+      </section>
+
       <section id="projects" className={row + " scroll-mt-24"}>
         <h2 className={heading} lang="en">Projects</h2>
-        <ol className="ml-1 border-l border-ink/30">
-          {timeline.map(({ slug, period, name, href, label, award }) => (
-            <li key={slug} className="relative pb-8 pl-6 last:pb-0" lang="en">
+        <ul className="ml-1 border-l border-ink/30">
+          {projects.map(({ slug, period, name, role, contribution }) => (
+            <li key={slug} className="relative pb-8 pl-6 last:pb-0">
               <span className="absolute -left-1.5 top-1 size-3 rounded-full border-2 border-paper bg-track" aria-hidden="true" />
               <p className="eyebrow">{period}</p>
               <h3 className="text-xl">
-                <a className={jump} href={href}>{name} <ArrowUpRight size={18} aria-hidden="true" /></a>
+                <Link className={jump} href={`/projects/${slug}`}>{name} <ArrowUpRight size={18} aria-hidden="true" /></Link>
               </h3>
-              <p className="text-muted">{label}</p>
-              {award && <p className="mt-2 text-sm font-semibold text-track">{award}</p>}
+              <p className="font-semibold">{role}</p>
+              <p className="mt-1 text-muted">{contribution}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
 
       <section className={row}>
@@ -89,7 +116,7 @@ export default function AboutPage() {
         <div lang="en" className="space-y-3 leading-7">
           <p>JavaScript, TypeScript, React, Next.js, HTML/CSS, Tailwind CSS</p>
           <p>Python, NumPy, Pandas, R</p>
-          <p>Git, Node.js, Figma</p>
+          <p>Git, GitHub, Node.js, Figma, Notion, VS Code, Google Colab, Postman, Supabase</p>
         </div>
       </section>
 
