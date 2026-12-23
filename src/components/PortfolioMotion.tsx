@@ -40,8 +40,8 @@ function animateHome() {
       y: 18, opacity: .2, stagger: .055, duration: .46, clearProps: "opacity,transform",
     });
   });
-  gsap.fromTo(".studio img", { yPercent: -4, scale: 1.12 }, {
-    yPercent: 4, ease: "none",
+  gsap.fromTo(".studio img", { scale: 1.08 }, {
+    scale: 1, ease: "none",
     scrollTrigger: { trigger: ".studio", start: "top bottom", end: "bottom top", scrub: true },
   });
   // Only overlap the edges. Tall panels retain their entire native scroll range.

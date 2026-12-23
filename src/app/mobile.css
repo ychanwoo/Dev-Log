@@ -11,7 +11,7 @@
   .hero ul { gap: .4rem 1rem; padding-block: 1rem; border-block: 1px solid #19292730; }
   .hero p { text-wrap: pretty; }
   .hero .brand-action { flex: auto; padding-inline: .65rem; }
-  .studio { min-height: 0; height: clamp(13rem, 55vw, 21rem); }
+  .studio { min-height: 0; height: min(112vw, 68svh); }
   #profile > div + div { width: min(100%, 43rem); margin: auto; padding-block: 2rem; }
   #profile h2 { text-wrap: balance; }
   #profile ul { gap: .5rem; }
