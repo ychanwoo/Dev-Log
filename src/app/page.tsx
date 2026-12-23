@@ -55,9 +55,9 @@ export default async function RootPage() {
     </section>
 
     <section id="profile" className="grid border-b border-black/15 lg:grid-cols-[.78fr_1.22fr]">
-      <div className="studio relative min-h-80 overflow-hidden border-b border-black/15 lg:min-h-[44rem] lg:border-b-0 lg:border-r">
+      <div className="studio relative mx-5 min-h-80 sm:mx-8 lg:ml-[6vw] lg:mr-0 overflow-hidden border-b border-black/15 lg:min-h-[44rem] lg:border-b-0 lg:border-r">
         <div className="absolute inset-0">
-          <Image src="/canyon.webp" alt="노을이 물든 협곡을 바라보며 바위에 앉아 있는 우영찬의 뒷모습" fill sizes="(min-width:1024px) 39vw, 100vw" className="object-cover object-[63%_64%]" />
+          <Image src="/canyon.webp" alt="노을이 물든 협곡을 바라보며 바위에 앉아 있는 우영찬의 뒷모습" fill sizes="(min-width:1024px) 33vw, (min-width:640px) calc(100vw - 4rem), calc(100vw - 2.5rem)" className="object-cover object-[63%_64%]" />
         </div>
       </div>
       <div className="px-5 py-16 sm:px-8 lg:px-16 lg:py-24">
