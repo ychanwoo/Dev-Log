@@ -31,7 +31,6 @@ html[data-theme="dark"] {
 [data-theme="dark"] {
   & ::selection { color: var(--deep); }
   & .journey { background: linear-gradient(var(--color-paper) 9%, #15243b 30%, var(--color-paper) 54%, #132138); }
-  & .hero figure .bg-lane { background: #344963; }
   & :is(.hero ul, .practice, .work-row, .panel-body, .proof-link, .skill-card, .studio, #profile, .prose header) {
     border-color: var(--rule);
   }

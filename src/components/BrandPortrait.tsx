@@ -21,7 +21,7 @@ export default function BrandPortrait() {
             <circle cx="353" cy="200" r="7" fill="currentColor" />
           </g>
         </svg>
-        <div className="absolute inset-[15%] overflow-hidden rounded-full bg-lane">
+        <div className="absolute inset-[15%] overflow-hidden rounded-full">
           <Image src="/profile.png" alt="우영찬 프로필 일러스트" fill sizes="(max-width: 480px) 65vw, 292px" priority />
         </div>
       </div>
