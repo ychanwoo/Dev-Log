@@ -114,8 +114,9 @@ export default function AboutPage() {
         <div>
           <h3 className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span lang="en" className="display-font text-3xl tracking-tight text-track">ADsP</span>
-            <span className="text-lg font-semibold">데이터분석 준전문가</span>
+            <span className="text-lg font-semibold">제48회 데이터 분석 준전문가</span>
           </h3>
+          <p className="mt-2 text-sm font-medium"><time dateTime="2026-03-06">2026.03.06</time> 취득</p>
           <p className="mt-3 text-sm leading-6 text-muted">한국데이터산업진흥원(KDATA) · 국가공인 민간자격</p>
           <p className="mt-3 max-w-xl leading-7">데이터 이해, 분석 기획, 통계 분석과 데이터 마이닝에 관한 기초 지식을 평가하는 자격입니다.</p>
         </div>
