@@ -35,8 +35,8 @@ const files: Record<string, string> = {
 function ToolIcon({ name }: { name: string }) {
   const mark = marks[name];
   if (mark) {
-    return <span aria-hidden="true" className="size-5 shrink-0" style={{
-      mask: `url(/tech/marks/${mark[0]}.svg) center / contain no-repeat`, backgroundColor: mark[1],
+    return <span aria-hidden="true" className="tool-mark size-5 shrink-0 bg-current" style={{
+      mask: `url(/tech/marks/${mark[0]}.svg) center / contain no-repeat`, color: mark[1],
     }} />;
   }
   if (name === "GeoJSON") return <Map size={20} aria-hidden="true" className="text-track" />;

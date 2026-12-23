@@ -38,7 +38,7 @@ export default async function DevLogPage({
   const archivePosts = posts.slice(1);
 
   return (
-    <div className="min-h-[70vh] overflow-hidden bg-paper px-gutter py-section">
+    <div className="post-index min-h-[70vh] overflow-hidden bg-paper px-gutter py-section">
       <div className="mx-auto max-w-7xl">
         <div className="relative mb-12 overflow-hidden border border-black/15 bg-mist px-6 py-10 shadow-[6px_7px_0_rgba(32,32,39,0.1)] sm:px-10 sm:py-14">
           <div className="pointer-events-none absolute -right-12 -top-20 h-[19rem] w-[19rem] rounded-full border border-ink/15" />
@@ -54,7 +54,7 @@ export default async function DevLogPage({
 
         {featuredPost && <section className="mb-12">
           <div className="mb-4 flex items-center justify-between"><p className="eyebrow">Latest note</p><span className="text-xs tracking-[0.14em] text-muted">01 / {String(totalPosts).padStart(2, "0")}</span></div>
-          <Link href={`/posts/${featuredPost.slug}`} className="group grid overflow-hidden border border-black/15 bg-ink text-paper shadow-[7px_8px_0_rgba(32,32,39,0.14)] transition-transform hover:-translate-y-1 lg:grid-cols-[1.05fr_.95fr]">
+          <Link href={`/posts/${featuredPost.slug}`} className="featured-note group grid overflow-hidden border border-black/15 bg-ink text-paper shadow-[7px_8px_0_rgba(32,32,39,0.14)] transition-transform hover:-translate-y-1 lg:grid-cols-[1.05fr_.95fr]">
             <div className="relative min-h-[17.5rem] overflow-hidden lg:min-h-[23rem]"><Image src={featuredPost.image} alt={`${featuredPost.title} Log thumbnail`} fill className="object-cover opacity-85 transition-transform duration-700 group-hover:scale-105" /><div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" /><span className="absolute bottom-5 left-5 rounded-full border border-white/35 bg-ink/25 px-3 py-1 text-[0.65rem] tracking-[0.14em]">LATEST ENTRY</span></div>
             <div className="flex flex-col p-7 sm:p-10"><div className="flex items-center justify-between gap-4"><DevLogPageTagName post={featuredPost} /><span className="text-xs text-[#bcb8c1]">{featuredPost.date}</span></div><div className="my-auto py-12"><h2 className="display-font max-w-xl text-4xl leading-[1.02] tracking-tight sm:text-5xl">{featuredPost.title}</h2><p className="mt-5 max-w-md text-sm leading-7 text-[#bcb8c1]">Study notes on {featuredPost.tags.join(", ")}.</p></div><span className="inline-flex items-center gap-2 border-b border-white/35 pb-2 text-sm group-hover:border-lane group-hover:text-lane">Read note <ArrowUpRight size={15} /></span></div>
           </Link>

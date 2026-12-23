@@ -2,6 +2,7 @@ import PortfolioMotion from "@/components/PortfolioMotion";
 import type { Metadata } from "next";
 import "./globals.css";
 import "./mobile.css";
+import "./theme.css";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 
@@ -19,7 +20,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ko">
+    <html lang="ko" suppressHydrationWarning>
+      <head>
+        {/* Apply the saved choice before the first paint, including on a direct article visit. */}
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            if (localStorage.getItem("devlog-theme") === "dark") {
+              document.documentElement.dataset.theme = "dark";
+            }
+          } catch {}
+        ` }} />
+      </head>
       <body id="top" className="flex min-h-screen flex-col">
         <Header />
         <main className="flex-1">{children}</main>

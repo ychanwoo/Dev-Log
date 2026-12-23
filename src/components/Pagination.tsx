@@ -24,7 +24,7 @@ export default function Pagination({
   if (totalPage <= 1) return null;
 
   return (
-    <div className="mt-16 flex items-center justify-center gap-3 border-t border-black/10 pt-8">
+    <div className="pagination mt-16 flex items-center justify-center gap-3 border-t border-black/10 pt-8">
       {/* 이전 페이지 버튼 */}
       <Link
         href={createPageUrl(currentPage - 1)}
