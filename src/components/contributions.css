@@ -1,0 +1,61 @@
+.activity {
+  --cell: clamp(1rem, 1.6vw, 1.35rem);
+  --quiet: #e7e3da;
+  --low: #f4c6a8;
+  --medium: #eb9264;
+  --high: #d85e32;
+  --peak: #9c3018;
+}
+[data-theme="dark"] .activity {
+  --quiet: #23334b;
+  --low: #395940;
+  --medium: #588b42;
+  --high: #86c94a;
+  --peak: var(--color-track);
+}
+.activity-sheet {
+  border-block: 1px solid color-mix(in srgb, var(--color-ink) 24%, transparent);
+  padding-block: clamp(1rem, 3vw, 2rem) clamp(1.5rem, 4vw, 3rem);
+}
+.activity-heading, .activity-caption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.activity-heading { margin: .5rem 0 2rem; }
+.activity-heading h2 { font-size: clamp(1.95rem, 4.6vw, 4rem); line-height: 1.08; }
+.activity-heading h2 span { font-style: italic; }
+.activity-chart { display: grid; grid-template-columns: 1.7rem minmax(0,1fr); }
+.activity-window { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--high) transparent; }
+.activity-grid, .activity-weekdays {
+  display: grid;
+  grid-template-rows: 1.6rem repeat(7, var(--cell));
+  color: var(--color-muted);
+  font: .75rem/1.4 var(--font-mono);
+}
+.activity-grid { min-width: 55rem; padding: 0 .2rem .4rem; }
+.activity-grid span { white-space: nowrap; width: 0; padding-left: 2px; }
+.activity-weekdays span { align-self: center; }
+.activity-weekdays span:first-child { grid-row: 3; }
+.activity-weekdays span:nth-child(2) { grid-row: 5; }
+.activity-weekdays span:last-child { grid-row: 7; }
+.activity [data-level] { background: var(--quiet); border-radius: 3px; }
+.activity [data-level="1"] { background: var(--low); }
+.activity [data-level="2"] { background: var(--medium); }
+.activity [data-level="3"] { background: var(--high); }
+.activity [data-level="4"] { background: var(--peak); }
+.activity-grid button { cursor: pointer; margin: 2px; scroll-margin: 4px; }
+.activity-grid button:is(:focus-visible, :hover) { outline: 2px solid var(--color-ink); outline-offset: 1px; }
+.activity-caption { margin-top: .85rem; color: var(--color-muted); font: .8rem/1.5 var(--font-mono); }
+.activity-key { display: flex; gap: 4px; align-items: center; }
+.activity-key i { width: .8rem; height: .8rem; }
+@media (width < 1024px) {
+  .activity { --cell: 1.5rem; }
+  .activity-grid { min-width: 80rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .activity-grid button { transition: transform .16s ease-out; }
+  .activity-grid button:is(:hover,:focus-visible) { transform: scale(1.12); }
+}

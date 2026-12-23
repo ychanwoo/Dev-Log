@@ -108,3 +108,7 @@
 @media (max-height: 30rem) {
   .about-page #projects h2 { position: static; }
 }
+
+@media (width < 25rem) {
+  .about-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: .25rem .75rem; }
+}
