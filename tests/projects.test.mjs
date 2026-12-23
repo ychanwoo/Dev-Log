@@ -33,3 +33,17 @@ test("role summaries and work entries use short noun phrases", () => {
     }
   }
 });
+
+test("every project has one comparison with two distinct scenarios and PR evidence", () => {
+  const studies = JSON.parse(readFileSync("src/content/case-studies.json", "utf8"));
+  assert.deepEqual(Object.keys(studies).sort(), Object.keys(catalog).sort());
+  for (const [slug, study] of Object.entries(studies)) {
+    assert.ok(study.question.trim() && study.context.trim() && study.decision.trim(), slug);
+    assert.equal(study.comparison.length, 2, slug);
+    assert.notEqual(study.comparison[0].label, study.comparison[1].label, slug);
+    for (const item of study.comparison) {
+      assert.ok(item.label.trim() && item.headline.trim() && item.detail.trim(), slug);
+    }
+    assert.ok(study.sources.length && study.sources.every(n => Number.isSafeInteger(n) && n > 0), slug);
+  }
+});

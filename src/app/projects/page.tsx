@@ -1,20 +1,13 @@
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { Tools } from "@/components/TechStack";
-import { projects, type ProjectSlug } from "@/lib/projects";
+import studies from "@/content/case-studies.json";
+import { projects } from "@/lib/projects";
 import { ProjectMark } from "./ProjectMark";
 
 export const metadata = {
   title: "Projects",
   description: "우영찬의 프로젝트별 역할, 기술 선택, 문제 해결 과정과 공개 작업 기록입니다.",
-};
-
-const cases: Record<ProjectSlug, string> = {
-  shoeplan: "밑창 사진 분석 요청을 하나로 묶어 추론 지연 개선",
-  "bomnae-masil": "지도 전환 시 마커와 경로선 중복 제거",
-  hobbism: "첫 방문 시 카카오 공유 SDK 로딩 오류 해결",
-  traini: "주간 리뷰 변경 시 기존 훈련 계획 보존",
-  pinwish: "대표 사진 요청 중복 제거와 빈 표지 방지",
 };
 
 export default function ProjectsPage() {
@@ -57,9 +50,9 @@ export default function ProjectsPage() {
                 <dt className="text-muted">기술</dt><dd><Tools items={stack} /></dd>
               </dl>
               <Link href={href + "#solution"} className="group block border-t border-ink/20 pt-4">
-                <span className="eyebrow text-track">Troubleshooting</span>
+                <span className="eyebrow text-track">Case study</span>
                 <span className="mt-1 flex items-center justify-between gap-3 font-medium group-hover:text-track">
-                  {cases[slug]} <ArrowUpRight size={18} className="shrink-0" aria-hidden="true" />
+                  {studies[slug].question} <ArrowUpRight size={18} className="shrink-0" aria-hidden="true" />
                 </span>
               </Link>
             </div>

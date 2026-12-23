@@ -2,6 +2,7 @@ import { Tools } from "@/components/TechStack";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowDownRight, GitCommitHorizontal, GitPullRequest, Github, FileText } from "lucide-react";
+import studies from "@/content/case-studies.json";
 import { projects } from "@/lib/projects";
 import { listPosts } from "@/lib/posts";
 import { ProjectMark } from "../ProjectMark";
@@ -28,6 +29,7 @@ const title = "display-font mt-2 text-3xl tracking-tight sm:text-4xl";
 
 export default async function ProjectPage(props: Props) {
   const p = await getProject(props);
+  const study = studies[p.slug];
   const posts = listPosts(p.slug);
   return (
     <article className="project-detail mx-auto max-w-6xl px-gutter py-10 leading-7">
@@ -41,7 +43,7 @@ export default async function ProjectPage(props: Props) {
           <p className="max-w-lg text-lg leading-8">{p.description}</p>
           <div className="mt-6"><Tools items={p.stack} /></div>
           <a href="#solution" className="case-jump mt-7">
-            문제 해결 과정 보기 <ArrowDownRight size={19} aria-hidden="true" />
+            사례와 문제 해결 과정 보기 <ArrowDownRight size={19} aria-hidden="true" />
           </a>
           {p.award && <Link className={link} href="/about#awards">{p.award}</Link>}
         </div>
@@ -91,9 +93,39 @@ export default async function ProjectPage(props: Props) {
           </ol>
         </section>
       </div>
-      <section id="solution" className="case-study scroll-mt-24">
+      <section id="solution" aria-labelledby="case-title" className="scroll-mt-24 border-t border-ink/30 py-10 sm:py-14">
+        <p className="eyebrow text-track" lang="en">03 / Case study</p>
+        <h2 id="case-title" className="display-font mt-3 text-3xl leading-snug tracking-tight sm:text-4xl">
+          {study.question}
+        </h2>
+        <p className="mt-4 max-w-3xl leading-7 text-muted">{study.context}</p>
+        <div className="my-7 grid divide-y divide-ink/20 border-y border-ink/20 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+          {study.comparison.map(({ label, headline, detail }) => (
+            <div key={label} data-comparison="" className="py-6 sm:py-8 sm:first:pr-10 sm:last:pl-10">
+              <h3 className="text-sm font-semibold text-track">{label}</h3>
+              <p className="display-font my-2 text-2xl tabular-nums sm:text-3xl">{headline}</p>
+              <p className="text-muted">{detail}</p>
+            </div>
+          ))}
+        </div>
+        <div className="grid items-start gap-3 lg:grid-cols-[8rem_1fr_auto] lg:gap-8">
+          <h3 className="font-bold text-track">선택의 근거</h3>
+          <p className="max-w-2xl">{study.decision}</p>
+          <div className="flex flex-wrap gap-2">
+            {study.sources.map(n => (
+              <a key={n} className={link} href={p.repo + "/pull/" + n}>
+                <GitPullRequest size={15} aria-hidden="true" /> PR #{n}
+              </a>
+            ))}
+          </div>
+        </div>
+        <a href="#troubleshooting" className="mt-6 inline-flex min-h-11 items-center gap-2 font-medium hover:text-track">
+          {p.problem} <ArrowDownRight className="shrink-0" size={18} aria-hidden="true" />
+        </a>
+      </section>
+      <section id="troubleshooting" className="case-study scroll-mt-24">
         <div>
-          <p className="eyebrow" lang="en">03 / Troubleshooting</p>
+          <p className="eyebrow" lang="en">04 / Troubleshooting</p>
           <h2 className="mt-4 text-2xl font-semibold leading-snug">{p.problem}</h2>
           {p.slug === "shoeplan" && (
             <figure className="mt-8">
