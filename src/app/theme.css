@@ -1,0 +1,90 @@
+.theme-switch svg { position: absolute; }
+.theme-switch .switch-light,
+[data-theme="dark"] .switch-dark { display: none; }
+[data-theme="dark"] .switch-light { display: block; }
+.theme-switch .lucide-sun,
+[data-theme="dark"] .theme-switch .lucide-moon { opacity: 0; transform: rotate(-60deg) scale(.5); }
+[data-theme="dark"] .theme-switch .lucide-sun { opacity: 1; transform: none; color: var(--color-track); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-switch svg { transition: transform .32s ease-out, opacity .2s; }
+}
+@media (width < 24rem) {
+  .site-name { gap: .375rem; }
+  .site-name span { font-size: 1.25rem; }
+  .site-name svg { width: 1.6rem; }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #101a2c;
+  --color-ink: #eef3f9;
+  --color-muted: #b5c3d6;
+  --color-track: #b5f85a;
+  --color-lane: #c7f68d;
+  --color-mist: #19283f;
+  --rule: #384960;
+  --deep: #0a1323;
+  background-color: var(--color-paper);
+}
+
+[data-theme="dark"] {
+  & ::selection { color: var(--deep); }
+  & .journey { background: linear-gradient(var(--color-paper) 9%, #15243b 30%, var(--color-paper) 54%, #132138); }
+  & .hero figure .bg-lane { background: #344963; }
+  & :is(.hero ul, .practice, .work-row, .panel-body, .proof-link, .skill-card, .studio, #profile, .prose header) {
+    border-color: var(--rule);
+  }
+  & .proof-link:is(:hover, :focus-visible) { border-color: currentColor; }
+  & :is(.brand-action-primary, .case-jump, .post-index nav .bg-ink) {
+    color: var(--deep);
+    background: var(--color-track);
+    border-color: transparent;
+  }
+  & :is(.brand-action-primary, .case-jump):hover { background: var(--color-lane); }
+  & .skill-card { background: var(--color-mist); box-shadow: none; }
+  & .skill-card > .absolute { opacity: .16; }
+  & .skill-card .h-px { background-color: var(--rule); }
+  & .skill-card .h-px > div { background-color: var(--color-muted); }
+  & .skill-card .h-11 { background: #eff3fa; }
+  & .tools li > img {
+    box-shadow: 0 0 0 3px #eff3fa;
+    border-radius: 3px;
+    background-color: #eff3fa;
+  }
+  & .tools .tool-mark { background-color: color-mix(in srgb, currentColor 52%, white); }
+  & :is(.case-study, #contact, .featured-note) { background: var(--deep); color: var(--color-ink); }
+  & #contact .border-t { border-color: var(--rule); }
+  & .case-step { border-color: #b5f85a66; }
+  & .case-study figure p { color: var(--color-muted); }
+  & .case-study span.time-bar { background: #8295ae; }
+  & .archive-entry a[href$="#solution"] { border-color: var(--rule); }
+  @media (width < 1024px) {
+    & .archive-entry a[href$="#solution"] { background: var(--color-mist); }
+  }
+
+  & .post-index :is(article, nav a:not(.bg-ink), .pagination a:not(.pointer-events-none)) {
+    background: var(--color-mist);
+    color: var(--color-ink);
+    border-color: var(--rule);
+  }
+  & .post-index .pagination span { color: var(--color-muted); }
+  & .featured-note .bg-gradient-to-t { background: linear-gradient(transparent 50%, #081322c9); }
+  & .featured-note .absolute.bottom-5 { background: #091629bf; color: var(--color-ink); }
+  & .prose {
+    --tw-prose-body: #d2dced;
+    --tw-prose-headings: var(--color-ink);
+    --tw-prose-bold: var(--color-ink);
+    --tw-prose-links: var(--color-track);
+    --tw-prose-code: var(--color-track);
+    --tw-prose-quotes: var(--color-ink);
+    --tw-prose-quote-borders: var(--color-track);
+    --tw-prose-captions: var(--color-muted);
+    --tw-prose-counters: var(--color-muted);
+    --tw-prose-bullets: var(--color-muted);
+    --tw-prose-hr: var(--rule);
+    --tw-prose-th-borders: var(--rule);
+    --tw-prose-td-borders: var(--rule);
+  }
+  & .prose pre { background: var(--deep); border: 1px solid var(--rule); }
+}

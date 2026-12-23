@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -55,7 +55,7 @@ export default function Header() {
     >
       <div className="px-gutter">
         <div className="mx-auto flex h-18 max-w-7xl items-center justify-between">
-          <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-3" aria-label="Youngchan Woo 홈">
+          <Link href="/" onClick={() => setOpen(false)} className="site-name mr-auto flex items-center gap-3" aria-label="Youngchan Woo 홈">
             <svg aria-hidden="true" width="32" height="36" viewBox="0 0 32 36" className="text-track">
               <g transform="rotate(35 16 18)" fill="none" stroke="currentColor" strokeWidth="2">
                 <rect x="5" y="2" width="22" height="32" rx="11" />
@@ -65,6 +65,25 @@ export default function Header() {
             </svg>
             <span className="display-font text-2xl tracking-tight">Youngchan Woo</span>
           </Link>
+          <button
+            type="button"
+            className="theme-switch relative mr-1 grid size-11 shrink-0 place-items-center rounded-full border border-ink/20 hover:text-track md:order-last md:mr-0 md:ml-7"
+            onClick={() => {
+              const root = document.documentElement;
+              const next = root.dataset.theme === "dark" ? "light" : "dark";
+              root.dataset.theme = next;
+              try {
+                localStorage.setItem("devlog-theme", next);
+              } catch {
+                // The current tab still switches when storage is blocked.
+              }
+            }}
+          >
+            <Moon aria-hidden="true" size={19} strokeWidth={1.7} />
+            <Sun aria-hidden="true" size={20} strokeWidth={1.7} />
+            <span className="sr-only switch-dark">다크 모드로 전환</span>
+            <span className="sr-only switch-light">라이트 모드로 전환</span>
+          </button>
           <button
             ref={toggle}
             type="button"
