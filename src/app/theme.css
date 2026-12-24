@@ -36,7 +36,7 @@ html[data-theme="dark"] {
     border-color: var(--rule);
   }
   & .proof-link:is(:hover, :focus-visible) { border-color: currentColor; }
-  & :is(.brand-action-primary, .case-jump, .post-index nav .bg-ink) {
+  & :is(.brand-action-primary, .case-jump) {
     color: var(--deep);
     background: var(--color-track);
     border-color: transparent;
@@ -53,7 +53,7 @@ html[data-theme="dark"] {
     background-color: #eff3fa;
   }
   & .tools .tool-mark { background-color: color-mix(in srgb, currentColor 52%, white); }
-  & :is(.case-study, #contact, .featured-note) { background: var(--deep); color: var(--color-ink); }
+  & :is(.case-study, #contact) { background: var(--deep); color: var(--color-ink); }
   & #contact .border-t { border-color: var(--rule); }
   & .case-step { border-color: #b5f85a66; }
   & .case-study figure p { color: var(--color-muted); }
@@ -63,14 +63,6 @@ html[data-theme="dark"] {
     & .archive-entry a[href$="#solution"] { background: var(--color-mist); }
   }
 
-  & .post-index :is(article, nav a:not(.bg-ink), .pagination a:not(.pointer-events-none)) {
-    background: var(--color-mist);
-    color: var(--color-ink);
-    border-color: var(--rule);
-  }
-  & .post-index .pagination span { color: var(--color-muted); }
-  & .featured-note .bg-gradient-to-t { background: linear-gradient(transparent 50%, #081322c9); }
-  & .featured-note .absolute.bottom-5 { background: #091629bf; color: var(--color-ink); }
   & .prose {
     --tw-prose-body: #d2dced;
     --tw-prose-headings: var(--color-ink);

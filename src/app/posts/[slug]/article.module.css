@@ -1,0 +1,40 @@
+.body {
+  overflow-wrap: anywhere;
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-bold: var(--color-ink);
+}
+
+.body :is(p, li) {
+  line-height: 1.95;
+  word-break: keep-all;
+}
+
+.body :is(h2, h3, h4) {
+  line-height: 1.45;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.body > :first-child { margin-top: 0; }
+.body :is(h2, h3):not(:first-child) { margin-top: 2.5em; }
+.body :is(h2, h3) + p { margin-top: .8em; }
+.body :not(pre) > code::before,
+.body :not(pre) > code::after { content: none; }
+.body :not(pre) > code { background: var(--color-mist); }
+.body pre[class], .body pre:not([class]) {
+  max-width: 100%;
+  margin: 0;
+  padding: 1.25rem;
+  overflow-x: auto;
+  background: #182132;
+  font-size: .9rem;
+  line-height: 1.8;
+  tab-size: 2;
+  white-space: pre;
+}
+.body pre code { font-size: inherit; line-height: inherit; }
+.body pre:focus-visible { outline-offset: -4px; }
+.table { overflow-x: auto; margin-block: 2rem; }
+.table table { min-width: 32rem; margin: 0; }
+.table th, .table td { padding: .8rem; }
+.table th { background: var(--color-mist); }
