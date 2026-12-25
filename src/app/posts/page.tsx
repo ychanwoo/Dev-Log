@@ -1,7 +1,8 @@
-import { listPosts } from "@/lib/posts";
+import { findPosts } from "@/lib/discovery.mjs";
+import { listPosts, readPost } from "@/lib/posts";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import Pagination from "@/components/Pagination";
 
 export const metadata = {
@@ -12,15 +13,28 @@ export const metadata = {
 export default async function DevLogPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; tag?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { page, tag } = await searchParams;
+  const params = await searchParams;
+  const value = (key: string) => {
+    const raw = params[key];
+    return (Array.isArray(raw) ? raw[0] : raw)?.trim() ?? "";
+  };
+  const q = value("q");
+  const category = value("category");
+  const tag = value("tag");
+  const series = value("series");
   const all = listPosts();
-  const tags = [...new Set(all.flatMap(post => post.tags))];
-  const filtered = tag ? all.filter(post => post.tags.includes(tag)) : all;
+  const filters = [
+    { name: "category", label: "카테고리", selected: category, options: all.map(p => p.category) },
+    { name: "tag", label: "태그", selected: tag, options: all.flatMap(p => p.tags) },
+    { name: "series", label: "시리즈", selected: series, options: all.flatMap(p => p.series ?? []) },
+  ];
+  const filtered = findPosts(all, { q, category, tag, series }, slug => readPost(slug).content);
+  const searching = Boolean(q || category || tag || series);
   const pageSize = 9;
   const pages = Math.ceil(filtered.length / pageSize);
-  const requested = Number(page);
+  const requested = Number(value("page"));
   const current = Number.isSafeInteger(requested) && requested > 0 && requested <= pages ? requested : 1;
   const start = (current - 1) * pageSize;
   const posts = filtered.slice(start, start + pageSize);
@@ -36,22 +50,34 @@ export default async function DevLogPage({
           전공 수업에서 익힌 개념과 프로젝트에서 마주친 문제를 어떻게 풀었는지 기록합니다.
         </p>
       </header>
-      <nav className="my-6 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mb-10" aria-label="글 주제">
-        {["", ...tags].map(name => {
-          const active = name === (tag || "");
-          return (
-            <Link key={name} aria-current={active ? "page" : undefined}
-              href={name ? "/posts?tag=" + encodeURIComponent(name) : "/posts"}
-              className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted hover:text-track aria-current:font-bold aria-current:text-track">
-              {name || "전체"}
-              <span className="font-mono text-xs">{name ? all.filter(p => p.tags.includes(name)).length : all.length}</span>
-            </Link>
-          );
-        })}
-      </nav>
+      <form action="/posts" role="search" key={JSON.stringify([q, category, tag, series])}
+        className="mt-7 grid grid-cols-2 items-end gap-3 lg:grid-cols-[2fr_1fr_1fr_1.2fr_auto]">
+        <label className="col-span-2 min-w-0 lg:col-span-1">
+          <span className="eyebrow">검색어</span>
+          <input type="search" name="q" defaultValue={q} placeholder="제목, 본문, 태그 검색"
+            className="mt-1 block h-12 w-full rounded-lg border border-ink/30 bg-paper px-3 placeholder:text-muted" />
+        </label>
+        {filters.map(({ name, label, selected, options }) => (
+          <label key={name} className="min-w-0">
+            <span className="eyebrow">{label}</span>
+            <select name={name} defaultValue={selected}
+              className="mt-1 block h-12 w-full rounded-lg border border-ink/30 bg-paper px-2">
+              <option value="">전체</option>
+              {[...new Set(options)].map(option => <option key={option}>{option}</option>)}
+            </select>
+          </label>
+        ))}
+        <button type="submit" className="flex h-12 items-center justify-center gap-2 rounded-lg bg-ink px-6 font-semibold text-paper hover:underline">
+          <Search size={17} aria-hidden="true" /> 검색
+        </button>
+      </form>
+      <div className="mb-6 mt-2 flex min-h-11 items-center justify-between gap-3 text-sm text-muted">
+        <p>{series || (searching ? "검색 결과" : "전체 글")} · {filtered.length}편</p>
+        {searching && <Link href="/posts" className="shrink-0 py-3 text-track underline underline-offset-4">초기화</Link>}
+      </div>
       <section aria-label="학습 기록 목록" className="grid gap-x-10 sm:grid-cols-2">
         {posts.map((post, index) => {
-          const lead = current === 1 && index === 0;
+          const lead = !searching && current === 1 && index === 0;
           return (
             <article key={post.slug} className={lead ? "mb-8 sm:col-span-2 sm:mb-14" : "border-t border-ink/20 py-6 sm:py-9"}>
               <Link href={"/posts/" + post.slug} className={lead
@@ -67,6 +93,7 @@ export default async function DevLogPage({
                 <div className="min-w-0">
                   {lead && <p className="eyebrow mb-4 text-track" lang="en">Latest note</p>}
                   <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+                    {series && <span className="font-mono">{post.position}편</span>}
                     <span className="font-medium text-track">{post.tags.join(" · ")}</span>
                     <time dateTime={post.date} className="font-mono">{post.date}</time>
                   </p>
@@ -82,7 +109,7 @@ export default async function DevLogPage({
             </article>
           );
         })}
-        {!posts.length && <p className="py-10 text-muted">해당 주제의 글이 없습니다. <Link className="underline" href="/posts">전체 글 보기</Link></p>}
+        {!posts.length && <p className="py-10 text-muted">조건에 맞는 글이 없습니다. 검색어나 필터를 바꿔 보세요. <Link className="underline" href="/posts">전체 글 보기</Link></p>}
       </section>
       <Pagination currentPage={current} totalPage={pages} />
     </div>
