@@ -5,6 +5,9 @@ export interface Post {
   title: string;
   date: string;
   tags: string[];
+  category: string;
+  series?: string;
+  position: number;
   projectSlug?: ProjectSlug;
   image: string;
 }

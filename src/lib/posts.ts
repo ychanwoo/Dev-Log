@@ -4,6 +4,14 @@ import matter from "gray-matter";
 import { isProjectSlug, type ProjectSlug } from "@/lib/projects";
 import type { Post } from "@/types/post";
 
+import reading from "@/content/reading.json";
+
+const paths = new Map(Object.entries(reading).flatMap(([category, group]) =>
+  Object.entries(group).flatMap(([series, slugs]) =>
+    slugs.map((slug, index) => [slug, { category, series, position: index + 1 }] as const)
+  )
+));
+
 const directory = path.join(process.cwd(), "src/content/posts");
 
 export function postSlugs() {
@@ -22,6 +30,7 @@ export function readPost(slug: string) {
 
   const post: Post = {
     slug,
+    ...(paths.get(slug) ?? { category: data.category || "기타", position: 0 }),
     title: data.title,
     date: data.date,
     tags: Array.isArray(data.tags) ? data.tags : [data.tags],
