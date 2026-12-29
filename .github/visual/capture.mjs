@@ -1,3 +1,4 @@
+import { checkLap } from './lap.mjs';
 import { chromium } from 'playwright-core';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
@@ -92,6 +93,7 @@ try {
           }
         }
       }
+      if (phase === 'after' && path === '/') await checkLap(page);
       assert(layout.text > 0, 'Empty page ' + path);
       if (phase === 'after') assert(layout.overflow <= 1, 'Horizontal overflow ' + path);
     }
