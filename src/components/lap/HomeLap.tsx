@@ -19,9 +19,22 @@ export default function HomeLap() {
     let stops: number[] = [];
     let frame = 0;
 
-    function paint() {
+    // Smooth wheel steps without intercepting scroll or replaying long anchor jumps.
+    let position = window.scrollY;
+    let lastTime = 0;
+    function paint(time: number) {
       frame = 0;
-      const y = Math.max(0, window.scrollY);
+      const target = Math.max(0, window.scrollY);
+      const delta = target - position;
+      const elapsed = Math.min(32, time - lastTime);
+      lastTime = time;
+      if (reduce.matches || Math.abs(delta) < .5 || Math.abs(delta) > innerHeight / 2) {
+        position = target;
+      } else {
+        position += delta * (1 - Math.exp(-elapsed / 48));
+        schedule();
+      }
+      const y = position;
       const index = stops.slice(1, 4).filter(stop => y >= stop).length;
       const span = Math.max(1, stops[index + 1] - stops[index]);
       const fraction = Math.min(1, Math.max(0, (y - stops[index]) / span));
@@ -35,7 +48,7 @@ export default function HomeLap() {
       if (reduce.matches) return;
       root.style.setProperty("--travel", `${-100 * progress}%`);
       root.style.setProperty("--depth", `${-50 * progress}%`);
-      root.style.setProperty("--stride", `${-(progress * 12 % 1)}s`);
+      root.style.setProperty("--stride", `${-(progress * 8 % 1)}s`);
       root.style.setProperty("--compact", String(Math.min(1, y / 320)));
     }
     function schedule() {
@@ -44,9 +57,9 @@ export default function HomeLap() {
     function measure() {
       const header = document.querySelector("header")!.offsetHeight;
       // Use layout offsets so animated transforms don't shift the checkpoints.
+      const origin = course.getBoundingClientRect().top + window.scrollY - header;
       stops = [0, ...["#profile", "#projects", ".activity"].map(selector =>
-        course.querySelector<HTMLElement>(selector)!.offsetTop
-        + course.getBoundingClientRect().top + window.scrollY - header
+        course.querySelector<HTMLElement>(selector)!.offsetTop + origin
       ), document.documentElement.scrollHeight - window.innerHeight];
       schedule();
     }

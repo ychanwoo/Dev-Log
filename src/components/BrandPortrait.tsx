@@ -18,7 +18,7 @@ export default function BrandPortrait() {
               />
             ))}
             <path d="M55 210h48m214 0h48" />
-            <circle cx="353" cy="200" r="7" fill="currentColor" />
+            <path d="M317 184h12m0 -14h12m0 -14h12m0 -14h12" strokeWidth="3" />
           </g>
         </svg>
         <div className="absolute inset-[15%] overflow-hidden rounded-full">
