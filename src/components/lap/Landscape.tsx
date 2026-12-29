@@ -48,7 +48,7 @@ export default function Landscape() {
       {[0,1,2,3,0].map((scene,i) => <div className="lap-scene" key={i}>
         <svg className="lap-hills" viewBox="0 0 1200 100" preserveAspectRatio="none">
           <path fill="var(--hill)" d={`M0 60${terrain[scene]}L1200 60V100H0Z`}/>
-          <path fill="var(--foothill)" d="M0 73Q66 55 149 71T336 81T550 76T697 70T894 76T1044 61T1200 73V100H0Z"/>
+          <path fill="var(--foothill)" d="M0 73Q66 55 149 71T336 81T550 76T697 70T894 76Q975 49 1044 61T1200 73V100H0Z"/>
           <path fill="currentColor" d="M0 88Q90 75 230 92T470 91T668 91T902 84T1200 88V100H0Z"/>
         </svg>
         <Landmark scene={scene}/>

@@ -16,24 +16,6 @@ function animateHome() {
   gsap.from(".hero figure img", { clipPath: "circle(0% at 50% 50%)", duration: .85, ease: "power2.out" });
   gsap.from(".hero figure rect", { drawSVG: 0, duration: 1, stagger: .08 });
 
-  const route = document.querySelector<SVGPathElement>("#route");
-  const runner = document.querySelector<HTMLElement>(".runner");
-  if (route && runner) {
-    route.style.strokeDashoffset = "1";
-    const length = route.getTotalLength();
-    const trace = { progress: 0 };
-    gsap.to(trace, {
-      progress: 1, ease: "none",
-      scrollTrigger: { trigger: ".journey", start: "top top", end: "bottom bottom", scrub: true },
-      onUpdate() {
-        const point = route.getPointAtLength(length * trace.progress);
-        runner.style.left = point.x / 10 + "%";
-        runner.style.top = point.y / 30 + "%";
-        route.style.strokeDashoffset = String(1 - trace.progress);
-      },
-    });
-  }
-
   document.querySelectorAll("#profile ul").forEach(trigger => {
     gsap.from(trigger.children, {
       scrollTrigger: { trigger, start: "top 94%", once: true },
@@ -56,10 +38,7 @@ function animateHome() {
     });
     transition.from(panel, { y: 26, ease: "none" }, 0);
   });
-  return () => {
-    split.revert();
-    route?.style.removeProperty("stroke-dashoffset");
-  };
+  return () => split.revert();
 }
 
 function animateAbout() {

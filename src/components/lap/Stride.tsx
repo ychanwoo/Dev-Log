@@ -36,6 +36,7 @@ export default function Stride() {
       <path d="M52 21Q44 14 52 10Q55 5 63 9L69 9Q68 16 60 14L58 18L55 17L55 21Z" fill="#112624"/>
       <path d="M42 51L46 38Q47 24 55 25L61 29Q64 34 57 41L54 52Z" fill="#fff7da" stroke="#243933" strokeWidth="1"/>
       <path d="M44 43L59 36L57 42L43 48Z" fill="#e7481f"/>
+      <Leg />
       <Arm />
     </g>
   </svg>;

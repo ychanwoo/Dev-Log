@@ -1,0 +1,205 @@
+html:has(.lap) {
+  --lanes: clamp(42px, 6svh, 58px);
+  --sky: clamp(68px, 12svh, 132px);
+  --safe: env(safe-area-inset-bottom, 0px);
+  scroll-padding-bottom: calc(var(--lanes) + 50px + var(--safe));
+}
+body:has(.lap) #contact { padding-bottom: calc(var(--lanes) + 40px + var(--safe)); }
+.journey:has(.lap) .hero {
+  min-height: calc(100svh - 73px);
+  padding-block: clamp(36px, 6svh, 76px) calc(var(--sky) + var(--lanes) + 22px);
+  display: grid;
+  align-items: center;
+}
+.journey .hero > div { width: 100%; min-height: auto; }
+.lap {
+  --compact: 0;
+  --hill: #d9aa81;
+  --foothill: #b46b49;
+  --tarmac: #af3c20;
+  --rail: #fff1cf;
+  --shade: #83351e;
+  --forest: #334d44;
+  --pace: 24%;
+  color: var(--forest);
+  position: fixed;
+  inset: auto 0 0;
+  height: calc(var(--sky) + var(--lanes) + var(--safe));
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+  user-select: none;
+}
+[data-theme="dark"] .lap {
+  --hill: #395470;
+  --foothill: #263a52;
+  --forest: #192739;
+  --tarmac: #385349;
+  --rail: #d5f5b6;
+  --shade: #162c2d;
+}
+.lap-sky, .lap-ridge, .lap-scenes, .lap-markers {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+.lap-sky {
+  bottom: calc(var(--lanes) + var(--safe) - 1px);
+  background: linear-gradient(transparent, var(--color-paper) 29%, #f6d395);
+  transform-origin: bottom;
+  transform: scaleY(calc(1 - .65 * var(--compact)));
+}
+[data-theme="dark"] .lap-sky { background: linear-gradient(transparent, #17283f 32%, #727d97); }
+.lap-sun {
+  position: absolute;
+  left: 49%;
+  top: 3%;
+  height: 71%;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: #f77c43;
+}
+[data-theme="dark"] .lap-sun { background: #fff1c7; }
+.lap-ridge { fill: #edd0ac; transform: translateX(var(--depth, 0%)); }
+[data-theme="dark"] .lap-ridge { fill: #34405a; }
+.lap-scenes, .lap-markers { transform: translateX(var(--travel, 0%)); }
+.lap-ridge > svg, .lap-scene, .lap-markers > div {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+}
+.lap-hills { position: absolute; inset: 0; width: 100%; height: 100%; }
+.landmark { position: absolute; bottom: 0; left: 74%; height: 100%; width: calc(var(--sky) * (2.2 - 1.3 * var(--compact))); transform: translateX(-50%); }
+.lap-birds { position: absolute; left: 36%; top: 7%; height: 23%; }
+[data-theme="dark"] .lap-birds { color: var(--rail); }
+
+.lap-track {
+  position: absolute;
+  inset: var(--sky) 0 0;
+  background: var(--tarmac);
+  border-top: 2px solid var(--rail);
+}
+.lap-track::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 var(--safe);
+  background: linear-gradient(to bottom, transparent 23%, var(--rail) 23% calc(23% + 1px),
+    transparent calc(23% + 1px) 68%, var(--rail) 68% calc(68% + 1.5px), transparent calc(68% + 1.5px));
+  opacity: .76;
+}
+.lap-markers { bottom: var(--safe); }
+.lap-markers > div {
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), var(--rail) 0 10%) left bottom / 100% 14% no-repeat;
+  transform: skew(-22deg);
+}
+.lap-markers span {
+  position: absolute;
+  left: calc(var(--pace) - 2.5rem);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border-right: 4px solid;
+  transform: translateX(-100%);
+  padding-right: .65rem;
+  color: var(--rail);
+  font: bold 12px/1 monospace;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+}
+.lap-markers > :last-child span { border: 0; }
+.lap-markers > :last-child span::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  width: 12px;
+  height: 100%;
+  background: repeating-conic-gradient(white 0 25%, #192927 0 50%) 0 0 / 12px 12px;
+}
+.lap-clock {
+  position: absolute;
+  inset: var(--sky) 0 0 auto;
+  background: #192927;
+  color: #fff9e8;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 max(4vw,20px) var(--safe) 42px;
+  clip-path: polygon(24px 0,100% 0,100% 100%,0 100%);
+  font: 12px/1.1 ui-monospace, monospace;
+  white-space: nowrap;
+}
+.lap-clock svg { width: 52px; color: var(--color-lane); }
+.lap-chapter { text-transform: uppercase; letter-spacing: .16em; font-size: 10px; color: var(--color-lane); }
+.lap-distance { font-size: 17px; font-weight: bold; }
+.stride {
+  color: #653326;
+  position: absolute;
+  bottom: calc(var(--lanes) * .39 + var(--safe));
+  height: min(10svh, 94px);
+  left: var(--pace);
+  transform: translateX(-50%) scale(calc(1 - .27 * var(--compact)));
+  transform-origin: bottom;
+}
+.stride .far { color: #472319; }
+.stride :is(.thigh, .shin, .arm, .bounce) {
+  animation: drive 1s linear infinite paused;
+  animation-delay: var(--stride, 0s);
+}
+.stride .far, .stride .far .shin { animation-delay: calc(var(--stride, 0s) - .5s); }
+.stride .shin { animation-name: recover; }
+.stride .arm { animation-name: swing; }
+.stride .bounce { animation-name: lift; }
+@keyframes drive {
+  0%,100% { transform: rotate(-58deg); }
+  22% { transform: rotate(-13deg); }
+  42% { transform: rotate(29deg); }
+  58% { transform: rotate(36deg); }
+  83% { transform: rotate(-42deg); }
+}
+@keyframes recover {
+  0%,100% { transform: rotate(62deg); }
+  15% { transform: rotate(14deg); }
+  33% { transform: rotate(22deg); }
+  50% { transform: rotate(16deg); }
+  72% { transform: rotate(105deg); }
+}
+@keyframes swing {
+  0%,100% { transform: rotate(65deg); }
+  50% { transform: rotate(-51deg); }
+}
+@keyframes lift {
+  0%,50%,100% { transform: translateY(-3px); }
+  25%,75% { transform: translateY(3px); }
+}
+@media (max-width: 700px) {
+  html:has(.lap) { --sky: clamp(56px, 10svh, 94px); --lanes: 42px; }
+  .lap { --pace: max(108px, 32%); }
+  .landmark { left: 81%; height: 78%; }
+  .lap-sun { left: 45%; height: 58%; top: 6%; }
+  .lap-birds { left: 9%; }
+  .lap-clock { gap: 7px; padding-inline: 28px 10px; }
+  .lap-clock svg { width: 35px; }
+  .lap-markers span { font-size: 10px; padding-right: 5px; letter-spacing: .04em; }
+  .stride { height: min(9svh,76px); }
+}
+@media (max-height: 650px), (prefers-reduced-motion: reduce) {
+  html:has(.lap) { --sky: 0px; --lanes: 38px; }
+  .lap-sky, .stride { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lap-markers { display: none; }
+
+}
+@media print { .lap { display: none; } }
+
+/* Leave the last project action above the fixed lanes during the pinned interval. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 650px) and (width < 1024px),
+       (prefers-reduced-motion: no-preference) and (min-height: 760px) and (width >= 1024px) {
+  .journey .work-stage {
+    padding-bottom: calc(var(--lanes) + 40px + var(--safe));
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 650px) and (width < 1024px) {
+  .journey .work-preview .project-cover { width: min(100%, 37svh); }
+  .journey .work-stage { gap: 1svh; }
+}
