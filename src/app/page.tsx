@@ -1,3 +1,4 @@
+import HomeLap from "@/components/lap/HomeLap";
 import ContributionCalendar from "@/components/ContributionCalendar";
 import { getCalendar } from "@/lib/github-calendar";
 import Image from "next/image";
@@ -17,10 +18,7 @@ const goals: { icon: LucideIcon; title: string; text: string }[] = [
 export default async function RootPage() {
   const calendar = await getCalendar();
   return <div className="journey">
-    <svg aria-hidden="true" className="course" viewBox="0 0 1000 3000" preserveAspectRatio="none">
-      <path id="route" pathLength="1" d="M830 10 C1080 300 900 505 520 505 S30 565 30 795 S125 980 340 1120 S760 1190 905 1340 S970 1580 690 1580 S30 1600 30 1930 L30 2770 Q30 2980 245 2980 H980" />
-    </svg>
-    <span className="runner" aria-hidden="true" />
+    <HomeLap />
     <section aria-labelledby="brand-name" className="hero px-gutter py-section">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:min-h-[65svh] lg:grid-cols-[1.3fr_1fr]">
         <div>
