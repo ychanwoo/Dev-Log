@@ -1,9 +1,10 @@
-import { pageSize, preview } from "@/lib/site";
+import { absolute, pageSize, preview } from "@/lib/site";
 import { findPosts } from "@/lib/discovery.mjs";
 import { listPosts, readPost } from "@/lib/posts";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Rss, Search } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
+import RssDialog from "./RssDialog";
 import Pagination from "@/components/Pagination";
 
 type ArchiveProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -58,9 +59,7 @@ export default async function DevLogPage({ searchParams }: ArchiveProps) {
         </div>
         <div className="max-w-sm">
           <p className="leading-7 text-muted">전공 수업에서 익힌 개념과 프로젝트에서 마주친 문제를 어떻게 풀었는지 기록합니다.</p>
-          <a href="/rss.xml" type="application/rss+xml" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-track underline-offset-4 hover:underline">
-            <Rss aria-hidden="true" size={16} /> RSS 구독
-          </a>
+          <RssDialog feed={absolute("/rss.xml")} />
         </div>
       </header>
       <form action="/posts" role="search" key={JSON.stringify([q, category, tag, series])}
@@ -93,14 +92,14 @@ export default async function DevLogPage({ searchParams }: ArchiveProps) {
           const lead = !searching && current === 1 && index === 0;
           return (
             <article key={post.slug} className={lead ? "mb-8 sm:col-span-2 sm:mb-14" : "border-t border-ink/20 py-6 sm:py-9"}>
-              <Link href={"/posts/" + post.slug} className={lead
+              <Link prefetch={lead ? null : false} href={"/posts/" + post.slug} className={lead
                 ? "group grid items-center gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-14"
                 : "group grid grid-cols-[minmax(0,1fr)_30%] items-center gap-4 sm:gap-6"}>
                 <div className={lead
                   ? "relative aspect-video overflow-hidden rounded-xl bg-mist"
                   : "relative order-last aspect-square overflow-hidden rounded-lg bg-mist lg:aspect-[4/3]"}>
                   <Image src={post.image} alt="" fill priority={lead}
-                    sizes={lead ? "(min-width: 1024px) 54vw, 100vw" : "(min-width: 640px) 15vw, 30vw"}
+                    sizes={lead ? "(min-width: 1280px) 690px, (min-width: 1024px) 52vw, 94vw" : "(min-width: 1280px) 180px, (min-width: 640px) 14vw, 28vw"}
                     className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
                 </div>
                 <div className="min-w-0">

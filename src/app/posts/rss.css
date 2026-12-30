@@ -1,0 +1,17 @@
+html:has(.rss-sheet[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.rss-sheet {
+  width: min(34rem, 100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 0;
+}
+
+.rss-sheet::backdrop { background: rgb(10 18 23 / 52%); }
+.rss-sheet h2 span, .rss-sheet span svg { color: #ac381a; }
+[data-theme="dark"] .rss-sheet h2 span,
+[data-theme="dark"] .rss-sheet span svg { color: #ff987b; }

@@ -1,3 +1,4 @@
+import { checkSubscription } from './subscription.mjs';
 import { checkLap } from './lap.mjs';
 import { chromium } from 'playwright-core';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -93,7 +94,13 @@ try {
           }
         }
       }
-      if (phase === 'after' && path === '/') await checkLap(page);
+      if (phase === 'after' && path === '/') {
+        await page.locator('a[href="/about#korus"]').first().waitFor({ state: 'attached' });
+        await checkLap(page);
+      }
+      if (phase === 'after' && path === '/posts') {
+        await checkSubscription({ browser, page, origin, output, device, results });
+      }
       assert(layout.text > 0, 'Empty page ' + path);
       if (phase === 'after') assert(layout.overflow <= 1, 'Horizontal overflow ' + path);
     }
