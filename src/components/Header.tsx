@@ -2,7 +2,7 @@
 
 import { Menu, Moon, Sun, X } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useSelectedLayoutSegments } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const links = [
@@ -13,14 +13,15 @@ const links = [
 ];
 
 export default function Header() {
-  const pathname = usePathname();
+  const segments = useSelectedLayoutSegments();
+  const route = segments.join("/");
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setOpen(false);
-  }, [pathname]);
+  }, [route]);
 
   useEffect(() => {
     if (!open) return;
@@ -39,8 +40,8 @@ export default function Header() {
     };
   }, [open]);
 
-  const current = pathname.startsWith("/projects/") ? "/projects"
-    : pathname.startsWith("/posts/") ? "/posts" : pathname;
+  // The deployment can pre-render / as /index. Use the route tree on both renders.
+  const current = segments.length ? `/${segments[0]}` : "/";
 
   return (
     <header
@@ -105,7 +106,7 @@ export default function Header() {
                 key={href}
                 href={href}
                 onClick={() => setOpen(false)}
-                aria-current={current === href ? (pathname === href ? "page" : "location") : undefined}
+                aria-current={current === href ? (segments.length > 1 ? "location" : "page") : undefined}
                 className="flex min-h-12 items-center gap-2 text-base font-medium text-muted hover:text-track aria-[current]:text-track md:text-sm"
               >
                 {current === href && <span className="size-1.5 rounded-full bg-track" aria-hidden="true" />}
