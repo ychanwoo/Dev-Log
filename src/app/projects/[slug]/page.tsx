@@ -1,3 +1,4 @@
+import { preview } from "@/lib/site";
 import { Tools } from "@/components/TechStack";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -21,7 +22,10 @@ async function getProject({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const project = await getProject(props);
-  return { title: project.name, description: project.description };
+  return preview({
+    title: project.name, description: project.description,
+    path: `/projects/${project.slug}`, image: `/projects/${project.slug}.webp`,
+  });
 }
 
 const link = "proof-link";

@@ -1,3 +1,4 @@
+import { origin } from "@/lib/site";
 import PortfolioMotion from "@/components/PortfolioMotion";
 import type { Metadata } from "next";
 import "./globals.css";
@@ -7,6 +8,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(origin),
   title: { default: "우영찬 Youngchan Woo — Dev Log", template: "%s | Youngchan Woo" },
   description: "AI와 빅데이터를 전공하는 우영찬의 포트폴리오와 블로그. 전공 공부와 프로젝트에서 배운 점을 기록합니다.",
   icons: {

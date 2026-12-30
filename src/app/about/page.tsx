@@ -1,5 +1,5 @@
+import { preview } from "@/lib/site";
 import "./about.css";
-import type { Metadata } from "next";
 import Image from "next/image";
 import TechStack from "@/components/TechStack";
 import { ArrowUpRight } from "lucide-react";
@@ -12,10 +12,11 @@ const awards = [
   ["Medical No-show Data Prediction Competition", "Encouragement Award"],
 ];
 
-export const metadata: Metadata = {
+export const metadata = preview({
+  path: "/about", image: "/og/about.png",
   title: "About",
   description: "AI와 빅데이터를 전공하는 우영찬의 CSUSM 교환학생 경험, KORUS 장학 이력과 프로젝트를 소개합니다.",
-};
+});
 
 function Panel({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (

@@ -1,3 +1,4 @@
+import { preview } from "@/lib/site";
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { Tools } from "@/components/TechStack";
@@ -5,10 +6,11 @@ import studies from "@/content/case-studies.json";
 import { projects } from "@/lib/projects";
 import { ProjectMark } from "./ProjectMark";
 
-export const metadata = {
+export const metadata = preview({
+  path: "/projects", image: "/og/projects.png",
   title: "Projects",
   description: "우영찬의 프로젝트별 역할, 기술 선택, 문제 해결 과정과 공개 작업 기록입니다.",
-};
+});
 
 export default function ProjectsPage() {
   return (

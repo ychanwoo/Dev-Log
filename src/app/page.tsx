@@ -1,3 +1,5 @@
+import { absolute, author, preview } from "@/lib/site";
+import StructuredData from "@/components/StructuredData";
 import HomeLap from "@/components/lap/HomeLap";
 import ContributionCalendar from "@/components/ContributionCalendar";
 import { getCalendar } from "@/lib/github-calendar";
@@ -9,6 +11,12 @@ import BrandPortrait from "@/components/BrandPortrait";
 import TechStack from "@/components/TechStack";
 import ProjectIndex from "./projects/ProjectIndex";
 
+export const metadata = preview({
+  path: "/", title: "우영찬 Youngchan Woo — Dev Log",
+  description: "AI와 빅데이터를 전공하는 우영찬의 포트폴리오와 블로그. 프로젝트와 전공 공부, 문제 해결 과정을 기록합니다.",
+  image: "/og/home.png", imageAlt: "400m 트랙 출발선과 우영찬의 프로필",
+});
+
 const goals: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Goal, title: "Running", text: "한 달에 200km 달리기" },
   { icon: BadgePlus, title: "Monthly", text: "배움을 꾸준히 기록하기" },
@@ -18,6 +26,11 @@ const goals: { icon: LucideIcon; title: string; text: string }[] = [
 export default async function RootPage() {
   const calendar = await getCalendar();
   return <div className="journey">
+    <StructuredData data={{
+      "@type": "Person", name: author, alternateName: "Youngchan Woo",
+      url: absolute("/"), image: absolute("/profile.png"),
+      sameAs: ["https://github.com/ychanwoo", "https://www.linkedin.com/in/youngchan-woo/"],
+    }} />
     <HomeLap />
     <section aria-labelledby="brand-name" className="hero px-gutter py-section">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:min-h-[65svh] lg:grid-cols-[1.3fr_1fr]">
