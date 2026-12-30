@@ -1,3 +1,4 @@
+import { pageSize, preview } from "@/lib/site";
 import { findPosts } from "@/lib/discovery.mjs";
 import { listPosts, readPost } from "@/lib/posts";
 import Link from "next/link";
@@ -5,16 +6,27 @@ import Image from "next/image";
 import { ArrowUpRight, Search } from "lucide-react";
 import Pagination from "@/components/Pagination";
 
-export const metadata = {
-  title: "학습 기록",
-  description: "AI와 빅데이터 전공 공부, 웹 기술의 원리와 프로젝트 문제 해결 과정을 정리한 우영찬의 학습 기록입니다.",
-};
+type ArchiveProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
-export default async function DevLogPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
+function pageNumber(raw: string, count: number) {
+  const n = Number(raw);
+  return Number.isSafeInteger(n) && n > 0 && n <= Math.ceil(count / pageSize) ? n : 1;
+}
+
+export async function generateMetadata({ searchParams }: ArchiveProps) {
+  const params = await searchParams;
+  const filtered = ["q", "tag", "category", "series"].some(key => Boolean(params[key]));
+  const raw = params.page;
+  const page = !filtered && typeof raw === "string" ? pageNumber(raw, listPosts().length) : 1;
+  return preview({
+    title: page === 1 ? "학습 기록" : `학습 기록 · ${page}페이지`,
+    description: "AI와 빅데이터 전공 공부, 웹 기술의 원리와 프로젝트 문제 해결 과정을 정리한 우영찬의 학습 기록입니다.",
+    image: "/og/posts.png", path: page === 1 ? "/posts" : `/posts?page=${page}`,
+    noIndex: filtered || (raw !== undefined && raw !== String(page)),
+  });
+}
+
+export default async function DevLogPage({ searchParams }: ArchiveProps) {
   const params = await searchParams;
   const value = (key: string) => {
     const raw = params[key];
@@ -32,10 +44,8 @@ export default async function DevLogPage({
   ];
   const filtered = findPosts(all, { q, category, tag, series }, slug => readPost(slug).content);
   const searching = Boolean(q || category || tag || series);
-  const pageSize = 9;
   const pages = Math.ceil(filtered.length / pageSize);
-  const requested = Number(value("page"));
-  const current = Number.isSafeInteger(requested) && requested > 0 && requested <= pages ? requested : 1;
+  const current = pageNumber(value("page"), filtered.length);
   const start = (current - 1) * pageSize;
   const posts = filtered.slice(start, start + pageSize);
 
