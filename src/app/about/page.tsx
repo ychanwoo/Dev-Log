@@ -1,3 +1,4 @@
+import { profiles } from "@/lib/profiles";
 import { preview } from "@/lib/site";
 import "./about.css";
 import Image from "next/image";
@@ -107,7 +108,7 @@ export default function AboutPage() {
               <p lang="ko" className="mt-1 text-sm text-muted">2026.07.31 – 08.01 · 춘천시 데이터 활용 해커톤</p>
             </li>
           </ul>
-          <a className={jump + " mt-5"} href="https://github.com/ychanwoo">GitHub 이력 보기</a>
+          <a className={jump + " mt-5"} href={profiles.GitHub} rel="me">GitHub 이력 보기</a>
         </div>
       </Panel>
 
