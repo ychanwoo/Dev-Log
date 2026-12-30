@@ -1,9 +1,10 @@
-import { pageSize, preview } from "@/lib/site";
+import { absolute, pageSize, preview } from "@/lib/site";
 import { findPosts } from "@/lib/discovery.mjs";
 import { listPosts, readPost } from "@/lib/posts";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Rss, Search } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
+import RssDialog from "./RssDialog";
 import Pagination from "@/components/Pagination";
 
 type ArchiveProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -58,9 +59,7 @@ export default async function DevLogPage({ searchParams }: ArchiveProps) {
         </div>
         <div className="max-w-sm">
           <p className="leading-7 text-muted">전공 수업에서 익힌 개념과 프로젝트에서 마주친 문제를 어떻게 풀었는지 기록합니다.</p>
-          <a href="/rss.xml" type="application/rss+xml" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-track underline-offset-4 hover:underline">
-            <Rss aria-hidden="true" size={16} /> RSS 구독
-          </a>
+          <RssDialog feed={absolute("/rss.xml")} />
         </div>
       </header>
       <form action="/posts" role="search" key={JSON.stringify([q, category, tag, series])}
