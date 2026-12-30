@@ -1,5 +1,6 @@
 "use client";
 
+import { profiles } from "@/lib/profiles";
 import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, Github } from "lucide-react";
 import type { Contribution } from "@/lib/github-calendar";
@@ -29,7 +30,7 @@ export default function ContributionCalendar({ days, archived }: { days: Contrib
         <div className="flex items-center justify-between gap-2">
           <p className="eyebrow flex items-center gap-2"><Github size={17} aria-hidden /> GitHub</p>
           <a className="inline-flex min-h-11 items-center gap-1 font-mono text-sm hover:text-track"
-            href="https://github.com/ychanwoo" target="_blank" rel="noopener noreferrer">
+            href={profiles.GitHub} target="_blank" rel="me noopener noreferrer">
             @ychanwoo <ArrowUpRight size={17} aria-hidden /><span className="sr-only">GitHub 새 탭</span>
           </a>
         </div>

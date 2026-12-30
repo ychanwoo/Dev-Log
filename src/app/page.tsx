@@ -1,3 +1,4 @@
+import { profiles } from "@/lib/profiles";
 import { absolute, author, preview } from "@/lib/site";
 import StructuredData from "@/components/StructuredData";
 import HomeLap from "@/components/lap/HomeLap";
@@ -29,7 +30,7 @@ export default async function RootPage() {
     <StructuredData data={{
       "@type": "Person", name: author, alternateName: "Youngchan Woo",
       url: absolute("/"), image: absolute("/profile.png"),
-      sameAs: ["https://github.com/ychanwoo", "https://www.linkedin.com/in/youngchan-woo/"],
+      sameAs: Object.values(profiles),
     }} />
     <HomeLap />
     <section aria-labelledby="brand-name" className="hero px-gutter py-section">

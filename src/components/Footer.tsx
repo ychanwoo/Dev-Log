@@ -1,9 +1,5 @@
+import { profiles } from "@/lib/profiles";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
-
-const profiles = [
-  { name: "GitHub", href: "https://github.com/ychanwoo" },
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/youngchan-woo/" },
-];
 
 export default function Footer() {
   return (
@@ -17,8 +13,8 @@ export default function Footer() {
             </a>
           </div>
           <div className="flex gap-6">
-            {profiles.map(({ name, href }) => (
-              <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm hover:text-lane">
+            {Object.entries(profiles).map(([name, href]) => (
+              <a key={name} href={href} target="_blank" rel="me noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm hover:text-lane">
                 {name}<span className="sr-only"> (새 탭)</span>
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
