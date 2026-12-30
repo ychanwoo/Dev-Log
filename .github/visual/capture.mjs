@@ -1,3 +1,4 @@
+import { checkRelease } from './release.mjs';
 import { checkSubscription } from './subscription.mjs';
 import { checkLap } from './lap.mjs';
 import { chromium } from 'playwright-core';
@@ -94,6 +95,7 @@ try {
           }
         }
       }
+      if (phase === 'after' && ['/', '/about', '/posts'].includes(path)) await checkRelease(page, path);
       if (phase === 'after' && path === '/') {
         await page.locator('a[href="/about#korus"]').first().waitFor({ state: 'attached' });
         await checkLap(page);
