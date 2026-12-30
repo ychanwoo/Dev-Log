@@ -3,7 +3,7 @@ import { findPosts } from "@/lib/discovery.mjs";
 import { listPosts, readPost } from "@/lib/posts";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight, Rss, Search } from "lucide-react";
 import Pagination from "@/components/Pagination";
 
 type ArchiveProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -56,9 +56,12 @@ export default async function DevLogPage({ searchParams }: ArchiveProps) {
           <p className="eyebrow mb-3 text-track" lang="en">Study notes</p>
           <h1 className="display-font text-6xl tracking-tight sm:text-8xl">Dev Log<span className="text-track">.</span></h1>
         </div>
-        <p className="max-w-sm leading-7 text-muted">
-          전공 수업에서 익힌 개념과 프로젝트에서 마주친 문제를 어떻게 풀었는지 기록합니다.
-        </p>
+        <div className="max-w-sm">
+          <p className="leading-7 text-muted">전공 수업에서 익힌 개념과 프로젝트에서 마주친 문제를 어떻게 풀었는지 기록합니다.</p>
+          <a href="/rss.xml" type="application/rss+xml" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-track underline-offset-4 hover:underline">
+            <Rss aria-hidden="true" size={16} /> RSS 구독
+          </a>
+        </div>
       </header>
       <form action="/posts" role="search" key={JSON.stringify([q, category, tag, series])}
         className="mt-7 grid grid-cols-2 items-end gap-3 lg:grid-cols-[2fr_1fr_1fr_1.2fr_auto]">
