@@ -11,7 +11,7 @@ export function findPosts(posts, filters, readBody) {
     if (tag && !post.tags.includes(tag)) return false;
     if (series && series !== post.series) return false;
     if (!words.length) return true;
-    const text = normalize([post.title, ...post.tags, post.category, post.series, readBody(post.slug)].join(" "));
+    const text = normalize([post.title, post.subtitle, ...post.tags, post.category, post.series, readBody(post.slug)].join(" "));
     return words.every(word => text.includes(word));
   });
   return series ? matches.sort((a, b) => a.position - b.position) : matches;

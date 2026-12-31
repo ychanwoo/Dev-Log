@@ -55,10 +55,10 @@ export default async function DevLogPage({ searchParams }: ArchiveProps) {
       <header className="flex flex-wrap items-end justify-between gap-5 border-b border-ink/40 pb-7">
         <div>
           <p className="eyebrow mb-3 text-track" lang="en">Study notes</p>
-          <h1 className="display-font text-6xl tracking-tight sm:text-8xl">Dev Log<span className="text-track">.</span></h1>
+          <h1 className="display-font text-5xl tracking-tight sm:text-6xl">Dev Log<span className="text-track">.</span></h1>
         </div>
         <div className="max-w-sm">
-          <p className="leading-7 text-muted">전공 수업에서 익힌 개념과 프로젝트에서 마주친 문제를 어떻게 풀었는지 기록합니다.</p>
+          <p className="text-[0.9375rem] leading-relaxed text-muted">전공 수업에서 익힌 개념과 프로젝트에서 마주친 문제를 어떻게 풀었는지 기록합니다.</p>
           <RssDialog feed={absolute("/rss.xml")} />
         </div>
       </header>
@@ -103,14 +103,14 @@ export default async function DevLogPage({ searchParams }: ArchiveProps) {
                     className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
                 </div>
                 <div className="min-w-0">
-                  {lead && <p className="eyebrow mb-4 text-track" lang="en">Latest note</p>}
+                  {lead && <p className="eyebrow mb-3 text-track" lang="en">Latest note</p>}
                   <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
                     {series && <span className="font-mono">{post.position}편</span>}
                     <span className="font-medium text-track">{post.tags.join(" · ")}</span>
                     <time dateTime={post.date} className="font-mono">{post.date}</time>
                   </p>
-                  <h2 className={"display-font mt-3 text-balance leading-snug tracking-tight group-hover:text-track " +
-                    (lead ? "text-4xl sm:text-5xl" : "text-xl lg:text-3xl")}>
+                  <h2 className={"display-font mt-2 text-balance leading-snug tracking-tight group-hover:text-track " +
+                    (lead ? "text-2xl sm:text-[2rem]" : "text-lg lg:text-[1.375rem]")}>
                     {post.title}
                   </h2>
                   {lead && <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold">

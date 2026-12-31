@@ -26,6 +26,11 @@ test("combine normalized text, category, tag and series in reading order", () =>
   }
   assert.deepEqual(findPosts(posts, {}, body), posts);
 });
+test("original headlines remain searchable after moving to subtitles", () => {
+  const renamed = { ...posts[0], subtitle: "History API로 뒤로 가기" };
+  assert.deepEqual(findPosts([...posts, renamed], { q: "React history 뒤로" }, () => ""), [renamed]);
+});
+
 test("related results exclude the current slug and prioritize its series", () => {
   assert.deepEqual(relatedPosts(posts, { ...posts[1] }), [posts[0], posts[2]]);
 });

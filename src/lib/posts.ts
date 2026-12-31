@@ -32,6 +32,7 @@ export function readPost(slug: string) {
     slug,
     ...(paths.get(slug) ?? { category: data.category || "기타", position: 0 }),
     title: data.title,
+    subtitle: data.subtitle,
     description: data.description || `${data.title} — 우영찬의 ${data.category || "학습"} 기록입니다.`,
     date: data.date,
     tags: Array.isArray(data.tags) ? data.tags : [data.tags],
