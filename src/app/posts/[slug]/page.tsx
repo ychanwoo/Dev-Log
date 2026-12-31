@@ -66,14 +66,14 @@ export default async function DevLogDetailPage({
       }} />
       <header className="mb-10 grid items-center gap-7 border-b border-ink/30 pb-9 pt-6 sm:mb-14 sm:grid-cols-[minmax(0,1fr)_32%] sm:gap-12 sm:py-12">
         <div>
-          <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
             {post.tags.map(tag => (
               <Link key={tag} href={"/posts?tag=" + encodeURIComponent(tag)}
                 className="py-2 font-semibold text-track hover:underline">{tag}</Link>
             ))}
             <time className="font-mono text-xs text-muted" dateTime={post.date}>{post.date}</time>
           </div>
-          <h1 className="display-font text-balance text-4xl leading-tight tracking-tight lg:text-6xl">{post.title}</h1>
+          <h1 className="display-font text-balance text-[1.75rem] leading-tight tracking-tight lg:text-[2.5rem]">{post.title}</h1>
           {post.subtitle && (
             <p className="mt-3 max-w-prose text-pretty text-[0.9375rem] leading-relaxed text-muted sm:text-base">
               {post.subtitle}
@@ -84,13 +84,13 @@ export default async function DevLogDetailPage({
           <Image src={post.image} alt="" fill priority sizes="(min-width: 640px) 32vw, 100vw" className="object-cover" />
         </div>
       </header>
-      <div className={styles.body + " prose mx-auto max-w-[44rem] sm:prose-lg prose-headings:font-medium"}>
+      <div className={styles.body + " prose mx-auto max-w-[44rem] prose-headings:font-medium"}>
         {mdxContent}
       </div>
       {post.series && (
         <nav id="series" aria-label="시리즈 목차" className="mx-auto mt-16 max-w-[44rem] border-y border-ink/30 py-7">
           <p className="eyebrow text-track">Series · {post.position} / {chapters.length}</p>
-          <h2 className="display-font my-3 text-3xl">
+          <h2 className="display-font my-3 text-2xl">
             <Link className="hover:underline" href={"/posts?series=" + encodeURIComponent(post.series)}>{post.series}</Link>
           </h2>
           <ol className="list-inside list-decimal marker:font-mono marker:text-muted">
@@ -106,7 +106,7 @@ export default async function DevLogDetailPage({
       )}
       {related.length > 0 && (
         <section id="related" aria-labelledby="related-title" className="mx-auto mt-10 max-w-[44rem]">
-          <h2 id="related-title" className="display-font mb-4 text-3xl">관련 글</h2>
+          <h2 id="related-title" className="display-font mb-4 text-2xl">관련 글</h2>
           {related.map(item => (
             <Link key={item.slug} href={"/posts/" + item.slug}
               className="flex items-center gap-4 border-b border-ink/20 py-4 hover:text-track">
