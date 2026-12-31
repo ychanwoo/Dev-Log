@@ -74,6 +74,11 @@ export default async function DevLogDetailPage({
             <time className="font-mono text-xs text-muted" dateTime={post.date}>{post.date}</time>
           </div>
           <h1 className="display-font text-balance text-4xl leading-tight tracking-tight lg:text-6xl">{post.title}</h1>
+          {post.subtitle && (
+            <p className="mt-3 max-w-prose text-pretty text-[0.9375rem] leading-relaxed text-muted sm:text-base">
+              {post.subtitle}
+            </p>
+          )}
         </div>
         <div className="relative aspect-video overflow-hidden rounded-xl bg-mist sm:aspect-[4/3]">
           <Image src={post.image} alt="" fill priority sizes="(min-width: 640px) 32vw, 100vw" className="object-cover" />

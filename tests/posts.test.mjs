@@ -32,6 +32,10 @@ for (const file of files) {
       assert.ok(Object.hasOwn(projects, data.projectSlug), `Unknown project: ${data.projectSlug}`);
     }
     assert.match(data.title, /\S/);
+    if (data.subtitle !== undefined) {
+      assert.match(data.subtitle, /\S/);
+      assert.notEqual(data.subtitle.trim(), data.title.trim());
+    }
     assert.match(data.date, /^\d{4}-\d{2}-\d{2}$/);
     assert.equal(new Date(data.date).toISOString().slice(0, 10), data.date);
 
