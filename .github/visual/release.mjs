@@ -1,3 +1,4 @@
+import { checkSectionScroll } from './section-scroll.mjs';
 import assert from 'node:assert/strict';
 
 const site = 'https://youngchan-woo.vercel.app';
@@ -29,6 +30,7 @@ export async function checkRelease(page, path) {
     assert.equal(await page.locator('main a[rel~="me"]').getAttribute('href'), profiles[0]);
     await page.locator('#csusm a[href="#korus"]').waitFor({ state: 'attached' });
     await page.locator('#korus a[href="#csusm"]').waitFor({ state: 'attached' });
+    await checkSectionScroll(page);
   }
   if (path === '/posts') {
     const base = new URL(page.url()).origin;
