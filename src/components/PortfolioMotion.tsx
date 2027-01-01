@@ -16,12 +16,6 @@ function animateHome() {
   gsap.from(".hero figure img", { clipPath: "circle(0% at 50% 50%)", duration: .85, ease: "power2.out" });
   gsap.from(".hero figure rect", { drawSVG: 0, duration: 1, stagger: .08 });
 
-  document.querySelectorAll("#profile ul").forEach(trigger => {
-    gsap.from(trigger.children, {
-      scrollTrigger: { trigger, start: "top 94%", once: true },
-      y: 18, opacity: .2, stagger: .055, duration: .46, clearProps: "opacity,transform",
-    });
-  });
   gsap.fromTo(".studio img", { scale: 1.08 }, {
     scale: 1, ease: "none",
     scrollTrigger: { trigger: ".studio", start: "top bottom", end: "bottom top", scrub: true },
@@ -145,28 +139,23 @@ export default function PortfolioMotion() {
       const line = document.querySelector(".history-line");
       if (line) gsap.from(line, { scaleY: 0, transformOrigin: "top", ease: "none",
         scrollTrigger: { trigger: line.parentElement, start: "top 80%", end: "bottom 55%", scrub: true } });
+      // Scale the inner surface so track positions and hash targets stay stable.
+      document.querySelectorAll("[data-scroll-focus]").forEach(content => {
+        if (content.parentElement) focusOnScroll(content.parentElement, content);
+      });
       animateAbout();
       return dispose;
     });
-    media.add("(width < 1024px) and (height < 650px) and (prefers-reduced-motion: no-preference)", () => {
-      // Short screens keep inline previews, so focus each row as it crosses the viewport.
-      document.querySelectorAll(".work-stage ol > li").forEach(trigger => {
-        const row = trigger.querySelector(".work-row");
-        if (!row) return;
-        gsap.timeline({
-          scrollTrigger: { trigger, start: "top bottom", end: "bottom top", scrub: true },
-        }).fromTo(row, { scale: .92, opacity: .6 }, { scale: 1, opacity: 1, ease: "sine.inOut" })
-          .to(row, { scale: .92, opacity: .6, ease: "sine.inOut" });
+    media.add("(prefers-reduced-motion: no-preference) and (height < 650px), (prefers-reduced-motion: no-preference) and (width >= 1024px) and (height < 760px)", () => {
+      // On short screens the Home project rows are inline instead of sticky.
+      document.querySelectorAll(".work-row").forEach(row => {
+        if (row.parentElement) focusOnScroll(row.parentElement, row);
       });
     });
     media.add("(width < 1024px) and (prefers-reduced-motion: no-preference)", () => {
-      const entries = document.querySelectorAll(
-        ".archive-entry, .project-story .tech-use, .project-story .work-item, .project-detail .case-step, #latest li"
-      );
+      const entries = document.querySelectorAll(".project-story .tech-use, .project-story .work-item, .project-detail .case-step");
       entries.forEach(trigger => {
-        // Keep the hash target at its final position while its contents enter.
-        const content = trigger.matches(".archive-entry") ? trigger.children : trigger;
-        gsap.from(content, {
+        gsap.from(trigger, {
           opacity: .55, y: 22, ease: "none",
           scrollTrigger: { trigger, start: "top 98%", end: "top 74%", scrub: true },
         });

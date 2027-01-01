@@ -58,7 +58,7 @@ export function Tools({ items }: { items: readonly string[] }) {
 
 function StackGrid({ items }: { items: readonly string[] }) {
   const accents = ["#d8a8a2", "#c7b77e", "#c8c1d2", "#b8c7c0", "#d7c788", "#cfb5b0", "#bfc8d6"];
-  return <ul lang="en" className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+  return <ul data-scroll-focus="" lang="en" className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
     {items.map((tech, index) => <li key={tech} className="skill-card group relative min-h-36 overflow-hidden rounded-xl border border-black/10 bg-[#faf8f4] p-4 shadow-[3px_4px_0_rgba(32,32,39,0.12)] transition-shadow hover:shadow-[6px_8px_0_rgba(32,32,39,0.17)]">
       <div className="absolute -right-5 -top-7 h-22 w-22 rounded-full opacity-55 blur-[1px]" style={{ backgroundColor: accents[index % accents.length] }} />
       <div className="relative flex h-full flex-col justify-between">
