@@ -1,8 +1,8 @@
 import Image from "next/image";
 
-export default function BrandPortrait() {
+export default function BrandPortrait({ compact = false }: { compact?: boolean }) {
   return (
-    <figure className="mx-auto w-full max-w-[26rem] lg:mr-0">
+    <figure className={compact ? "about-portrait" : "mx-auto w-full max-w-[25rem] lg:mr-0"}>
       <div className="relative isolate aspect-square">
         <svg aria-hidden="true" className="absolute inset-0 size-full text-track" viewBox="0 0 420 420">
           <g transform="rotate(36 210 210)" fill="none" stroke="currentColor">
@@ -22,13 +22,13 @@ export default function BrandPortrait() {
           </g>
         </svg>
         <div className="absolute inset-[15%] overflow-hidden rounded-full">
-          <Image src="/profile.png" alt="우영찬 프로필 일러스트" fill sizes="(max-width: 480px) 65vw, 292px" priority />
+          <Image src="/profile.png" alt="우영찬 프로필 일러스트" fill sizes={compact ? "150px" : "(max-width: 1023px) 26vw, 280px"} priority />
         </div>
       </div>
-      <figcaption className="eyebrow mt-5 flex flex-wrap justify-between gap-2 border-t border-ink/30 pt-3" lang="en">
+      {!compact && <figcaption className="eyebrow mt-5 flex flex-wrap justify-between gap-2 border-t border-ink/30 pt-3" lang="en">
         <span>Youngchan Woo</span>
         <span>Running &amp; Data</span>
-      </figcaption>
+      </figcaption>}
     </figure>
   );
 }

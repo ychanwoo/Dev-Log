@@ -4,11 +4,11 @@ import { ArrowUp, ArrowUpRight } from "lucide-react";
 export default function Footer() {
   return (
     <footer id="contact" className="scroll-mt-18 bg-ink px-gutter text-paper">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-[74rem]">
         <div className="flex flex-wrap items-end justify-between gap-8 py-section">
           <div className="min-w-0">
-            <h2 className="eyebrow mb-5 text-lane" lang="en">Contact</h2>
-            <a href="mailto:wooych4931@gmail.com" className="display-font inline-flex items-center gap-2 text-[clamp(1.25rem,5.5vw,4rem)] tracking-tight hover:text-lane">
+            <h2 className="eyebrow lane-label mb-5 text-lane" lang="en">Contact</h2>
+            <a href="mailto:wooych4931@gmail.com" className="display-font inline-flex items-center gap-2 text-[clamp(1.25rem,5.5vw,3.5rem)] tracking-tight hover:text-lane">
               wooych4931@gmail.com <ArrowUpRight size="0.8em" aria-hidden="true" />
             </a>
           </div>

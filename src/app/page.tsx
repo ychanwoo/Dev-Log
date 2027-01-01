@@ -34,32 +34,31 @@ export default async function RootPage() {
     }} />
     <HomeLap />
     <section aria-labelledby="brand-name" className="hero px-gutter py-section">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:min-h-[65svh] lg:grid-cols-[1.3fr_1fr]">
+      <div className="mx-auto grid max-w-[74rem] items-center gap-12 lg:min-h-[65svh] lg:grid-cols-[1.25fr_1fr]">
         <div>
-          <ul aria-label="관심 분야" lang="en" className="mb-7 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs font-semibold text-track">
+          <ul aria-label="관심 분야" lang="en" className="hero-topics mb-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
             {["AI & Machine Learning", "Data Analysis", "Web Development"].map((topic) => (
               <li key={topic} className="flex items-center gap-2">
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-track" />
                 {topic}
               </li>
             ))}
           </ul>
-          <h1 id="brand-name" lang="en" className="display-font text-[clamp(3.25rem,14vw,8.25rem)] leading-[0.91] tracking-[-0.055em] lg:text-[clamp(5rem,9vw,8.25rem)]">
+          <h1 id="brand-name" lang="en" className="display-font text-[clamp(3.25rem,14vw,8.25rem)] leading-[0.91] tracking-[-0.055em] lg:text-[clamp(5rem,8.5vw,7.25rem)]">
             Youngchan<br /><em className="font-normal text-track">Woo</em>
             <span lang="ko" className="ml-5 inline-block font-sans text-[0.25em] font-medium tracking-normal">우영찬</span>
           </h1>
-          <p className="mt-8 max-w-[29rem] text-base leading-[1.85] text-muted sm:text-lg">
-            러닝을 좋아하고 AI와 빅데이터를 전공하고 있습니다.{" "}
-            <span className="block">데이터를 분석하고, 그 결과를 실제 서비스로 구현하는 과정을 좋아합니다.</span>
+          <p className="mt-7 max-w-[32rem] text-base leading-[1.8] text-muted">
+            러닝을 좋아하는 AI·빅데이터 전공자 우영찬입니다.{" "}
+            <span className="block">데이터를 분석하고 그 결과를 웹 서비스로 만듭니다.</span>
           </p>
           <Link href="/about#korus" lang="en" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink underline decoration-track/60 underline-offset-4 hover:text-track">
             <Award aria-hidden="true" size={19} className="shrink-0 text-track" />
             2026 KORUS Scholar · KIAT
             <ArrowUpRight aria-hidden="true" size={16} className="shrink-0" />
           </Link>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/posts" className="brand-action brand-action-primary">Read Dev Log <ArrowUpRight size={16} /></Link>
-            <a href="#contact" className="brand-action">Contact <ArrowDownRight size={16} /></a>
+          <div className="mt-6 flex flex-wrap gap-5">
+            <Link href="/posts" className="brand-action brand-action-primary">블로그 읽기 <ArrowUpRight size={16} /></Link>
+            <a href="#contact" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:text-track">연락하기 <ArrowDownRight size={16} /></a>
           </div>
         </div>
         <BrandPortrait />
