@@ -1,19 +1,48 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
+import NumberFlow, { usePrefersReducedMotion } from "@number-flow/react";
 import Landscape from "./Landscape";
 import Stride from "./Stride";
 import "./lap.css";
 
 const splits = ["Intro", "Profile", "Projects", "Dev Log", "Finish"];
 
+// Only the leading digit rolls. The other two digits follow each meter without a queue.
+const Hundreds = memo(function Hundreds({ value }: { value: number }) {
+  const reduced = usePrefersReducedMotion();
+  return <NumberFlow
+    value={value}
+    locales="en-US"
+    animated={!reduced}
+    respectMotionPreference
+    transformTiming={{ duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" }}
+  />;
+});
+
+type MeterSetter = (value: number) => void;
+
+function Distance({ ref }: { ref: Ref<MeterSetter> }) {
+  const [meters, setMeters] = useState(0);
+  useImperativeHandle(ref, () => setMeters, []);
+  const digits = String(meters).padStart(3, "0");
+
+  return (
+    <span className="lap-distance" data-meters={digits}>
+      <Hundreds value={Math.floor(meters / 100)} />
+      <span>{digits.slice(1)}</span>
+    </span>
+  );
+}
+
 export default function HomeLap() {
+  const setDistance = useRef<MeterSetter>(null);
   const lap = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = lap.current!;
     const course = root.closest(".journey")!;
-    const distance = root.querySelector(".lap-distance")!;
+    let lastMeters = -1;
     const chapter = root.querySelector(".lap-chapter")!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     let stops: number[] = [];
@@ -40,9 +69,11 @@ export default function HomeLap() {
       const fraction = Math.min(1, Math.max(0, (y - stops[index]) / span));
       const progress = y >= stops[4] - 1 ? 4 : index + fraction;
       const meters = Math.floor(progress * 100);
-      const digits = String(meters).padStart(3, "0");
+      if (meters !== lastMeters) {
+        setDistance.current?.(meters);
+        lastMeters = meters;
+      }
       const label = splits[Math.floor(progress)];
-      if (distance.textContent !== digits) distance.textContent = digits;
       if (chapter.textContent !== label) chapter.textContent = label;
       root.style.setProperty("--remaining", String(1 - progress / 4));
       if (reduce.matches) return;
@@ -98,7 +129,7 @@ export default function HomeLap() {
       </svg>
       <div>
         <div className="lap-chapter">Intro</div>
-        <span className="lap-distance">000</span> / 400 m
+        <Distance ref={setDistance} /> / 400 m
       </div>
     </div>
   </div>;

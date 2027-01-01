@@ -129,7 +129,14 @@ body:has(.lap) #contact { padding-bottom: calc(var(--lanes) + 40px + var(--safe)
 }
 .lap-clock svg { width: 52px; color: var(--color-lane); }
 .lap-chapter { text-transform: uppercase; letter-spacing: .16em; font-size: 11px; color: var(--color-lane); }
-.lap-distance { font-size: 17px; font-weight: bold; }
+.lap-distance {
+  display: inline-flex;
+  align-items: baseline;
+  font: 700 1.125rem/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  --number-flow-mask-height: .12em;
+}
+.lap-distance number-flow-react { width: 1ch; }
 .stride {
   color: #653326;
   position: absolute;

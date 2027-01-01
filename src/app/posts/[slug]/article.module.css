@@ -6,13 +6,14 @@
 
 .body :is(p, li) {
   line-height: 1.85;
-  text-wrap: pretty;
+  letter-spacing: -.008em;
   word-break: keep-all;
 }
 
 .body :is(h2, h3, h4) {
   line-height: 1.45;
   letter-spacing: -.025em;
+  font-weight: 600;
   text-wrap: balance;
 }
 
