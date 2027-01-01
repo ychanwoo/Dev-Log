@@ -7,7 +7,7 @@ import { relatedPosts } from "@/lib/discovery.mjs";
 import { listPosts, postSlugs, readPost } from "@/lib/posts";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
-import rehypePrism from "rehype-prism-plus";
+import ZoomImage from "./ZoomImage";
 import CodeBlock from "./CodeBlock";
 import styles from "./article.module.css";
 
@@ -41,11 +41,17 @@ export default async function DevLogDetailPage({
     options: {
       mdxOptions: {
         remarkPlugins: [remarkGfm],
-        rehypePlugins: [rehypePrism],
       },
     },
     components: {
       pre: CodeBlock,
+      img: ({ src, alt, ...props }) => (
+        <ZoomImage label={alt || "본문 이미지"}>
+          {/* MDX images retain their intrinsic dimensions. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img {...props} src={src} alt={alt || ""} loading="lazy" />
+        </ZoomImage>
+      ),
       table: props => (
         <div className={styles.table} role="region" aria-label="본문 표" tabIndex={0}>
           <table {...props} />
@@ -83,7 +89,9 @@ export default async function DevLogDetailPage({
           )}
         </div>
         <div className="relative aspect-video overflow-hidden rounded-sm bg-mist">
-          <Image src={post.image} alt="" fill priority sizes="(min-width: 640px) 32vw, 100vw" className="object-cover" />
+          <ZoomImage label={post.title} original={post.image}>
+            <Image src={post.image} alt="" fill priority sizes="(min-width: 640px) 32vw, 100vw" className="object-cover" />
+          </ZoomImage>
         </div>
       </header>
       <div className={styles.body + " prose mx-auto max-w-[44rem] prose-headings:font-medium"}>

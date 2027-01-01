@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
-@import "prismjs/themes/prism-tomorrow.css";
 
 @theme {
   --color-paper: #f8f6ef;
