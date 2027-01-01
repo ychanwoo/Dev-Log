@@ -46,7 +46,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    html:has(a[href^="#"]:focus) { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; }
   }
 }
 
