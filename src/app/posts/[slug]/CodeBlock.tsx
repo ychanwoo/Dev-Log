@@ -1,10 +1,13 @@
 import { isValidElement, type ComponentPropsWithoutRef } from "react";
 import { ExpressiveCode } from "expressive-code";
+import heex from "@shikijs/langs/elixir-heex";
 import { toHtml } from "hast-util-to-html";
 import CopyCode from "./CopyCode";
 
 const engine = new ExpressiveCode({
   frames: false,
+  // Shiki’s Markdown grammar references HEEx as a nested language.
+  shiki: { langs: [heex] },
   useDarkModeMediaQuery: false,
   themeCssSelector: theme => theme.type === "dark" ? '[data-theme="dark"]' : ':root:not([data-theme="dark"])',
   styleOverrides: {
