@@ -15,6 +15,7 @@ export async function checkLap(page) {
   await read('000');
   assert.equal(await page.locator('.stride').isVisible(), false);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'smooth');
   await page.locator('.stride').waitFor({ state: 'visible' });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(() => document.querySelector('.lap-distance number-flow-react').animated);
@@ -36,6 +37,7 @@ export async function checkLap(page) {
   }
   assert.equal(await wheel.getAttribute('data-rolled'), 'true');
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
   await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
   await read('400');
   await page.waitForFunction(() => !document.querySelector('.lap-distance number-flow-react').animated);

@@ -47,6 +47,11 @@
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
   }
+
+  /* ScrollTrigger can restore an inline smooth value after the OS setting changes. */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+  }
 }
 
 @layer components {
