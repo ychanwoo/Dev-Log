@@ -1,3 +1,4 @@
+import { checkSectionScroll } from './section-scroll.mjs';
 import { checkMedia } from './media.mjs';
 import { checkReadingLayout } from './reading.mjs';
 import { checkRelease } from './release.mjs';
@@ -102,6 +103,7 @@ try {
         await page.locator('a[href="/about#korus"]').first().waitFor({ state: 'attached' });
         await checkLap(page);
       }
+      if (phase === 'after' && ['/', '/projects'].includes(path)) await checkSectionScroll(page);
       if (phase === 'after' && device === 'mobile' && (path === '/posts' || path.startsWith('/posts/'))) {
         await checkReadingLayout(page, path);
       }
