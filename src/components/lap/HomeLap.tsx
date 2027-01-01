@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
-import NumberFlow from "@number-flow/react";
+import NumberFlow, { usePrefersReducedMotion } from "@number-flow/react";
 import Landscape from "./Landscape";
 import Stride from "./Stride";
 import "./lap.css";
@@ -10,9 +10,11 @@ const splits = ["Intro", "Profile", "Projects", "Dev Log", "Finish"];
 
 // Only the leading digit rolls. The other two digits follow each meter without a queue.
 const Hundreds = memo(function Hundreds({ value }: { value: number }) {
+  const reduced = usePrefersReducedMotion();
   return <NumberFlow
     value={value}
     locales="en-US"
+    animated={!reduced}
     respectMotionPreference
     transformTiming={{ duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" }}
   />;
