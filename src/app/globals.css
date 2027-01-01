@@ -80,23 +80,6 @@
     box-shadow: 5px 0, 10px 0;
     flex: none;
   }
-  .site-link[aria-current]::after {
-    content: "";
-    position: absolute;
-    bottom: .35rem;
-    inset-inline: 0;
-    height: 2px;
-    background: currentColor;
-  }
-  @media (width < 48rem) {
-    .site-link[aria-current]::after {
-      position: static;
-      width: .5rem;
-      margin-left: auto;
-      height: .5rem;
-      border-radius: 50%;
-    }
-  }
   .archive-title {
     font: 400 clamp(3rem, 5vw, 3.75rem)/1.05 var(--font-display);
     letter-spacing: -.035em;
@@ -236,11 +219,6 @@
     a:hover .project-cover { transform: scale(.99); }
   }
   @supports (animation-timeline: view()) {
-    .hero figure svg {
-      animation: turn-track linear both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
-    }
     main .prose > :is(h2, h3, figure), #contact > div {
       animation: arrive linear both;
       animation-timeline: view();
@@ -330,10 +308,30 @@
   }
 }
 
-.hero-topics li::before {
-  content: "";
-  width: 2px;
-  height: .85em;
-  background: var(--color-track);
-  transform: skew(-24deg);
+.hero-intro #brand-name {
+  font-size: clamp(4rem, 7.6vw, 7rem);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  margin-block: 1.7rem 1.875rem;
+}
+.hero-bio { font-size: 1.1875rem; line-height: 1.7; letter-spacing: -.025em; }
+.hero-links { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 1.875rem; margin-top: 1.75rem; }
+.hero-links a { display: inline-flex; align-items: center; min-height: 44px; gap: .6rem; font-size: .9375rem; font-weight: 600; }
+.hero-links a:not(.brand-action):hover { color: var(--color-track); }
+@media (max-width: 42rem) {
+  .hero-intro .eyebrow { font-size: .625rem; }
+  .hero-intro #brand-name { font-size: min(17.4vw, 5rem); }
+  .hero-bio { font-size: clamp(.8125rem, 3.83vw, 1rem); line-height: 1.8; }
+  .hero-links { gap: .5rem 1.125rem; }
+  .hero-links a { font-size: .84rem; gap: .3rem; }
+  .hero-links .brand-action { padding-inline: .75rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero .lucide-award {
+      animation: turn-track linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
 }

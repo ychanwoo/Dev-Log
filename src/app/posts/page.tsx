@@ -3,7 +3,8 @@ import { findPosts } from "@/lib/discovery.mjs";
 import { listPosts, readPost } from "@/lib/posts";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Search } from "lucide-react";
+import "./archive.css";
+import { SlidersHorizontal, Search } from "lucide-react";
 import RssDialog from "./RssDialog";
 import Pagination from "@/components/Pagination";
 
@@ -50,74 +51,84 @@ export default async function DevLogPage({ searchParams }: ArchiveProps) {
   const start = (current - 1) * pageSize;
   const posts = filtered.slice(start, start + pageSize);
 
+  const categories = ["", ...new Set(all.map(post => post.category))].map(name => ({
+    name, count: name ? all.filter(post => post.category === name).length : all.length,
+  })).sort((a, b) => b.count - a.count);
+
+  function categoryUrl(name: string) {
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries({ q, category: name, tag, series })) {
+      if (value) params.set(key, value);
+    }
+    return params.size ? "/posts?" + params : "/posts";
+  }
+
   return (
-    <div className="mx-auto max-w-7xl px-gutter pb-section pt-8 sm:pt-16">
-      <header className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-4 border-b border-ink/30 pb-5 md:grid-cols-[1fr_minmax(16rem,23rem)_auto] md:gap-8">
+    <div className="journal mx-auto pb-section">
+      <header className="journal-heading">
         <div>
-          <p className="eyebrow lane-label mb-3 text-track" lang="en">Study notes</p>
           <h1 className="archive-title">Dev Log<span className="text-track">.</span></h1>
+          <p className="mt-3 text-muted">프로젝트에서 풀어낸 문제와 전공 수업, 영어 공부에서 배운 점을 기록합니다.</p>
         </div>
-        <p className="col-span-2 row-start-2 text-pretty text-[0.9375rem] leading-relaxed text-muted md:col-span-1 md:row-auto">
-          전공 수업과 영어 공부에서 배운 점, 프로젝트에서 마주친 문제를 풀어낸 과정을 기록합니다.
-        </p>
         <RssDialog feed={absolute("/rss.xml")} />
       </header>
-      <form action="/posts" role="search" key={JSON.stringify([q, category, tag, series])}
-        className="mt-5 grid grid-cols-[repeat(3,minmax(0,1fr))_auto] items-end gap-x-3 gap-y-4 lg:grid-cols-[2fr_1fr_1fr_1.2fr_auto] lg:gap-6">
-        <label className="col-span-full min-w-0 lg:col-span-1">
-          <span className="eyebrow">검색어</span>
-          <input type="search" name="q" defaultValue={q} placeholder="제목, 본문, 태그 검색"
-            className="block h-11 w-full border-b border-muted bg-paper placeholder:text-muted focus:border-track" />
-        </label>
-        {filters.map(({ name, label, selected, options }) => (
-          <label key={name} className="min-w-0">
-            <span className="eyebrow">{label}</span>
-            <select name={name} defaultValue={selected}
-              className="block h-11 w-full border-b border-muted bg-paper focus:border-track">
-              <option value="">전체</option>
-              {[...new Set(options)].map(option => <option key={option}>{option}</option>)}
-            </select>
-          </label>
-        ))}
-        <button type="submit" className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-sm bg-ink text-sm font-semibold text-paper hover:underline sm:px-6">
-          <Search size={17} aria-hidden="true" /> <span className="sr-only sm:not-sr-only">검색</span>
-        </button>
-      </form>
-      <div className="mb-3 mt-2 flex min-h-11 items-center justify-between gap-3 text-sm text-muted">
-        <p>{[category, tag, series].filter(Boolean).join(" · ") || (searching ? "검색 결과" : "전체 글")} · {filtered.length}편</p>
-        {searching && <Link href="/posts" className="shrink-0 py-3 text-track underline underline-offset-4">초기화</Link>}
+      <div className="journal-toolbar">
+        <nav aria-label="카테고리별 글 목록" className="categories">
+          {categories.map(({ name, count }) => (
+            <Link key={name} href={categoryUrl(name)} aria-current={category === name ? "true" : undefined}>
+              {name || "전체"} <span>{count}</span>
+            </Link>
+          ))}
+        </nav>
+        <form action="/posts" role="search" key={JSON.stringify([q, category, tag, series])}>
+          <div className="journal-query">
+            <button type="submit" aria-label="검색"><Search size={17} /></button>
+            <input type="search" name="q" id="post-search" aria-label="검색어" defaultValue={q} placeholder="제목, 본문, 태그 검색" />
+          </div>
+          <details open={Boolean(series || tag)}>
+            <summary><SlidersHorizontal size={16} /> 필터</summary>
+            <div className="journal-filters">
+              {filters.map(({ name, label, selected, options }) => (
+                <label key={name}>
+                  {label}
+                  <select name={name} defaultValue={selected}>
+                    <option value="">전체</option>
+                    {[...new Set(options)].map(option => <option key={option}>{option}</option>)}
+                  </select>
+                </label>
+              ))}
+              <Link href="/posts" className="inline-flex min-h-11 items-center justify-center text-sm">초기화</Link>
+              <button type="submit">검색</button>
+            </div>
+          </details>
+        </form>
       </div>
-      <section aria-label="학습 기록 목록" className="grid gap-x-10 sm:grid-cols-2">
+      {searching && (
+        <div className="mb-5 flex items-center justify-between gap-3 text-sm text-track">
+          <p>검색 결과 {filtered.length}편 · {[q, category, tag, series].filter(Boolean).join(" · ")}</p>
+          <Link href="/posts" className="shrink-0 py-3 underline">전체 초기화</Link>
+        </div>
+      )}
+      <section aria-label="학습 기록 목록" className="journal-grid">
         {posts.map((post, index) => {
           const lead = !searching && current === 1 && index === 0;
           return (
-            <article key={post.slug} className={lead ? "mb-8 sm:col-span-2 sm:mb-14" : "border-t border-ink/20 py-6 sm:py-9"}>
-              <Link prefetch={lead ? null : false} href={"/posts/" + post.slug} className={lead
-                ? "group grid items-center gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-14"
-                : "group grid grid-cols-[minmax(0,1fr)_30%] items-center gap-4 sm:gap-6"}>
-                <div className={lead
-                  ? "relative aspect-video overflow-hidden rounded-sm bg-mist"
-                  : "relative order-last aspect-[4/3] overflow-hidden rounded-sm bg-mist lg:aspect-video"}>
+            <article key={post.slug} className={lead ? "featured-note" : undefined}>
+              <Link href={"/posts/" + post.slug} prefetch={lead ? null : false} className="group">
+                <div className="relative aspect-video overflow-hidden rounded-lg bg-mist">
                   <Image src={post.image} alt="" fill priority={lead}
-                    sizes={lead ? "(min-width: 1280px) 690px, (min-width: 1024px) 52vw, 94vw" : "(min-width: 1280px) 180px, (min-width: 640px) 14vw, 28vw"}
+                    sizes="(min-width: 1072px) 502px, (min-width: 651px) 48vw, 94vw"
                     className="object-cover motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-[1.02]" />
                 </div>
-                <div className="min-w-0">
-                  {lead && <p className="eyebrow lane-label mb-3 text-track" lang="en">Latest note</p>}
-                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-relaxed text-muted">
-                    {series && <span className="font-mono">{post.position}편</span>}
-                    <span className="font-medium text-track">{post.tags.map((tag, i) => (
-                      <span key={tag} className="inline-block">{i > 0 && "\u00a0· "}{tag}</span>
-                    ))}</span>
-                    <time dateTime={post.date} className="font-mono">{post.date}</time>
+                <div className="note-info">
+                  <p className="flex items-center gap-2 text-[.8125rem] text-muted">
+                    <Image src="/canyon.webp" width={23} height={23} alt="" className="size-[1.45rem] rounded-full object-cover" />
+                    Youngchan Woo <span className="text-track">·</span>
+                    <time dateTime={post.date}>{post.date.replaceAll("-", ".")}</time>
                   </p>
-                  <h2 className={"display-font mt-2 text-balance leading-snug tracking-tight group-hover:text-track " +
-                    (lead ? "text-2xl sm:text-[2rem]" : "text-lg lg:text-[1.375rem]")}>
-                    {post.title}
-                  </h2>
-                  {lead && <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold">
-                    글 읽기 <ArrowUpRight size={17} aria-hidden="true" />
-                  </span>}
+                  <h2 className="display-font group-hover:text-track">{post.title}</h2>
+                  {lead && post.subtitle && <p className="mt-2 text-muted">{post.subtitle}</p>}
+                  <p className="note-tags">{series && post.position + "편 · "}{post.tags.join(" · ")}</p>
                 </div>
               </Link>
             </article>

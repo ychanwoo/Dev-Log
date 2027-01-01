@@ -1,6 +1,6 @@
 import { checkSectionScroll } from './section-scroll.mjs';
 import { checkMedia } from './media.mjs';
-import { checkReadingLayout } from './reading.mjs';
+import { checkReadingLayout, checkNavigation } from './reading.mjs';
 import { checkRelease } from './release.mjs';
 import { checkSubscription } from './subscription.mjs';
 import { checkLap } from './lap.mjs';
@@ -106,6 +106,9 @@ try {
       if (phase === 'after' && ['/', '/projects'].includes(path)) await checkSectionScroll(page);
       if (phase === 'after' && device === 'mobile' && (path === '/posts' || path.startsWith('/posts/'))) {
         await checkReadingLayout(page, path);
+      }
+      if (phase === 'after' && device === 'mobile' && ['/', '/about', '/posts'].includes(path)) {
+        await checkNavigation(page, path);
       }
       if (phase === 'after' && path === '/posts') {
         await checkSubscription({ browser, page, origin, output, device, results });

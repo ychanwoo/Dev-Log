@@ -8,7 +8,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Award, ArrowDownRight, ArrowUpRight, BadgePlus, CircleFadingArrowUp, Goal, type LucideIcon } from "lucide-react";
 import LatestPosts from "@/components/LatestPosts";
-import BrandPortrait from "@/components/BrandPortrait";
 import TechStack from "@/components/TechStack";
 import ProjectIndex from "./projects/ProjectIndex";
 
@@ -34,34 +33,19 @@ export default async function RootPage() {
     }} />
     <HomeLap />
     <section aria-labelledby="brand-name" className="hero px-gutter py-section">
-      <div data-scroll-focus="" className="mx-auto grid max-w-[74rem] items-center gap-12 lg:min-h-[65svh] lg:grid-cols-[1.25fr_1fr]">
-        <div>
-          <ul aria-label="관심 분야" lang="en" className="hero-topics mb-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
-            {["AI & Machine Learning", "Data Analysis", "Web Development"].map((topic) => (
-              <li key={topic} className="flex items-center gap-2">
-                {topic}
-              </li>
-            ))}
-          </ul>
-          <h1 id="brand-name" lang="en" className="display-font text-[clamp(3.25rem,14vw,8.25rem)] leading-[0.91] tracking-[-0.055em] lg:text-[clamp(5rem,8.5vw,7.25rem)]">
-            Youngchan<br /><em className="font-normal text-track">Woo</em>
-            <span lang="ko" className="ml-5 inline-block font-sans text-[0.25em] font-medium tracking-normal">우영찬</span>
-          </h1>
-          <p className="mt-7 max-w-[32rem] text-base leading-[1.8] text-muted">
-            러닝을 좋아하는 AI·빅데이터 전공자 우영찬입니다.{" "}
-            <span className="block">데이터를 분석하고 그 결과를 웹 서비스로 만듭니다.</span>
-          </p>
-          <Link href="/about#korus" lang="en" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink underline decoration-track/60 underline-offset-4 hover:text-track">
-            <Award aria-hidden="true" size={19} className="shrink-0 text-track" />
-            2026 KORUS Scholar · KIAT
-            <ArrowUpRight aria-hidden="true" size={16} className="shrink-0" />
-          </Link>
-          <div className="mt-6 flex flex-wrap gap-5">
-            <Link href="/posts" className="brand-action brand-action-primary">블로그 읽기 <ArrowUpRight size={16} /></Link>
-            <a href="#contact" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:text-track">연락하기 <ArrowDownRight size={16} /></a>
-          </div>
+      <div data-scroll-focus="" className="hero-intro mx-auto text-center">
+        <p className="eyebrow text-track" lang="en">AI &amp; Big Data <span className="mx-3">/</span> Web Development</p>
+        <h1 id="brand-name" className="display-font" lang="en">Youngchan <em className="text-track">Woo</em></h1>
+        <p className="hero-bio">러닝을 좋아하는 AI·빅데이터 전공자 우영찬입니다.<br />데이터를 분석하고 그 결과를 웹 서비스로 만듭니다.</p>
+        <Link href="/about#korus" lang="en" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-track/60 underline-offset-4 hover:text-track">
+          <Award aria-hidden="true" size={19} className="text-track" />
+          2026 KORUS Scholar · KIAT <ArrowUpRight aria-hidden="true" size={16} />
+        </Link>
+        <div className="hero-links">
+          <Link href="/projects" className="brand-action brand-action-primary">프로젝트 보기 <ArrowUpRight size={16} /></Link>
+          <Link href="/posts">블로그 읽기 <ArrowUpRight size={16} /></Link>
+          <a href="#contact">연락하기 <ArrowDownRight size={16} /></a>
         </div>
-        <BrandPortrait />
       </div>
     </section>
 
