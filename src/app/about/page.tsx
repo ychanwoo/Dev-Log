@@ -22,8 +22,8 @@ export const metadata = preview({
 function Panel({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} className="about-panel" aria-labelledby={id + "-heading"} tabIndex={-1}>
+      <span className="panel-rule" aria-hidden="true" />
       <div className="panel-body">
-        <span className="panel-rule" aria-hidden="true" />
         <h2 id={id + "-heading"} className={heading} lang={/^[A-Z]/.test(title) ? "en" : "ko"}>{title}</h2>
         {children}
       </div>

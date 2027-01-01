@@ -37,6 +37,29 @@ export async function checkSectionScroll(page) {
           if (heading.right > row.left && heading.bottom > row.top) problems.add('Project heading obscures content');
         }
       }
+      // Sample the same block entering, resting, leaving and returning.
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      for (const target of [document.querySelector('#korus'), stops[1]]) {
+        const content = target.querySelector('.panel-body, .project-focus');
+        const height = target.offsetHeight;
+        const edge = innerHeight * .9;
+        const middle = innerHeight * .53 - height / 2;
+        const scales = [];
+        for (const top of [edge, middle, innerHeight * .16 - height, middle, edge]) {
+          window.scrollBy({ top: target.getBoundingClientRect().top - top, behavior: 'instant' });
+          await frame();
+          await frame();
+          const box = content.getBoundingClientRect();
+          const area = target.getBoundingClientRect();
+          if (box.top < area.top - 1 || box.bottom > area.bottom + 1 ||
+              box.left < area.left - 1 || box.right > area.right + 1) problems.add('Outside section');
+          scales.push(box.width / content.offsetWidth);
+        }
+        const expected = reduced ? [1, 1, 1, 1, 1] : [.9, 1, .9, 1, .9];
+        if (scales.some((value, i) => Math.abs(value - expected[i]) > .02)) {
+          problems.add('Unexpected scroll scale ' + scales.join(', '));
+        }
+      }
       window.scrollTo({ top: 0, behavior: 'instant' });
       return [...problems];
     });

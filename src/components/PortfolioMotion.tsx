@@ -29,8 +29,23 @@ function animateHome() {
   return () => split.revert();
 }
 
-// Keep reading and hit targets in normal flow. Only the section marker moves.
+// Measure the stable parent and scale only its child. At the reading position
+// the content rests at native size, never spilling into its neighbours.
+function focusOnScroll(trigger: Element, content: Element) {
+  const edge = { scale: .9 };
+  gsap.timeline({
+    defaults: { duration: .39, ease: "sine.inOut", force3D: false },
+    scrollTrigger: { trigger, start: "top 98%", end: "bottom 8%", scrub: true },
+  })
+    .fromTo(content, edge, { scale: 1 })
+    .to(content, edge, .61);
+}
+
 function scrollActionBlock(block: Element) {
+  // The long project timeline advances one project at a time.
+  const body = block.querySelector(".panel-body");
+  if (body && !block.matches("#projects")) focusOnScroll(block, body);
+
   const rule = block.querySelector(".panel-rule");
   if (!rule) return;
   gsap.from(rule, {
@@ -44,10 +59,14 @@ function animateAbout() {
   if (!page) return;
   page.querySelectorAll(".about-panel").forEach(scrollActionBlock);
 
-  page.querySelectorAll(".project-dot").forEach(dot => {
+  page.querySelectorAll(".project-stop").forEach(stop => {
+    const link = stop.querySelector(".project-focus");
+    if (link) focusOnScroll(stop, link);
+    const dot = stop.querySelector(".project-dot");
+    if (!dot) return;
     gsap.from(dot, {
       scale: .6, ease: "none",
-      scrollTrigger: { trigger: dot.parentElement, start: "top 90%", end: "top 60%", scrub: true },
+      scrollTrigger: { trigger: stop, start: "top 90%", end: "top 60%", scrub: true },
     });
   });
 }
