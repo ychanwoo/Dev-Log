@@ -6,8 +6,8 @@ html:has(.lap) {
 }
 body:has(.lap) #contact { padding-bottom: calc(var(--lanes) + 40px + var(--safe)); }
 .journey:has(.lap) .hero {
-  min-height: calc(100svh - 73px);
-  padding-block: clamp(36px, 6svh, 76px) calc(var(--sky) + var(--lanes) + 22px);
+  min-height: calc(100svh - var(--nav-height));
+  padding-block: clamp(21px, 3.8svh, 34px) calc(var(--sky) + var(--lanes) + 22px);
   display: grid;
   align-items: center;
 }

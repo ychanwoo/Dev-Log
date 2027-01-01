@@ -1,16 +1,6 @@
 
 /* Reflow the portrait and index around the phone's reading axis. */
 @media (width < 1024px) {
-  .hero > div { grid-template-columns: 1fr 36%; gap: 1.25rem 0; max-width: 39rem; }
-  .hero > div > div { display: contents; }
-  .hero figure { grid-area: 1 / 2; }
-  .hero figcaption { display: none; }
-  #brand-name { grid-area: 1 / 1; font-size: min(12vw, 5rem); }
-  #brand-name span { margin-left: .65rem; font-size: max(.875rem, .25em); }
-  .hero :is(ul, p, a[lang], div.flex) { grid-column: 1 / -1; margin: 0; }
-  .hero ul { gap: .35rem .75rem; padding-block: .875rem; border-block: 1px solid #19292730; font-size: .8125rem; }
-  .hero p { text-wrap: pretty; }
-  .hero .brand-action { padding-inline: 1.125rem; }
   .studio { min-height: 0; height: min(112vw, 68svh); }
   #profile > div + div { width: min(100%, 43rem); margin: auto; padding-block: 2rem; }
   #profile h2 { text-wrap: balance; }

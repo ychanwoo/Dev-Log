@@ -9,12 +9,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .theme-switch svg { transition: transform .32s ease-out, opacity .2s; }
 }
-@media (width < 24rem) {
-  .site-name { gap: .375rem; }
-  .site-name span { font-size: 1.25rem; }
-  .site-name svg { width: 1.6rem; }
-}
-
 html[data-theme="dark"] {
   color-scheme: dark;
   --color-paper: #101a2c;

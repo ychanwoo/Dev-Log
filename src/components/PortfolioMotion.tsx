@@ -13,8 +13,7 @@ function animateHome() {
   if (!title) return;
   const split = SplitText.create(title, { type: "words", aria: "none" });
   gsap.from(split.words, { yPercent: 35, opacity: 0, stagger: .09, duration: .65, ease: "power3.out" });
-  gsap.from(".hero figure img", { clipPath: "circle(0% at 50% 50%)", duration: .85, ease: "power2.out" });
-  gsap.from(".hero figure rect", { drawSVG: 0, duration: 1, stagger: .08 });
+  gsap.from(".hero .lucide-award path", { drawSVG: 0, duration: 1, stagger: .08 });
 
   gsap.fromTo(".studio img", { scale: 1.08 }, {
     scale: 1, ease: "none",
@@ -51,6 +50,7 @@ function scrollActionBlock(block: Element) {
 function animateAbout() {
   const page = document.querySelector(".about-page");
   if (!page) return;
+  gsap.from(".about-photo", { clipPath: "circle(0% at 50% 50%)", duration: .85, ease: "power2.out" });
   page.querySelectorAll(".about-panel").forEach(scrollActionBlock);
 
   page.querySelectorAll(".project-stop").forEach(stop => {
