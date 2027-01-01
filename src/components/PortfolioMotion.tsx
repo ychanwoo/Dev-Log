@@ -26,54 +26,30 @@ function animateHome() {
     scale: 1, ease: "none",
     scrollTrigger: { trigger: ".studio", start: "top bottom", end: "bottom top", scrub: true },
   });
-  // Only overlap the edges. Tall panels retain their entire native scroll range.
-  document.querySelectorAll(".journey > section").forEach((panel, index) => {
-    if (!index) return;
-    const previous = panel.previousElementSibling;
-    const transition = gsap.timeline({
-      scrollTrigger: { trigger: panel, start: "top 45%", end: "top 8%", scrub: true },
-    });
-    if (previous) transition.to(previous, {
-      scale: .965, y: 56, opacity: .35, transformOrigin: "bottom center", ease: "none",
-    });
-    transition.from(panel, { y: 26, ease: "none" }, 0);
-  });
   return () => split.revert();
+}
+
+// Keep reading and hit targets in normal flow. Only the section marker moves.
+function scrollActionBlock(block: Element) {
+  const rule = block.querySelector(".panel-rule");
+  if (!rule) return;
+  gsap.from(rule, {
+    scaleX: 0, ease: "none",
+    scrollTrigger: { trigger: block, start: "top 92%", end: "top 52%", scrub: true },
+  });
 }
 
 function animateAbout() {
   const page = document.querySelector(".about-page");
   if (!page) return;
+  page.querySelectorAll(".about-panel").forEach(scrollActionBlock);
 
-  // Only hold panels that fit above the incoming edge, including after zoom.
-  const panels = page.querySelectorAll<HTMLElement>(".about-panel:not(#projects):not(:last-child) .panel-body");
-  const measure = () => {
-    for (const body of panels) {
-      body.parentElement?.classList.toggle("can-pin", body.offsetHeight + 104 <= window.innerHeight);
-    }
-  };
-  const observer = new ResizeObserver(measure);
-  panels.forEach(panel => observer.observe(panel));
-  measure();
-  window.addEventListener("resize", measure);
-
-  // Keep the trigger geometry stable by transforming the link inside each stop.
-  page.querySelectorAll<HTMLElement>(".project-focus").forEach(link => {
-    const edge = { scale: .94, opacity: .74 };
-    const centre = { scale: () => window.innerWidth < 768 ? 1.025 : 1.045, opacity: 1 };
-    gsap.timeline({
-      defaults: { duration: 1, ease: "sine.inOut" },
-      scrollTrigger: {
-        trigger: link.parentElement, start: "center 94%", end: "center 16%",
-        scrub: true, invalidateOnRefresh: true,
-      },
-    }).fromTo(link, edge, centre).to(link, edge);
+  page.querySelectorAll(".project-dot").forEach(dot => {
+    gsap.from(dot, {
+      scale: .6, ease: "none",
+      scrollTrigger: { trigger: dot.parentElement, start: "top 90%", end: "top 60%", scrub: true },
+    });
   });
-  return () => {
-    observer.disconnect();
-    window.removeEventListener("resize", measure);
-    panels.forEach(body => body.parentElement?.classList.remove("can-pin"));
-  };
 }
 
 function magneticContact() {
@@ -150,11 +126,8 @@ export default function PortfolioMotion() {
       const line = document.querySelector(".history-line");
       if (line) gsap.from(line, { scaleY: 0, transformOrigin: "top", ease: "none",
         scrollTrigger: { trigger: line.parentElement, start: "top 80%", end: "bottom 55%", scrub: true } });
-      const disposeAbout = animateAbout();
-      return () => {
-        dispose?.();
-        disposeAbout?.();
-      };
+      animateAbout();
+      return dispose;
     });
     media.add("(width < 1024px) and (height < 650px) and (prefers-reduced-motion: no-preference)", () => {
       // Short screens keep inline previews, so focus each row as it crosses the viewport.

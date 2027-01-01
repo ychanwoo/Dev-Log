@@ -51,7 +51,7 @@
   background: var(--color-track);
   box-shadow: 0 0 0 4px var(--color-paper);
 }
-.project-focus { display: block; transform-origin: left center; }
+.project-focus { display: block; }
 .project-focus h3 {
   margin-block: .35rem .55rem;
   font-size: clamp(1.7rem, 3vw, 2.15rem);
@@ -62,18 +62,23 @@
 .project-focus:is(:hover,:focus-visible) h3 { color: var(--color-track); }
 .project-focus:focus-visible { outline-offset: 6px; }
 
+.panel-rule {
+  position: absolute;
+  inset: -1px auto auto 0;
+  width: clamp(3rem, 8vw, 6rem);
+  height: 2px;
+  background: var(--color-track);
+  transform-origin: left;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  /* Reserve a short pin interval, then let the next panel cover that space. */
-  .about-panel.can-pin {
-    --overlap: clamp(4rem, 12svh, 8rem);
-    padding-bottom: 0;
-    margin-bottom: calc(-1 * var(--overlap));
-  }
-  .about-panel.can-pin::after { content: ""; display: block; height: var(--overlap); }
-  .can-pin .panel-body { position: sticky; top: var(--header-edge); }
-  .about-page #projects h2 { position: sticky; top: calc(var(--header-edge) + 2rem); }
   .project-focus h3 { transition: color .2s; }
-  .project-focus:focus-visible { opacity: 1 !important; }
+}
+
+/* Only the separate heading column can stay in view without covering links. */
+@media (min-width: 48rem) and (min-height: 30rem) and (prefers-reduced-motion: no-preference) {
+  .about-page #projects h2 { position: sticky; top: calc(var(--header-edge) + 2rem); }
 }
 
 @media (max-width: 47.99rem) {
@@ -90,15 +95,6 @@
   .about-nav a { justify-content: center; min-width: 44px; font-size: .875rem; }
   .panel-body { display: block; padding-block: 2rem; }
   .panel-body h2 { margin-bottom: 1.4rem; font-size: clamp(1.5rem, 6.6vw, 2rem); }
-  .about-panel.can-pin { --overlap: 3rem; }
-  .about-page #projects h2 {
-    top: var(--header-edge);
-    margin: -1rem 0 1rem;
-    padding-block: 1rem;
-    z-index: 1;
-    background: var(--color-paper);
-  }
-  .about-page #projects:focus-within h2 { pointer-events: none; }
   .project-stop { padding: 0 .7rem 2rem 1.3rem; }
   .project-focus h3 { font-size: 1.75rem; }
   .project-focus .eyebrow { font-size: .69rem; letter-spacing: .06em; }
@@ -111,9 +107,6 @@
   .about-page .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .9rem .5rem; }
   .about-page #tools h3 { margin-bottom: 1rem; }
   .about-page #purpose li { padding-block: .35rem; }
-}
-@media (max-height: 30rem) {
-  .about-page #projects h2 { position: static; }
 }
 
 @media (width < 38rem) {
