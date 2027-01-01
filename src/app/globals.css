@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
-@import "prismjs/themes/prism-tomorrow.css";
 
 @theme {
   --color-paper: #f8f6ef;
@@ -46,7 +45,12 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    html:has(a[href^="#"]:focus) { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; }
+  }
+
+  /* ScrollTrigger can restore an inline smooth value after the OS setting changes. */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
   }
 }
 

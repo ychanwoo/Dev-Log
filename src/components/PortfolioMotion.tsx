@@ -172,7 +172,9 @@ export default function PortfolioMotion() {
         ".archive-entry, .project-story .tech-use, .project-story .work-item, .project-detail .case-step, #latest li"
       );
       entries.forEach(trigger => {
-        gsap.from(trigger, {
+        // Keep the hash target at its final position while its contents enter.
+        const content = trigger.matches(".archive-entry") ? trigger.children : trigger;
+        gsap.from(content, {
           opacity: .55, y: 22, ease: "none",
           scrollTrigger: { trigger, start: "top 98%", end: "top 74%", scrub: true },
         });

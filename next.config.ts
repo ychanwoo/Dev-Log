@@ -10,6 +10,7 @@ const withMDX = nextMDX({
 });
 
 const nextConfig = {
+  serverExternalPackages: ["expressive-code", "hast-util-to-html"],
   pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],
 };
 

@@ -1,3 +1,4 @@
+import MarkerComparison from "./MarkerComparison";
 import { preview } from "@/lib/site";
 import { Tools } from "@/components/TechStack";
 import Link from "next/link";
@@ -103,6 +104,7 @@ export default async function ProjectPage(props: Props) {
           {study.question}
         </h2>
         <p className="mt-4 max-w-3xl leading-7 text-muted">{study.context}</p>
+        {p.slug === "bomnae-masil" && <MarkerComparison />}
         <div className="my-7 grid divide-y divide-ink/20 border-y border-ink/20 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
           {study.comparison.map(({ label, headline, detail }) => (
             <div key={label} data-comparison="" className="py-6 sm:py-8 sm:first:pr-10 sm:last:pl-10">

@@ -23,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ko" suppressHydrationWarning>
+    <html lang="ko" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* Apply the saved choice before the first paint, including on a direct article visit. */}
         <script dangerouslySetInnerHTML={{ __html: `

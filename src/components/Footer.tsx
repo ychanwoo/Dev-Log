@@ -3,7 +3,7 @@ import { ArrowUp, ArrowUpRight } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer id="contact" className="scroll-mt-18 bg-ink px-gutter text-paper">
+    <footer id="contact" tabIndex={-1} className="scroll-mt-18 bg-ink px-gutter text-paper">
       <div className="mx-auto max-w-[74rem]">
         <div className="flex flex-wrap items-end justify-between gap-8 py-section">
           <div className="min-w-0">

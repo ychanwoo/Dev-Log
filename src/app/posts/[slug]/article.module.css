@@ -25,20 +25,19 @@
 .body :not(pre) > code::before,
 .body :not(pre) > code::after { content: none; }
 .body :not(pre) > code { background: var(--color-mist); }
-.body pre[class], .body pre:not([class]) {
-  max-width: 100%;
-  margin: 0;
-  padding: 1.25rem;
-  overflow-x: auto;
-  background: #182132;
-  font-size: .9rem;
-  line-height: 1.8;
-  tab-size: 2;
-  white-space: pre;
-}
-.body pre code { font-size: inherit; line-height: inherit; }
 .body pre:focus-visible { outline-offset: -4px; }
 .table { overflow-x: auto; margin-block: 2rem; }
 .table table { min-width: 32rem; margin: 0; }
 .table th, .table td { padding: .8rem; }
 .table th { background: var(--color-mist); }
+
+.cover, .cover span { display: block; width: 100%; height: 100%; }
+.inlineImage { display: inline-block; max-width: 100%; vertical-align: middle; }
+.inlineImage img { margin: 0; }
+.dialog [data-rmiz-modal-overlay="visible"] { background: var(--color-paper); }
+.dialog [data-rmiz-btn-unzoom] {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  width: 44px;
+  height: 44px;
+}

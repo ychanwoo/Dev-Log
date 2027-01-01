@@ -31,7 +31,7 @@ export default function ProjectsPage() {
         const { slug, name, label, period, description, role, contribution, stack } = project;
         const href = `/projects/${slug}`;
         return (
-          <article key={slug} id={slug} aria-labelledby={slug + "-title"}
+          <article key={slug} id={slug} tabIndex={-1} aria-labelledby={slug + "-title"}
             className="archive-entry grid scroll-mt-20 items-start gap-7 border-t border-ink/25 py-10 lg:grid-cols-[.95fr_1.05fr] lg:gap-16 lg:py-12">
             <Link href={href} aria-label={name + " 상세 보기"} className="archive-cover block">
               <ProjectMark slug={slug} />
