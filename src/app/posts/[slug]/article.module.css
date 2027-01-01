@@ -5,7 +5,8 @@
 }
 
 .body :is(p, li) {
-  line-height: 1.95;
+  line-height: 1.85;
+  text-wrap: pretty;
   word-break: keep-all;
 }
 
@@ -15,6 +16,8 @@
   text-wrap: balance;
 }
 
+.body h2 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+.body h3 { font-size: 1.125rem; }
 .body > :first-child { margin-top: 0; }
 .body :is(h2, h3):not(:first-child) { margin-top: 2.5em; }
 .body :is(h2, h3) + p { margin-top: .8em; }
