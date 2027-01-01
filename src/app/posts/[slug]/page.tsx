@@ -95,7 +95,7 @@ export default async function DevLogDetailPage({
         </div>
         <div className="relative aspect-video overflow-hidden rounded-sm bg-mist">
           <ZoomImage original={post.image}>
-            <Image src={post.image} alt={post.title + " 대표 이미지"} fill priority sizes="(min-width: 640px) 32vw, 100vw" className="object-cover" />
+            <Image src={post.image} alt={post.title + " 대표 이미지"} fill priority sizes="(min-width: 640px) 32vw, 100vw" className="object-contain" />
           </ZoomImage>
         </div>
       </header>
