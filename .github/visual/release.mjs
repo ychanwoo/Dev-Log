@@ -29,9 +29,14 @@ export async function checkRelease(page, path) {
   }
   if (path === '/about') {
     assert.deepEqual(await page.locator('.socials a[rel~="me"]').evaluateAll(links => links.map(a => a.href)), profiles);
-    const logos = page.locator('.schools img');
-    assert.equal(await logos.count(), 3);
-    for (const logo of await logos.all()) await logo.evaluate(img => img.decode());
+    const schools = page.locator('.schools img');
+    const scholarship = page.locator('#korus .honor-line img');
+    assert.equal(await schools.count(), 3);
+    assert.equal(await scholarship.count(), 1);
+    for (const logo of await schools.or(scholarship).all()) {
+      await logo.scrollIntoViewIfNeeded();
+      await logo.evaluate(img => img.decode());
+    }
     assert.equal(await page.locator('#tools .tools li').count(), 20);
     await page.locator('#csusm a[href="#korus"]').waitFor({ state: 'attached' });
     await page.locator('#korus a[href="#csusm"]').waitFor({ state: 'attached' });

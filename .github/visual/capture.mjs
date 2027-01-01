@@ -67,6 +67,13 @@ try {
       console.log(device, path, status, layout);
       await page.screenshot({ path: output + '/' + file, animations: 'disabled' });
       results.push({ device, path, file, status, ...layout });
+      if (path === '/about') {
+        const scholarship = page.locator('#korus');
+        const sectionFile = device + '-korus-' + phase + '.png';
+        await scholarship.screenshot({ path: output + '/' + sectionFile, animations: 'disabled' });
+        results.push({ device, path, file: sectionFile, status, position: 'Scholarship' });
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      }
       if (path === '/posts' || path.startsWith('/posts?page=')) {
         morePages ||= (await page.locator('main a[href*="page=3"]').count()) > 0;
         const links = page.locator('main a[href^="/posts/"]');
