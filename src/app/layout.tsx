@@ -1,6 +1,7 @@
 import { origin } from "@/lib/site";
 import PortfolioMotion from "@/components/PortfolioMotion";
 import type { Metadata } from "next";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 import "./mobile.css";
 import "./theme.css";

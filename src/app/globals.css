@@ -9,8 +9,8 @@
   --color-track: #ac381a;
   --color-lane: #efc6ac;
   --color-mist: #e1e9e2;
-  --font-sans: Arial, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
-  --font-display: Georgia, "Times New Roman", "AppleMyungjo", "Noto Serif KR", "Noto Serif CJK KR", serif;
+  --font-sans: "Pretendard Variable", Arial, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+  --font-display: Georgia, "Times New Roman", "Pretendard Variable", "AppleMyungjo", "Noto Serif KR", "Noto Serif CJK KR", serif;
   --spacing-gutter: clamp(1.25rem, 4vw, 3rem);
   --spacing-section: clamp(3rem, 7vw, 6rem);
 }
@@ -21,6 +21,15 @@
     background: var(--color-paper);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    font-kerning: normal;
+  }
+
+  :where(main p, main li, main dd) {
+    text-wrap: pretty;
+  }
+
+  :where(time, .lap-clock) {
+    font-variant-numeric: tabular-nums;
   }
 
   :where(h1, h2, h3, p) {
