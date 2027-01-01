@@ -50,6 +50,14 @@ try {
       assert.equal(status, 200, path);
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(1000);
+      if (phase === 'after') {
+        const koreanFont = await page.evaluate(async () => {
+          const faces = await document.fonts.load('16px "Pretendard Variable"', '한글');
+          return getComputedStyle(document.body).fontFamily.includes('Pretendard Variable') &&
+            faces.length > 0 && faces.every(face => face.status === 'loaded');
+        });
+        assert(koreanFont, 'Pretendard failed to load on ' + path);
+      }
       const layout = await page.evaluate(() => ({
         text: document.body.innerText.trim().length,
         overflow: document.documentElement.scrollWidth - window.innerWidth,
