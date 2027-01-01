@@ -10,6 +10,7 @@ export async function checkRelease(page, path) {
   assert.equal(new URL(await page.locator('link[rel="canonical"]').getAttribute('href')).href, site + path);
 
   if (path === '/') {
+    assert.equal(await page.locator('#profile .skill-card').count(), 20);
     const person = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes =>
       nodes.map(node => JSON.parse(node.textContent)).find(data => data['@type'] === 'Person'));
     assert.deepEqual(person.sameAs, profiles);
@@ -27,7 +28,11 @@ export async function checkRelease(page, path) {
     assert.deepEqual(dimensions, [1200, 630]);
   }
   if (path === '/about') {
-    assert.equal(await page.locator('main a[rel~="me"]').getAttribute('href'), profiles[0]);
+    assert.deepEqual(await page.locator('.socials a[rel~="me"]').evaluateAll(links => links.map(a => a.href)), profiles);
+    const logos = page.locator('.schools img');
+    assert.equal(await logos.count(), 3);
+    for (const logo of await logos.all()) await logo.evaluate(img => img.decode());
+    assert.equal(await page.locator('#tools .tools li').count(), 20);
     await page.locator('#csusm a[href="#korus"]').waitFor({ state: 'attached' });
     await page.locator('#korus a[href="#csusm"]').waitFor({ state: 'attached' });
     await checkSectionScroll(page);

@@ -16,16 +16,20 @@ export async function checkSubscription({ browser, page, origin, output, device,
   await page.locator('a[href="#main-content"]').focus();
   await keyboard('Enter');
   await focused(page.locator('#main-content'));
-  if (device === 'mobile') {
-    const toggle = page.locator('[aria-controls="site-nav"]');
-    await toggle.focus();
-    await keyboard('Enter');
-    await page.locator('#site-nav').waitFor();
-    await keyboard('Tab');
-    await keyboard('Escape');
-    await focused(toggle);
-    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  const menu = page.getByRole('navigation', { name: '주요 메뉴' });
+  for (const name of ['Home', 'About', 'Projects', 'Blog']) {
+    assert(await menu.getByRole('link', { name, exact: true }).isVisible(), name);
   }
+  const blog = menu.getByRole('link', { name: 'Blog', exact: true });
+  assert.equal(await blog.getAttribute('aria-current'), 'page');
+  await blog.focus();
+  await keyboard('Tab');
+  await focused(menu.locator('.search-link'));
+  await keyboard('Enter');
+  await focused(page.locator('#post-search'));
+  await blog.focus();
+  await keyboard('Control+k');
+  await focused(page.locator('#post-search'));
   const trigger = page.locator('main a[href="/rss.xml"]');
   const dialog = page.getByRole('dialog', { name: /RSS.*구독/ });
   const close = dialog.getByRole('button', { name: '닫기' });
@@ -87,14 +91,15 @@ export async function checkSubscription({ browser, page, origin, output, device,
   await dialog.waitFor({ state: 'hidden' });
   assert.equal(await page.evaluate(() => scrollY), y);
   await page.locator('[name=q]').fill('CORS');
+  await page.locator('form[role=search] summary').click();
   await page.locator('select[name=category]').selectOption({ label: '웹 기초' });
-  await page.locator('form[role=search] button').click();
+  await page.locator('form[role=search] .journal-filters button[type=submit]').click();
   await page.waitForURL(url => url.searchParams.get('q') === 'CORS');
   await page.locator('article a[href="/posts/cors"]').waitFor();
-  await page.getByRole('link', { name: '초기화' }).click();
+  await page.getByRole('link', { name: '전체 초기화', exact: true }).click();
   await page.waitForURL(origin + '/posts');
   assert.equal(await page.locator('input[name=q]').inputValue(), '');
-  const images = page.locator('main article img');
+  const images = page.locator('main article img.object-cover:not(.rounded-full)');
   assert(await images.count() > 1);
   assert.equal(await images.nth(1).getAttribute('loading'), 'lazy');
   console.log(device, 'RSS, keyboard, filters, lazy loading passed');

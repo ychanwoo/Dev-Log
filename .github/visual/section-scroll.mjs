@@ -23,7 +23,11 @@ export async function checkSectionScroll(page) {
         for (let i = 1; i < bounds.length; i++) {
           if (bounds[i - 1].bottom > bounds[i].top + 1) problems.add('Overlap above ' + panels[i].id);
         }
-        if (target.id === 'korus') {
+        if (target.id === 'education') {
+          // The CSUSM entry is now the first row. Check the actual link in both directions.
+          link.scrollIntoView({ block: 'center', behavior: 'instant' });
+          await frame();
+          await frame();
           const rect = link.getBoundingClientRect();
           for (const y of [rect.top + 2, rect.bottom - 2]) {
             if (!link.contains(document.elementFromPoint(rect.left + rect.width / 2, y))) {
