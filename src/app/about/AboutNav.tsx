@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export default function AboutNav({ sections }: { sections: readonly { id: string; label: string }[] }) {
@@ -33,11 +34,27 @@ export default function AboutNav({ sections }: { sections: readonly { id: string
   return (
     <aside className="about-index">
       <p className="eyebrow lane-label text-track" lang="en">On this page</p>
-      <nav ref={nav} className="about-nav" aria-label="소개 바로가기">
-        {sections.map(({ id, label }) => (
-          <a key={id} href={"#" + id} aria-current={current === id ? "location" : undefined}>{label}</a>
-        ))}
-      </nav>
+      <div className="index-row">
+        <nav id="about-nav" ref={nav} className="about-nav" aria-label="소개 바로가기">
+          {sections.map(({ id, label }) => (
+            <a key={id} href={"#" + id} aria-current={current === id ? "location" : undefined}>{label}</a>
+          ))}
+        </nav>
+        <button type="button" aria-label="다음 목차 보기" aria-controls="about-nav"
+          onClick={() => {
+            const row = nav.current!;
+            const next = Array.from(row.querySelectorAll("a")).find(a => a.offsetLeft + a.offsetWidth > row.scrollLeft + row.clientWidth + 1);
+            if (next) {
+              row.scrollLeft = next.offsetLeft;
+              next.focus({ preventScroll: true });
+            } else {
+              row.scrollLeft = 0;
+              row.querySelector("a")?.focus({ preventScroll: true });
+            }
+          }}>
+          <ChevronRight size={17} />
+        </button>
+      </div>
     </aside>
   );
 }

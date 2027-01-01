@@ -171,3 +171,12 @@
   .schools div :is(p,a),.honor-label span { font-size: .85rem; }
   .schools li > :last-child,.honor-line time { grid-column: 2; font-size: .7rem; }
 }
+
+.index-row button { display: none; }
+@media (width < 64rem) {
+  .index-row { display: flex; align-items: center; border-bottom: 1px solid var(--row-rule); }
+  .index-row .about-nav { flex: 1; min-width: 0; border: none; scrollbar-width: none; }
+}
+@media (width < 44rem) {
+  .index-row button { display: grid; place-items: center; flex: 0 0 40px; height: 44px; }
+}
