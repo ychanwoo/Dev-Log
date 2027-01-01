@@ -25,6 +25,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   });
 }
 
+function PostImage({ alt, ...props }: React.ComponentPropsWithoutRef<"img">) {
+  return (
+    <ZoomImage>
+      {/* MDX images can have arbitrary intrinsic dimensions. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img {...props} alt={alt?.trim() || "본문 그림"} loading="lazy" />
+    </ZoomImage>
+  );
+}
+
 export default async function DevLogDetailPage({
   params,
 }: {
@@ -45,13 +55,8 @@ export default async function DevLogDetailPage({
     },
     components: {
       pre: CodeBlock,
-      img: ({ src, alt, ...props }) => (
-        <ZoomImage label={alt || "본문 이미지"}>
-          {/* MDX images retain their intrinsic dimensions. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img {...props} src={src} alt={alt || ""} loading="lazy" />
-        </ZoomImage>
-      ),
+      img: PostImage,
+      PostImage,
       table: props => (
         <div className={styles.table} role="region" aria-label="본문 표" tabIndex={0}>
           <table {...props} />
@@ -89,8 +94,8 @@ export default async function DevLogDetailPage({
           )}
         </div>
         <div className="relative aspect-video overflow-hidden rounded-sm bg-mist">
-          <ZoomImage label={post.title} original={post.image}>
-            <Image src={post.image} alt="" fill priority sizes="(min-width: 640px) 32vw, 100vw" className="object-cover" />
+          <ZoomImage original={post.image}>
+            <Image src={post.image} alt={post.title + " 대표 이미지"} fill priority sizes="(min-width: 640px) 32vw, 100vw" className="object-contain" />
           </ZoomImage>
         </div>
       </header>
