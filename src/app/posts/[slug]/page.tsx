@@ -56,22 +56,24 @@ export default async function DevLogDetailPage({
 
   return (
     <article className="mx-auto max-w-6xl px-gutter pb-section pt-7 sm:pt-10">
-      <Link href="/posts" className="inline-flex min-h-11 items-center gap-2 text-sm hover:text-track">
-        <ArrowLeft size={17} aria-hidden="true" /> 전체 글
-      </Link>
+      <div className="flex items-center justify-between gap-3 border-b border-ink/25 pb-2">
+        <Link href="/posts" className="inline-flex min-h-11 items-center gap-2 text-sm hover:text-track">
+          <ArrowLeft size={17} aria-hidden="true" /> 전체 글
+        </Link>
+        <time className="font-mono text-xs text-muted" dateTime={post.date}>{post.date}</time>
+      </div>
       <StructuredData data={{
         "@type": "BlogPosting", headline: post.title, description: post.description,
         datePublished: post.date, image: absolute(post.image), mainEntityOfPage: absolute(postPath(slug)),
         author: { "@type": "Person", name: author, url: absolute("/about") },
       }} />
-      <header className="mb-10 grid items-center gap-7 border-b border-ink/30 pb-9 pt-6 sm:mb-14 sm:grid-cols-[minmax(0,1fr)_32%] sm:gap-12 sm:py-12">
+      <header className="mb-8 grid items-center gap-6 border-b border-ink/25 pb-7 pt-5 sm:mb-12 sm:grid-cols-[minmax(0,1fr)_32%] sm:gap-12 sm:py-10">
         <div>
-          <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+          <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
             {post.tags.map(tag => (
               <Link key={tag} href={"/posts?tag=" + encodeURIComponent(tag)}
                 className="py-2 font-semibold text-track hover:underline">{tag}</Link>
             ))}
-            <time className="font-mono text-xs text-muted" dateTime={post.date}>{post.date}</time>
           </div>
           <h1 className="display-font text-balance text-[1.75rem] leading-tight tracking-tight lg:text-[2.5rem]">{post.title}</h1>
           {post.subtitle && (
@@ -80,7 +82,7 @@ export default async function DevLogDetailPage({
             </p>
           )}
         </div>
-        <div className="relative aspect-video overflow-hidden rounded-xl bg-mist sm:aspect-[4/3]">
+        <div className="relative aspect-video overflow-hidden rounded-sm bg-mist">
           <Image src={post.image} alt="" fill priority sizes="(min-width: 640px) 32vw, 100vw" className="object-cover" />
         </div>
       </header>

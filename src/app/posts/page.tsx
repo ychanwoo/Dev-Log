@@ -51,40 +51,40 @@ export default async function DevLogPage({ searchParams }: ArchiveProps) {
   const posts = filtered.slice(start, start + pageSize);
 
   return (
-    <div className="mx-auto max-w-7xl px-gutter py-section">
-      <header className="flex flex-wrap items-end justify-between gap-5 border-b border-ink/40 pb-7">
+    <div className="mx-auto max-w-7xl px-gutter pb-section pt-8 sm:pt-16">
+      <header className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-4 border-b border-ink/30 pb-5 md:grid-cols-[1fr_minmax(16rem,23rem)_auto] md:gap-8">
         <div>
-          <p className="eyebrow mb-3 text-track" lang="en">Study notes</p>
-          <h1 className="display-font text-5xl tracking-tight sm:text-6xl">Dev Log<span className="text-track">.</span></h1>
+          <p className="eyebrow lane-label mb-3 text-track" lang="en">Study notes</p>
+          <h1 className="archive-title">Dev Log<span className="text-track">.</span></h1>
         </div>
-        <div className="max-w-sm">
-          <p className="text-[0.9375rem] leading-relaxed text-muted">전공 수업에서 익힌 개념과 프로젝트에서 마주친 문제를 어떻게 풀었는지 기록합니다.</p>
-          <RssDialog feed={absolute("/rss.xml")} />
-        </div>
+        <p className="col-span-2 row-start-2 text-pretty text-[0.9375rem] leading-relaxed text-muted md:col-span-1 md:row-auto">
+          전공 수업과 영어 공부에서 배운 점, 프로젝트에서 마주친 문제를 풀어낸 과정을 기록합니다.
+        </p>
+        <RssDialog feed={absolute("/rss.xml")} />
       </header>
       <form action="/posts" role="search" key={JSON.stringify([q, category, tag, series])}
-        className="mt-7 grid grid-cols-2 items-end gap-3 lg:grid-cols-[2fr_1fr_1fr_1.2fr_auto]">
-        <label className="col-span-2 min-w-0 lg:col-span-1">
+        className="mt-5 grid grid-cols-[repeat(3,minmax(0,1fr))_auto] items-end gap-x-3 gap-y-4 lg:grid-cols-[2fr_1fr_1fr_1.2fr_auto] lg:gap-6">
+        <label className="col-span-full min-w-0 lg:col-span-1">
           <span className="eyebrow">검색어</span>
           <input type="search" name="q" defaultValue={q} placeholder="제목, 본문, 태그 검색"
-            className="mt-1 block h-12 w-full rounded-lg border border-ink/30 bg-paper px-3 placeholder:text-muted" />
+            className="block h-11 w-full border-b border-muted bg-paper placeholder:text-muted focus:border-track" />
         </label>
         {filters.map(({ name, label, selected, options }) => (
           <label key={name} className="min-w-0">
             <span className="eyebrow">{label}</span>
             <select name={name} defaultValue={selected}
-              className="mt-1 block h-12 w-full rounded-lg border border-ink/30 bg-paper px-2">
+              className="block h-11 w-full border-b border-muted bg-paper focus:border-track">
               <option value="">전체</option>
               {[...new Set(options)].map(option => <option key={option}>{option}</option>)}
             </select>
           </label>
         ))}
-        <button type="submit" className="flex h-12 items-center justify-center gap-2 rounded-lg bg-ink px-6 font-semibold text-paper hover:underline">
-          <Search size={17} aria-hidden="true" /> 검색
+        <button type="submit" className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-sm bg-ink text-sm font-semibold text-paper hover:underline sm:px-6">
+          <Search size={17} aria-hidden="true" /> <span className="sr-only sm:not-sr-only">검색</span>
         </button>
       </form>
-      <div className="mb-6 mt-2 flex min-h-11 items-center justify-between gap-3 text-sm text-muted">
-        <p>{series || (searching ? "검색 결과" : "전체 글")} · {filtered.length}편</p>
+      <div className="mb-3 mt-2 flex min-h-11 items-center justify-between gap-3 text-sm text-muted">
+        <p>{[category, tag, series].filter(Boolean).join(" · ") || (searching ? "검색 결과" : "전체 글")} · {filtered.length}편</p>
         {searching && <Link href="/posts" className="shrink-0 py-3 text-track underline underline-offset-4">초기화</Link>}
       </div>
       <section aria-label="학습 기록 목록" className="grid gap-x-10 sm:grid-cols-2">
@@ -96,17 +96,19 @@ export default async function DevLogPage({ searchParams }: ArchiveProps) {
                 ? "group grid items-center gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-14"
                 : "group grid grid-cols-[minmax(0,1fr)_30%] items-center gap-4 sm:gap-6"}>
                 <div className={lead
-                  ? "relative aspect-video overflow-hidden rounded-xl bg-mist"
-                  : "relative order-last aspect-square overflow-hidden rounded-lg bg-mist lg:aspect-[4/3]"}>
+                  ? "relative aspect-video overflow-hidden rounded-sm bg-mist"
+                  : "relative order-last aspect-[4/3] overflow-hidden rounded-sm bg-mist lg:aspect-video"}>
                   <Image src={post.image} alt="" fill priority={lead}
                     sizes={lead ? "(min-width: 1280px) 690px, (min-width: 1024px) 52vw, 94vw" : "(min-width: 1280px) 180px, (min-width: 640px) 14vw, 28vw"}
-                    className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
+                    className="object-cover motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-[1.02]" />
                 </div>
                 <div className="min-w-0">
-                  {lead && <p className="eyebrow mb-3 text-track" lang="en">Latest note</p>}
-                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+                  {lead && <p className="eyebrow lane-label mb-3 text-track" lang="en">Latest note</p>}
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-relaxed text-muted">
                     {series && <span className="font-mono">{post.position}편</span>}
-                    <span className="font-medium text-track">{post.tags.join(" · ")}</span>
+                    <span className="font-medium text-track">{post.tags.map((tag, i) => (
+                      <span key={tag} className="inline-block">{i > 0 && "\u00a0· "}{tag}</span>
+                    ))}</span>
                     <time dateTime={post.date} className="font-mono">{post.date}</time>
                   </p>
                   <h2 className={"display-font mt-2 text-balance leading-snug tracking-tight group-hover:text-track " +

@@ -51,6 +51,43 @@
     text-transform: uppercase;
   }
 
+  /* Three staggered lane marks carry the track into section captions. */
+  .lane-label {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .lane-label::before {
+    content: "";
+    width: 3px;
+    height: 1em;
+    margin-inline: 3px 10px;
+    background: currentColor;
+    transform: skew(-24deg);
+    box-shadow: 5px 0, 10px 0;
+    flex: none;
+  }
+  .site-link[aria-current]::after {
+    content: "";
+    position: absolute;
+    bottom: .35rem;
+    inset-inline: 0;
+    height: 2px;
+    background: currentColor;
+  }
+  @media (width < 48rem) {
+    .site-link[aria-current]::after {
+      position: static;
+      width: .5rem;
+      margin-left: auto;
+      height: .5rem;
+      border-radius: 50%;
+    }
+  }
+  .archive-title {
+    font: 400 clamp(3rem, 5vw, 3.75rem)/1.05 var(--font-display);
+    letter-spacing: -.035em;
+  }
   .brand-action {
     display: inline-flex;
     align-items: center;
@@ -59,7 +96,7 @@
     min-height: 2.875rem;
     padding: 0.625rem 1.25rem;
     border: 1px solid currentColor;
-    border-radius: 999px;
+    border-radius: .25rem;
     font-size: 0.875rem;
     font-weight: 600;
     transition: background-color 160ms, color 160ms;
@@ -113,7 +150,7 @@
   color: var(--color-paper);
   padding: .65rem 1.1rem;
   margin-right: 1rem;
-  border-radius: 2rem;
+  border-radius: .25rem;
   font-size: .9rem;
   font-weight: 600;
 }
@@ -180,11 +217,11 @@
   .page-band { padding-block: 2.5rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .tools li, a svg, .brand-action { transition: transform .24s ease, color .24s ease; }
-  .tools li:hover, .brand-action:hover { transform: translateY(-3px); }
-  a:hover svg.lucide-arrow-up-right { transform: translate(3px, -3px); }
-  a .project-cover { transition: transform .5s cubic-bezier(.2,.7,.25,1); }
-  a:hover .project-cover { transform: scale(.985); }
+  @media (hover: hover) {
+    a svg, a .project-cover { transition: transform 180ms ease-out; }
+    a:hover svg.lucide-arrow-up-right { transform: translate(2px, -2px); }
+    a:hover .project-cover { transform: scale(.99); }
+  }
   @supports (animation-timeline: view()) {
     .hero figure svg {
       animation: turn-track linear both;
@@ -274,4 +311,12 @@
   @media (hover: hover) and (min-width: 1024px) {
     .note-preview { transition: opacity .24s, transform .35s; transform: translateY(12px) rotate(-2deg); }
   }
+}
+
+.hero-topics li::before {
+  content: "";
+  width: 2px;
+  height: .85em;
+  background: var(--color-track);
+  transform: skew(-24deg);
 }

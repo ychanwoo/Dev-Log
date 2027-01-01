@@ -55,20 +55,20 @@ export default function Header() {
       }}
     >
       <div className="px-gutter">
-        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between">
+        <div className="mx-auto flex h-18 max-w-[74rem] items-center justify-between">
           <Link href="/" onClick={() => setOpen(false)} className="site-name mr-auto flex items-center gap-3" aria-label="Youngchan Woo 홈">
-            <svg aria-hidden="true" width="32" height="36" viewBox="0 0 32 36" className="text-track">
+            <svg aria-hidden="true" width="28" height="32" viewBox="0 0 32 36" className="text-track">
               <g transform="rotate(35 16 18)" fill="none" stroke="currentColor" strokeWidth="2">
                 <rect x="5" y="2" width="22" height="32" rx="11" />
                 <rect x="10" y="7" width="12" height="22" rx="6" />
                 <circle cx="27" cy="16" r="2" fill="currentColor" />
               </g>
             </svg>
-            <span className="display-font text-2xl tracking-tight">Youngchan Woo</span>
+            <span className="display-font text-[1.375rem] tracking-tight">Youngchan Woo</span>
           </Link>
           <button
             type="button"
-            className="theme-switch relative mr-1 grid size-11 shrink-0 place-items-center rounded-full border border-ink/20 hover:text-track md:order-last md:mr-0 md:ml-7"
+            className="theme-switch relative mr-1 grid size-11 shrink-0 place-items-center hover:text-track md:order-last md:mr-0 md:ml-5"
             onClick={() => {
               const root = document.documentElement;
               const next = root.dataset.theme === "dark" ? "light" : "dark";
@@ -88,7 +88,7 @@ export default function Header() {
           <button
             ref={toggle}
             type="button"
-            className="grid size-11 place-items-center rounded-full border border-ink/25 md:hidden"
+            className="grid size-11 place-items-center md:hidden"
             aria-controls="site-nav"
             aria-expanded={open}
             aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
@@ -99,7 +99,7 @@ export default function Header() {
           <nav
             id="site-nav"
             aria-label="주요 메뉴"
-            className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] flex-col overflow-y-auto border-y border-ink/15 bg-paper px-gutter py-3 shadow-lg md:static md:flex md:max-h-none md:flex-row md:gap-7 md:overflow-visible md:border-0 md:p-0 md:shadow-none`}
+            className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] flex-col overflow-y-auto border-y border-ink/15 bg-paper px-gutter py-3 overscroll-contain md:static md:flex md:max-h-none md:flex-row md:gap-8 md:overflow-visible md:border-0 md:p-0 md:shadow-none`}
           >
             {links.map(({ href, label }) => (
               <Link
@@ -107,9 +107,8 @@ export default function Header() {
                 href={href}
                 onClick={() => setOpen(false)}
                 aria-current={current === href ? (segments.length > 1 ? "location" : "page") : undefined}
-                className="flex min-h-12 items-center gap-2 text-base font-medium text-muted hover:text-track aria-[current]:text-track md:text-sm"
+                className="site-link relative flex min-h-12 items-center gap-2 text-base font-medium text-muted hover:text-track aria-[current]:text-track md:text-sm"
               >
-                {current === href && <span className="size-1.5 rounded-full bg-track" aria-hidden="true" />}
                 {label}
               </Link>
             ))}

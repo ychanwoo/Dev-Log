@@ -1,3 +1,4 @@
+import { checkReadingLayout } from './reading.mjs';
 import { checkRelease } from './release.mjs';
 import { checkSubscription } from './subscription.mjs';
 import { checkLap } from './lap.mjs';
@@ -99,6 +100,9 @@ try {
       if (phase === 'after' && path === '/') {
         await page.locator('a[href="/about#korus"]').first().waitFor({ state: 'attached' });
         await checkLap(page);
+      }
+      if (phase === 'after' && device === 'mobile' && (path === '/posts' || path.startsWith('/posts/'))) {
+        await checkReadingLayout(page, path);
       }
       if (phase === 'after' && path === '/posts') {
         await checkSubscription({ browser, page, origin, output, device, results });

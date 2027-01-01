@@ -1,7 +1,7 @@
 import { profiles } from "@/lib/profiles";
 import { preview } from "@/lib/site";
 import "./about.css";
-import Image from "next/image";
+import BrandPortrait from "@/components/BrandPortrait";
 import TechStack from "@/components/TechStack";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
@@ -36,16 +36,15 @@ export default function AboutPage() {
   return (
     <article className="about-page mx-auto max-w-6xl px-gutter pb-12">
       <header className="about-intro">
-        <Image src="/profile.png" alt="우영찬 프로필 일러스트" width={160} height={160}
-          className="rounded-full border border-track bg-mist" />
+        <BrandPortrait compact />
         <div>
-          <p lang="en" className="eyebrow text-track">Youngchan Woo</p>
+          <p lang="en" className="eyebrow lane-label text-track">Youngchan Woo</p>
           <h1 className="display-font mt-2 text-4xl tracking-tight sm:text-6xl">우영찬</h1>
         </div>
         <div className="about-bio">
           <p className="text-xl leading-relaxed">러닝을 즐기고, 데이터를 탐구하며, 웹 서비스를 만듭니다.</p>
           <p className="mt-3 max-w-xl leading-7 text-muted">
-            이곳에는 AI와 빅데이터를 전공하며 공부한 내용과 프로젝트에서 문제를 해결하며 배운 점을 기록합니다.
+            AI와 빅데이터를 공부하며 배운 원리와 프로젝트에서 문제를 풀어낸 과정을 기록합니다.
           </p>
         </div>
         <nav aria-label="소개 바로가기" className="about-nav">
