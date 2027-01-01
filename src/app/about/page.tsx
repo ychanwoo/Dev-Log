@@ -4,7 +4,7 @@ import "./about.css";
 import Image from "next/image";
 import AboutNav from "./AboutNav";
 import TechStack from "@/components/TechStack";
-import { ArrowUpRight, Award, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
 import { projects } from "@/lib/projects";
 
@@ -105,7 +105,7 @@ export default function AboutPage() {
         <Panel id="korus" title="Scholarship">
           <div>
             <div className="honor-line">
-              <span><Award size={23} /></span>
+              <span><Image src="/education/korus-70.png" alt="" width={46} height={46} /></span>
               <span className="honor-label">
                 <strong>한미 첨단분야 청년교류 지원사업 제5기 장학생</strong>
                 <span>KORUS Scholar · 한국산업기술진흥원 KIAT</span>
