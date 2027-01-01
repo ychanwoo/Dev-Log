@@ -39,8 +39,17 @@ export async function checkSectionScroll(page) {
       }
       // Sample the same block entering, resting, leaving and returning.
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      for (const target of [document.querySelector('#korus'), stops[1]]) {
-        const content = target.querySelector('.panel-body, .project-focus');
+      const samples = panels.length
+        ? [document.querySelector('#korus .panel-body'), stops[1].querySelector('.project-focus')]
+        : document.querySelector('.journey')
+          ? [document.querySelector('#profile ul[data-scroll-focus]'), document.querySelector('.practice')?.parentElement]
+          : [document.querySelector('#bomnae-masil .archive-grid'), document.querySelector('#hobbism .archive-grid')];
+      for (const content of samples) {
+        if (!content?.hasAttribute('data-scroll-focus') && !panels.length) {
+          problems.add('Missing scroll content');
+          continue;
+        }
+        const target = content.parentElement;
         const height = target.offsetHeight;
         const edge = innerHeight * .9;
         const middle = innerHeight * .53 - height / 2;
@@ -53,6 +62,7 @@ export async function checkSectionScroll(page) {
           const area = target.getBoundingClientRect();
           if (box.top < area.top - 1 || box.bottom > area.bottom + 1 ||
               box.left < area.left - 1 || box.right > area.right + 1) problems.add('Outside section');
+          if (document.documentElement.scrollWidth > innerWidth + 1) problems.add('Horizontal overflow');
           scales.push(box.width / content.offsetWidth);
         }
         const expected = reduced ? [1, 1, 1, 1, 1] : [.9, 1, .9, 1, .9];

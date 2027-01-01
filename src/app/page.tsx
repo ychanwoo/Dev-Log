@@ -34,7 +34,7 @@ export default async function RootPage() {
     }} />
     <HomeLap />
     <section aria-labelledby="brand-name" className="hero px-gutter py-section">
-      <div className="mx-auto grid max-w-[74rem] items-center gap-12 lg:min-h-[65svh] lg:grid-cols-[1.25fr_1fr]">
+      <div data-scroll-focus="" className="mx-auto grid max-w-[74rem] items-center gap-12 lg:min-h-[65svh] lg:grid-cols-[1.25fr_1fr]">
         <div>
           <ul aria-label="관심 분야" lang="en" className="hero-topics mb-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
             {["AI & Machine Learning", "Data Analysis", "Web Development"].map((topic) => (
@@ -72,17 +72,21 @@ export default async function RootPage() {
         </div>
       </div>
       <div className="px-5 py-16 sm:px-8 lg:px-16 lg:py-24">
-        <p className="eyebrow mb-7">About</p>
-        <h2 className="display-font max-w-xl text-4xl leading-tight tracking-tight sm:text-5xl">From running data to web services.</h2>
-        <p className="mt-7 max-w-xl leading-8 text-muted">러닝을 하다 보면 운동화를 언제 바꿔야 할지 궁금해집니다. ShoePlan에서는 주행 거리와 AI가 분석한 밑창 마모 패턴을 한눈에 볼 수 있도록 만들었습니다.</p>
-        <Link href="/about" className="my-6 inline-flex min-h-11 items-center gap-2 font-semibold hover:text-track">소개와 이력 보기 <ArrowUpRight size={18} aria-hidden="true" /></Link>
+        <div className="flow-root">
+          <div data-scroll-focus="">
+            <p className="eyebrow mb-7">About</p>
+            <h2 className="display-font max-w-xl text-4xl leading-tight tracking-tight sm:text-5xl">From running data to web services.</h2>
+            <p className="mt-7 max-w-xl leading-8 text-muted">러닝을 하다 보면 운동화를 언제 바꿔야 할지 궁금해집니다. ShoePlan에서는 주행 거리와 AI가 분석한 밑창 마모 패턴을 한눈에 볼 수 있도록 만들었습니다.</p>
+            <Link href="/about" className="my-6 inline-flex min-h-11 items-center gap-2 font-semibold hover:text-track">소개와 이력 보기 <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          </div>
+        </div>
         <TechStack cards />
       </div>
     </section>
 
     <section className="page-band">
       <h2 className="eyebrow mb-6 text-track">A small practice</h2>
-      <div className="grid gap-8 sm:grid-cols-3">
+      <div data-scroll-focus="" className="grid gap-8 sm:grid-cols-3">
         {goals.map(({ icon: Icon, title, text }) => (
           <div key={title} className="practice">
             <Icon size={28} strokeWidth={1.4} className="text-track" aria-hidden="true" />
@@ -94,9 +98,11 @@ export default async function RootPage() {
     </section>
 
     <section id="projects" className="page-band scroll-mt-18">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-5">
-        <h2 className="display-font text-5xl tracking-tight sm:text-6xl">Projects</h2>
-        <Link href="/projects" className="brand-action">전체 프로젝트 보기 <ArrowUpRight size={16} aria-hidden="true" /></Link>
+      <div className="mb-8">
+        <div data-scroll-focus="" className="flex flex-wrap items-center justify-between gap-5">
+          <h2 className="display-font text-5xl tracking-tight sm:text-6xl">Projects</h2>
+          <Link href="/projects" className="brand-action">전체 프로젝트 보기 <ArrowUpRight size={16} aria-hidden="true" /></Link>
+        </div>
       </div>
       <ProjectIndex />
     </section>

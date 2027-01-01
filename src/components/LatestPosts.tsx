@@ -9,7 +9,7 @@ export default function LatestPosts() {
 
   return (
     <section id="latest" aria-labelledby="latest-heading" className="page-band scroll-mt-18">
-      <div className="mx-auto grid max-w-7xl relative gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
+      <div data-scroll-focus="" className="mx-auto grid max-w-7xl relative gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <div>
           <p className="eyebrow mb-4 text-track" lang="en">Study notes</p>
           <h2 id="latest-heading" className="display-font text-4xl tracking-tight sm:text-5xl">최신 글</h2>
