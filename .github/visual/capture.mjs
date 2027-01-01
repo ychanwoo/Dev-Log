@@ -1,3 +1,4 @@
+import { checkMedia } from './media.mjs';
 import { checkReadingLayout } from './reading.mjs';
 import { checkRelease } from './release.mjs';
 import { checkSubscription } from './subscription.mjs';
@@ -93,14 +94,6 @@ try {
             const codeFile = device + '-code-' + phase + '.png';
             await page.screenshot({ path: output + '/' + codeFile, animations: 'disabled' });
             results.push({ device, path, file: codeFile, status, position: 'first code block' });
-            if (phase === 'after') {
-              const button = page.getByRole('button', { name: '코드 복사' }).first();
-              if (await button.count()) {
-                await button.click();
-                await page.getByText('복사 완료', { exact: true }).first().waitFor({ timeout: 5000 });
-                console.log(device, 'copy succeeded');
-              }
-            }
           }
         }
       }
@@ -115,6 +108,7 @@ try {
       if (phase === 'after' && path === '/posts') {
         await checkSubscription({ browser, page, origin, output, device, results });
       }
+      if (phase === 'after') await checkMedia(page, path);
       assert(layout.text > 0, 'Empty page ' + path);
       if (phase === 'after') assert(layout.overflow <= 1, 'Horizontal overflow ' + path);
     }
