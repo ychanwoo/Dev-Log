@@ -40,14 +40,14 @@ export default async function ProjectPage(props: Props) {
       <Link href="/projects" className="inline-flex min-h-11 items-center gap-2 hover:text-track">
         <ArrowLeft size={18} aria-hidden="true" /> 프로젝트 목록
       </Link>
-      <header className="grid items-center gap-8 border-b border-ink/30 py-10 lg:grid-cols-[3fr_2fr]">
+      <header className="grid items-center gap-10 border-b border-ink/30 pb-12 pt-7 lg:grid-cols-[3fr_2fr]">
         <div>
-          <p className="eyebrow text-track">{p.role} / {p.period}</p>
-          <h1 className="display-font my-5 text-[clamp(2.25rem,8vw,5rem)] leading-none tracking-tight">{p.name}</h1>
-          <p className="max-w-lg text-lg leading-8">{p.description}</p>
+          <p className="lane-label eyebrow text-track">{p.role} / {p.period}</p>
+          <h1 className="display-font my-4 text-[clamp(2.25rem,5vw,3.75rem)] leading-none tracking-tight">{p.name}</h1>
+          <p className="max-w-lg text-pretty leading-7">{p.description}</p>
           <div className="mt-6"><Tools items={p.stack} /></div>
           <a href="#solution" className="case-jump mt-7">
-            사례와 문제 해결 과정 보기 <ArrowDownRight size={19} aria-hidden="true" />
+            문제 해결 과정 보기 <ArrowDownRight size={19} aria-hidden="true" />
           </a>
           {p.award && <Link className={link} href="/about#awards">{p.award}</Link>}
         </div>

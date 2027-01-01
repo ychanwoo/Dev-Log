@@ -15,14 +15,14 @@ export const metadata = preview({
 export default function ProjectsPage() {
   return (
     <div className="project-archive mx-auto max-w-7xl px-gutter pb-section">
-      <header className="pb-8 pt-12 sm:pt-16">
-        <p className="eyebrow text-track">Youngchan Woo / Portfolio</p>
-        <h1 className="display-font mt-3 text-6xl tracking-tight sm:text-8xl">Projects</h1>
-        <nav aria-label="프로젝트 바로가기" className="mt-6 flex flex-wrap gap-x-7">
+      <header className="pb-6 pt-12 sm:pt-16">
+        <p className="lane-label eyebrow text-track">Portfolio</p>
+        <h1 className="archive-title mt-3">Projects<span className="text-track">.</span></h1>
+        <nav aria-label="프로젝트 바로가기" className="mt-6 grid gap-x-6 lg:grid-cols-5">
           {projects.map(({slug, name}, index) => (
-            <a key={slug} href={`#${slug}`} className="inline-flex min-h-11 items-center gap-2 text-sm hover:text-track">
+            <a key={slug} href={`#${slug}`} className="flex min-h-12 items-center gap-2 border-t border-ink/30 text-sm hover:border-track hover:text-track">
               <span className="font-mono text-xs text-track">{String(index+1).padStart(2, "0")}</span>
-              {name} <ArrowDownRight size={15} aria-hidden="true" />
+              {name} <ArrowDownRight className="ml-auto text-track" size={15} aria-hidden="true" />
             </a>
           ))}
         </nav>
@@ -32,7 +32,7 @@ export default function ProjectsPage() {
         const href = `/projects/${slug}`;
         return (
           <article key={slug} id={slug} aria-labelledby={slug + "-title"}
-            className="archive-entry grid scroll-mt-20 items-start gap-7 border-t border-ink/40 py-10 lg:grid-cols-[.95fr_1.05fr] lg:gap-16 lg:py-14">
+            className="archive-entry grid scroll-mt-20 items-start gap-7 border-t border-ink/25 py-10 lg:grid-cols-[.95fr_1.05fr] lg:gap-16 lg:py-12">
             <Link href={href} aria-label={name + " 상세 보기"} className="archive-cover block">
               <ProjectMark slug={slug} />
               <div className="mt-3 flex flex-wrap justify-between gap-2 font-mono text-xs text-muted">
@@ -40,12 +40,12 @@ export default function ProjectsPage() {
               </div>
             </Link>
             <div>
-              <h2 id={slug + "-title"} className="display-font text-4xl tracking-tight sm:text-5xl">
+              <h2 id={slug + "-title"} className="display-font text-3xl tracking-tight sm:text-[2.5rem]">
                 <Link href={href} className="inline-flex items-center gap-3 hover:text-track">
                   {name} <ArrowUpRight size={24} aria-hidden="true" />
                 </Link>
               </h2>
-              <p className="mt-4 text-lg leading-8">{description}</p>
+              <p className="mt-3 text-pretty leading-7">{description}</p>
               <dl className="my-6 grid grid-cols-[4rem_1fr] gap-y-3 text-sm leading-6">
                 <dt className="text-muted">역할</dt><dd>{role}</dd>
                 <dt className="text-muted">기여</dt><dd>{contribution}</dd>
