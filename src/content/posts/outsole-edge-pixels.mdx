@@ -1,0 +1,46 @@
+---
+title: "YOLO와 밑창 잘림 판정"
+subtitle: "YOLO 박스가 사진 안에 있어도 밑창이 잘릴 수 있다"
+description: "YOLO 탐지 박스가 정상이어도 이미지 가장자리의 밑창이 잘릴 수 있는 이유와 판정 기준을 정리합니다."
+date: "2027-01-02"
+category: "프로젝트"
+tags: ["ShoePlan","YOLO","이미지 처리"]
+image: "/thumbnails/outsole-edge-pixels.svg"
+alt: "카메라 프레임 밖으로 앞코가 튀어나온 운동화"
+credit: "Dev-Log · AI 보조로 직접 제작한 벡터 일러스트"
+license: "자체 제작 · 외부 소재 없음 · Dev-Log 게재용"
+projectSlug: "shoeplan"
+---
+
+발끝이 잘린 사진에서 모델이 보이는 부분만 꼭 맞게 감싸면 탐지 박스는 화면 안에 들어온다. ShoePlan은 이 사진에도 마모 유형을 붙일 수 있었다. 두 크기에서 높은 점수를 받아도 사라진 발끝은 복원되지 않는다.
+
+## 첫 번째 방어선에서 놓친 두 장
+
+원본과 축소본이 같은 밑창을 가리키는지 박스의 겹침으로 확인했다. 한쪽에서 끝이 잘린 신호가 보이면 다른 쪽이 정상으로 보여도 판정을 보류한다. PR #179에서 추가한 규칙이다.
+
+```ts
+if (hasClippedOutsoleEnd(full, scaled)) return unknown;
+```
+
+이 규칙으로 가장자리를 잘라 만든 회귀 사진 26장의 잘못된 통과가 4건에서 2건으로 줄었다. 남은 경우에는 두 박스가 모두 사진 안에 있었다. 박스만 더 엄격히 검사하면 정상적으로 크게 찍은 사진까지 막을 수 있다.
+
+## 박스 끝에서 사진 끝으로
+
+PR #181에서는 `src/lib/outsoleDecision.ts`의 판정 직전에 경계 픽셀 검사를 하나 더 붙였다.
+
+```ts
+if (hasClippedOutsoleEnd(full, scaled) ||
+    (full && scaled && hasOutsolePixelsAtEdge(image, full, scaled))) return unknown;
+```
+
+두 예측의 분류가 같고 박스가 충분히 겹치는지 먼저 확인한다. 밑창의 긴 축을 따라 끝이 경계에 가까운 경우에만, 가장자리의 색이 안쪽과 비슷하면서 양옆 배경과는 다른 지점을 센다. 이런 지점이 여덟 곳 이상이면 신발이 프레임 밖으로 이어진다고 보고 결과를 보류한다. 색 하나만 보면 비슷한 바닥색에도 반응하기 때문에 공간적인 연속성을 함께 본다.
+
+## 0건이 의미하는 범위
+
+같은 회귀 세트에서 오통과는 **4/26 → 2/26 → 0/26**으로 줄었다. 두 번째 변경 전후 정상 원본 크롭의 재촬영은 12/38, 정답은 18/38로 그대로였다. 적어도 이 세트에서는 모두 거절하는 방식으로 얻은 0건은 아니다.
+
+반면 별도 검증에서는 경계가 잘린 사진 **5/20**이 여전히 통과했다. 규칙을 만든 사례와 처음 보는 사례의 결과를 분리해서 기록해야 하는 이유다. 다음 검증에서는 남은 사진의 배경 대비와 잘린 방향을 따로 분류해야 어떤 신호가 부족한지 확인할 수 있다.
+
+## 변경 기록
+
+[ShoePlan 프로젝트](/projects/shoeplan) · [PR #179](https://github.com/ychanwoo/ShoePlan/pull/179) · [PR #181](https://github.com/ychanwoo/ShoePlan/pull/181) · [dc4c6e0b](https://github.com/ychanwoo/ShoePlan/commit/dc4c6e0b12ba69e23e106bd093e854b3189fac69) · [978991bf](https://github.com/ychanwoo/ShoePlan/commit/978991bfd4efa1a8c49b152499a8c3b3dd2b67ac) · [기술 문서](https://github.com/ychanwoo/ShoePlan/blob/main/docs/outsole-analysis-evaluation.md)
